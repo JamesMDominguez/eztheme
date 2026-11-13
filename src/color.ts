@@ -28,7 +28,7 @@ function clamp(value: number, min = 0, max = 1): number {
 export function hexToRgb(color: string): string {
     const hex = color.slice(1);
     const re = new RegExp(`.{1,${hex.length >= 6 ? 2 : 1}}`, 'g');
-    let parts = hex.match(re);
+    let parts: string[] | null = hex.match(re);
     if (parts && parts[0].length === 1) parts = parts.map((n) => n + n);
     return parts
         ? `rgb${parts.length === 4 ? 'a' : ''}(${parts.map((n, i) => (i < 3 ? parseInt(n, 16) : Math.round((parseInt(n, 16) / 255) * 1000) / 1000)).join(', ')})`
