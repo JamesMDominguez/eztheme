@@ -217,7 +217,6 @@
     "packages/form-react/src/FormRenderer/totalsV2/FormulaEditor.tsx",
     "packages/form-react/src/FormRenderer/totalsV2/MetricBreakdownPanel.tsx",
     "packages/form-react/src/FormRenderer/totalsV2/MetricEditorDialog.tsx",
-    "packages/form-react/src/FormRenderer/totalsV2/MetricTile.tsx",
     "packages/form-react/src/FormRenderer/totalsV2/MetricWorkingDialog.tsx",
     "packages/form-react/src/FormRenderer/totalsV2/SourceControls.tsx",
     "packages/form-react/src/FormRenderer/totalsV2/StrictnessControl.tsx",
