@@ -14,3 +14,8 @@
 .small { font-size: 1.25rem; }
 .large { font-size: 2.1875rem; }
 .inherit { font-size: inherit; }
+
+/* An exact size or colour, from the size / tint / color props: one class like
+   MUI's sx, so a parent rule that styles its icons still wins. */
+.sized { font-size: var(--ez-icon-size); }
+.tinted { color: var(--ez-icon-tint); }
