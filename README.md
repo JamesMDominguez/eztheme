@@ -39,8 +39,35 @@ The foundation is in place:
 | `Box`, `Stack`, `Typography`, `Paper`, `Divider`, `Container`, `Grid` | The layout primitives, one file each, so `@mui/material/<Name>` can alias to `@ezinputs/ui/mui/<Name>` | `@mui/material`, `@mui/system` |
 | `index.ts` | `@mui/material`, as far as it goes so far | |
 
-The controls, overlays and display components come next (step 3 of the route), each in the same shape: a
-port of MUI's component, its classes, and its styles.
+### Step 3: the components
+
+**The shared base is in.** Most components need these pieces, so they're built once:
+
+- `utils/`: ref forking, controlled state, ids, timeouts, focus-visible and slots.
+- `transitions/`: a port of react-transition-group, plus Fade, Grow, Collapse and Slide.
+- `ButtonBase` with its touch ripple, `IconButton`.
+- `SvgIcon`, `createSvgIcon`, and the icons MUI's own components draw (`internalIcons.tsx`).
+
+`__tests__/ui/muiBase.test.tsx` proves them equal to MUI, through ripples, focus and every transition frame.
+
+**Then four groups, each on its own branch:**
+
+| Group | Components | Exports in |
+|---|---|---|
+| inputs | Button, Fab, InputBase, Input, OutlinedInput, FilledInput, InputLabel, FormLabel, FormControl, FormHelperText, FormControlLabel, FormGroup, InputAdornment, TextField (not its `select` mode), TextareaAutosize, Checkbox, Radio, RadioGroup, Switch | `groups/inputs.ts` |
+| overlays and lists | Portal, Modal, Backdrop, Dialog*, Popover, Popper, Menu, MenuList, MenuItem, List, ListItem, ListItemButton, ListItemIcon, ListItemText, ListSubheader, Tooltip, Drawer, ClickAwayListener | `groups/overlays.ts` |
+| display | Chip, Avatar, Badge, Alert, Skeleton, CircularProgress, LinearProgress, Table*, Card, CardContent, Stepper, Step, StepLabel, StepContent, Accordion*, BottomNavigation*, CssBaseline, usePagination | `groups/display.ts` |
+| last, once those merge | Select, TextField's `select` mode, Autocomplete | |
+
+**How a component is done:**
+
+- One file per export at `src/mui/<Name>.tsx`, so `@mui/material/<Name>` can alias to it.
+- Ported from MUI 5.18's source, with the credit in the header.
+- Template-literal styles are extracted exactly, as `ButtonBase.templates.ts` does, so class names match.
+- Tested with `__tests__/helpers/muiCompare.tsx` (`drawBoth`, `step`): same HTML, same CSS, in the four
+  compare themes, and through interaction where it has any.
+- A group edits only its own files, its `groups/<name>.ts` and its own tests. It doesn't touch `index.ts`,
+  the base, or another group's components; a change the base needs is reported back instead.
 
 **Proven equal, not assumed.** `__tests__/ui/mui*.test.*` compare everything against MUI and Emotion,
 running in the same test:
