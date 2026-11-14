@@ -10,8 +10,9 @@ import ButtonBase from './ButtonBase';
 import { styled } from './styles/material';
 import { useDefaultProps } from './system/theming';
 import { clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
+import type { SxProps } from './types';
 
-type Common = { className?: string; classes?: Record<string, string>; sx?: any; style?: React.CSSProperties; children?: React.ReactNode; [dataOrAria: `data-${string}` | `aria-${string}`]: any };
+type Common = { className?: string; classes?: Record<string, string>; sx?: SxProps; style?: React.CSSProperties; children?: React.ReactNode; [dataOrAria: `data-${string}` | `aria-${string}`]: any };
 
 export const bottomNavigationClasses = generateUtilityClasses('MuiBottomNavigation', ['root']);
 export const bottomNavigationActionClasses = generateUtilityClasses('MuiBottomNavigationAction', ['root', 'iconOnly', 'selected', 'label']);

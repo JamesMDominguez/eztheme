@@ -15,6 +15,7 @@ import { styled } from './styles/material';
 import { useDefaultProps } from './system/theming';
 import { capitalize, clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
 import { isMuiElement } from './utils';
+import type { SxProps } from './types';
 
 export { useFormControl, formControlState } from './FormControlContext';
 export { default as FormControlContext } from './FormControlContext';
@@ -36,7 +37,7 @@ export interface FormControlProps extends React.HTMLAttributes<HTMLDivElement> {
     variant?: 'standard' | 'outlined' | 'filled';
     component?: React.ElementType;
     classes?: Record<string, string>;
-    sx?: any;
+    sx?: SxProps;
 }
 
 const useUtilityClasses = (ownerState: any) => {

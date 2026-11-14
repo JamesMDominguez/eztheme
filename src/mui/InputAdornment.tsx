@@ -13,6 +13,7 @@ import { styled } from './styles/material';
 import { useDefaultProps } from './system/theming';
 import { capitalize, clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
 import Typography from './Typography';
+import type { SxProps } from './types';
 
 export function getInputAdornmentUtilityClass(slot: string) {
     return generateUtilityClass('MuiInputAdornment', slot);
@@ -25,7 +26,7 @@ export const inputAdornmentClasses = generateUtilityClasses('MuiInputAdornment',
 export interface InputAdornmentProps extends React.HTMLAttributes<HTMLDivElement> {
     position: 'start' | 'end';
     classes?: Record<string, string>;
-    sx?: any;
+    sx?: SxProps;
 }
 
 const overridesResolver = (props: any, styles: any) => {

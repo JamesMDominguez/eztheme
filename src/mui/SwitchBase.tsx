@@ -5,7 +5,7 @@
  * span holding a transparent native input over the icon, with controlled or
  * uncontrolled `checked` and the FormControl's focus and disabled state.
  * Internal in MUI too; the props are what the three controls pass. Not
- * ported: `defaultChecked`, `readOnly`, `autoFocus`, `id`.
+ * ported: `readOnly`, `autoFocus`, `id`.
  */
 import * as React from 'react';
 import ButtonBase from './ButtonBase';
@@ -13,6 +13,7 @@ import { useFormControl } from './FormControlContext';
 import { rootShouldForwardProp, styled } from './styles/material';
 import { capitalize, clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
 import { useControlled } from './utils';
+import type { SxProps } from './types';
 
 export function getSwitchBaseUtilityClass(slot: string) {
     return generateUtilityClass('PrivateSwitchBase', slot);
@@ -23,6 +24,7 @@ export const switchBaseClasses = generateUtilityClasses('PrivateSwitchBase', ['r
 /** The props a Checkbox, Radio or Switch takes and hands to SwitchBase. */
 export interface SwitchBaseProps {
     checked?: boolean;
+    defaultChecked?: boolean;
     onChange?: (event: React.ChangeEvent<HTMLInputElement>, checked: boolean) => void;
     disabled?: boolean;
     required?: boolean;
@@ -39,7 +41,7 @@ export interface SwitchBaseProps {
     onBlur?: React.FocusEventHandler<any>;
     className?: string;
     classes?: Record<string, string>;
-    sx?: any;
+    sx?: SxProps;
     style?: React.CSSProperties;
     title?: string;
     [dataOrAria: `data-${string}` | `aria-${string}`]: any;
@@ -79,6 +81,7 @@ const SwitchBase = React.forwardRef<any, SwitchBaseProps & { type: 'checkbox' | 
         checked: checkedProp,
         checkedIcon,
         className,
+        defaultChecked,
         disabled: disabledProp,
         disableFocusRipple = false,
         edge = false,
@@ -95,7 +98,7 @@ const SwitchBase = React.forwardRef<any, SwitchBaseProps & { type: 'checkbox' | 
         value,
         ...other
     } = props;
-    const [checked, setCheckedState] = useControlled({ controlled: checkedProp, default: false, name: 'SwitchBase', state: 'checked' });
+    const [checked, setCheckedState] = useControlled({ controlled: checkedProp, default: Boolean(defaultChecked), name: 'SwitchBase', state: 'checked' });
     const muiFormControl = useFormControl();
 
     const handleFocus = (event: React.FocusEvent<any>) => {
@@ -136,6 +139,7 @@ const SwitchBase = React.forwardRef<any, SwitchBaseProps & { type: 'checkbox' | 
         >
             <SwitchBaseInput
                 checked={checkedProp}
+                defaultChecked={defaultChecked}
                 className={classes.input}
                 disabled={disabled}
                 name={name}

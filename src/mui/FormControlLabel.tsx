@@ -16,6 +16,7 @@ import { styled } from './styles/material';
 import { useDefaultProps } from './system/theming';
 import { capitalize, clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
 import Typography from './Typography';
+import type { SxProps } from './types';
 
 export function getFormControlLabelUtilityClasses(slot: string) {
     return generateUtilityClass('MuiFormControlLabel', slot);
@@ -36,7 +37,7 @@ export interface FormControlLabelProps extends Omit<React.LabelHTMLAttributes<HT
     disabled?: boolean;
     required?: boolean;
     classes?: Record<string, string>;
-    sx?: any;
+    sx?: SxProps;
 }
 
 const useUtilityClasses = (ownerState: any) => {

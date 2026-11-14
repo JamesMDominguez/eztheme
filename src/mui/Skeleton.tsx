@@ -11,6 +11,7 @@ import { SKELETON__T, SKELETON__T2, SKELETON__T3, SKELETON__T4 } from './progres
 import { styled } from './styles/material';
 import { useDefaultProps } from './system/theming';
 import { clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
+import type { SxProps } from './types';
 
 export function getSkeletonUtilityClass(slot: string) {
     return generateUtilityClass('MuiSkeleton', slot);
@@ -26,7 +27,7 @@ export interface SkeletonProps {
     children?: React.ReactNode;
     className?: string;
     classes?: Record<string, string>;
-    sx?: any;
+    sx?: SxProps;
     style?: React.CSSProperties;
     [dataOrAria: `data-${string}` | `aria-${string}`]: any;
 }

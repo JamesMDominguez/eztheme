@@ -16,6 +16,7 @@ import { styled, rootShouldForwardProp } from './styles/material';
 import { useDefaultProps } from './system/theming';
 import { clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
 import { useEnhancedEffect, useForkRef } from './utils';
+import type { SxProps } from './types';
 
 export function getMenuItemUtilityClass(slot: string) {
     return generateUtilityClass('MuiMenuItem', slot);
@@ -29,7 +30,7 @@ export interface MenuItemProps extends Omit<React.LiHTMLAttributes<HTMLLIElement
     selected?: boolean;
     disabled?: boolean;
     autoFocus?: boolean;
-    sx?: any;
+    sx?: SxProps;
     [dataAttribute: `data-${string}`]: any;
 }
 

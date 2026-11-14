@@ -15,6 +15,7 @@ import { styled } from './styles/material';
 import { useDefaultProps } from './system/theming';
 import { capitalize, clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
 import { useSlot } from './utils';
+import type { SxProps } from './types';
 
 export function getAlertUtilityClass(slot: string) {
     return generateUtilityClass('MuiAlert', slot);
@@ -35,7 +36,7 @@ export interface AlertProps {
     children?: React.ReactNode;
     className?: string;
     classes?: Record<string, string>;
-    sx?: any;
+    sx?: SxProps;
     style?: React.CSSProperties;
     [dataOrAria: `data-${string}` | `aria-${string}`]: any;
 }

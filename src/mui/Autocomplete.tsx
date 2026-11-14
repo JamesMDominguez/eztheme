@@ -32,6 +32,7 @@ import { useDefaultProps } from './system/theming';
 import { capitalize, clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
 import useAutocomplete, { createFilterOptions, type AutocompleteChangeReason, type AutocompleteInputChangeReason, type FilterOptionsState } from './useAutocomplete';
 import { useForkRef } from './utils';
+import type { SxProps } from './types';
 
 export { createFilterOptions };
 export type { AutocompleteChangeReason, AutocompleteInputChangeReason, FilterOptionsState };
@@ -100,7 +101,7 @@ export interface AutocompleteProps<T> {
     renderTags?: (value: T[], getTagProps: AutocompleteGetTagProps, ownerState: any) => React.ReactNode;
     slotProps?: { paper?: Record<string, any> };
     className?: string;
-    sx?: any;
+    sx?: SxProps;
 }
 
 const useUtilityClasses = (ownerState: any) => {

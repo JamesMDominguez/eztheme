@@ -12,6 +12,7 @@ import { styled } from './styles/material';
 import { useDefaultProps } from './system/theming';
 import { clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
 import { Fade } from './transitions';
+import type { SxProps } from './types';
 
 export function getBackdropUtilityClass(slot: string) {
     return generateUtilityClass('MuiBackdrop', slot);
@@ -28,7 +29,7 @@ export interface BackdropProps {
     children?: React.ReactNode;
     className?: string;
     onClick?: React.MouseEventHandler<HTMLDivElement>;
-    sx?: any;
+    sx?: SxProps;
     style?: React.CSSProperties;
 }
 

@@ -12,6 +12,7 @@ import { styled } from './styles/material';
 import { useDefaultProps } from './system/theming';
 import { capitalize, clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
 import { usePreviousProps, useSlotProps } from './utils';
+import type { SxProps } from './types';
 
 export function getBadgeUtilityClass(slot: string) {
     return generateUtilityClass('MuiBadge', slot);
@@ -31,7 +32,7 @@ export interface BadgeProps {
     children?: React.ReactNode;
     className?: string;
     classes?: Record<string, string>;
-    sx?: any;
+    sx?: SxProps;
     style?: React.CSSProperties;
     [dataOrAria: `data-${string}` | `aria-${string}`]: any;
 }

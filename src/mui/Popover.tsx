@@ -21,6 +21,7 @@ import { useDefaultProps } from './system/theming';
 import { clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
 import { Grow } from './transitions';
 import { debounce, isHostComponent, ownerDocument, ownerWindow, useForkRef, useSlotProps } from './utils';
+import type { SxProps } from './types';
 
 export function getPopoverUtilityClass(slot: string) {
     return generateUtilityClass('MuiPopover', slot);
@@ -57,7 +58,7 @@ export interface PopoverProps {
     disableEnforceFocus?: boolean;
     disableRestoreFocus?: boolean;
     className?: string;
-    sx?: any;
+    sx?: SxProps;
     'aria-label'?: string;
 }
 

@@ -9,6 +9,7 @@ import { formControlState, useFormControl } from './FormControlContext';
 import { styled } from './styles/material';
 import { useDefaultProps } from './system/theming';
 import { clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
+import type { SxProps } from './types';
 
 export function getFormGroupUtilityClass(slot: string) {
     return generateUtilityClass('MuiFormGroup', slot);
@@ -19,7 +20,7 @@ export const formGroupClasses = generateUtilityClasses('MuiFormGroup', ['root', 
 export interface FormGroupProps extends React.HTMLAttributes<HTMLDivElement> {
     row?: boolean;
     classes?: Record<string, string>;
-    sx?: any;
+    sx?: SxProps;
 }
 
 const useUtilityClasses = (ownerState: any) => {

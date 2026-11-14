@@ -21,6 +21,7 @@ import { styled } from './styles/material';
 import { useDefaultProps } from './system/theming';
 import { clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
 import { createChainedFunction, extractEventHandlers, ownerDocument, useEventCallback, useForkRef, useSlotProps } from './utils';
+import type { SxProps } from './types';
 
 export { ModalManager } from './ModalManager';
 
@@ -40,7 +41,7 @@ export interface ModalProps {
     slotProps?: { backdrop?: Record<string, any> };
     closeAfterTransition?: boolean;
     disableEnforceFocus?: boolean;
-    sx?: any;
+    sx?: SxProps;
     className?: string;
     style?: React.CSSProperties;
 }

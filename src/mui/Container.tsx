@@ -8,6 +8,7 @@ import * as React from 'react';
 import { useDefaultProps } from './system/theming';
 import { capitalize, clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
 import { styled } from './styles/material';
+import type { DivProps, StyledComponent } from './types';
 
 export const containerClasses = generateUtilityClasses('MuiContainer', [
     'root', 'disableGutters', 'fixed', 'maxWidthXs', 'maxWidthSm', 'maxWidthMd', 'maxWidthLg', 'maxWidthXl',
@@ -52,7 +53,7 @@ const ContainerRoot = styled('div', {
     }),
 );
 
-export type ContainerProps = Record<string, any>;
+export type ContainerProps = DivProps;
 
 const Container = React.forwardRef<any, ContainerProps>(function Container(inProps, ref) {
     const props = useDefaultProps({ props: inProps, name: 'MuiContainer' });
@@ -60,6 +61,6 @@ const Container = React.forwardRef<any, ContainerProps>(function Container(inPro
     const ownerState = { ...props, component, disableGutters, fixed, maxWidth };
     const classes = useUtilityClasses(ownerState);
     return <ContainerRoot as={component} ownerState={ownerState} className={clsx(classes.root, className)} ref={ref} {...other} />;
-}) as any;
+}) as any as StyledComponent<ContainerProps>;
 
 export default Container;

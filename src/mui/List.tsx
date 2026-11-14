@@ -20,6 +20,7 @@ import { useDefaultProps } from './system/theming';
 import { capitalize, clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
 import Typography from './Typography';
 import { useEnhancedEffect, useForkRef } from './utils';
+import type { SxProps } from './types';
 
 export const ListContext = React.createContext<{ dense?: boolean; alignItems?: string; disableGutters?: boolean }>({});
 
@@ -37,7 +38,7 @@ export interface ListProps extends Omit<React.HTMLAttributes<HTMLUListElement>, 
     dense?: boolean;
     disablePadding?: boolean;
     subheader?: React.ReactNode;
-    sx?: any;
+    sx?: SxProps;
 }
 
 const ListRoot = styled('ul', {
@@ -56,7 +57,7 @@ const ListRoot = styled('ul', {
     ...(ownerState.subheader && { paddingTop: 0 }),
 }));
 
-export const List = React.forwardRef<HTMLUListElement, ListProps>(function List(inProps, ref) {
+export const List = React.forwardRef<any, ListProps>(function List(inProps, ref) {
     const props = useDefaultProps({ props: inProps as ListProps & Record<string, any>, name: 'MuiList' });
     const { children, className, component = 'ul', dense = false, disablePadding = false, subheader, ...other } = props;
     const context = React.useMemo(() => ({ dense }), [dense]);
@@ -88,7 +89,7 @@ export interface ListItemButtonProps extends Omit<React.HTMLAttributes<HTMLDivEl
     dense?: boolean;
     disableRipple?: boolean;
     disabled?: boolean;
-    sx?: any;
+    sx?: SxProps;
     [dataAttribute: `data-${string}`]: any;
 }
 
@@ -205,7 +206,7 @@ export const listItemClasses = generateUtilityClasses('MuiListItem', [
 export interface ListItemProps extends Omit<React.HTMLAttributes<HTMLLIElement>, 'color'> {
     children?: React.ReactNode;
     disablePadding?: boolean;
-    sx?: any;
+    sx?: SxProps;
 }
 
 export const ListItemRoot = styled('div', {
@@ -319,7 +320,7 @@ export const listItemIconClasses = generateUtilityClasses('MuiListItemIcon', ['r
 export interface ListItemIconProps {
     children?: React.ReactNode;
     className?: string;
-    sx?: any;
+    sx?: SxProps;
 }
 
 const ListItemIconRoot = styled('div', {
@@ -361,7 +362,7 @@ export interface ListItemTextProps {
     primaryTypographyProps?: Record<string, any>;
     secondaryTypographyProps?: Record<string, any>;
     className?: string;
-    sx?: any;
+    sx?: SxProps;
 }
 
 const ListItemTextRoot = styled('div', {
@@ -432,7 +433,7 @@ export interface ListSubheaderProps {
     children?: React.ReactNode;
     disableSticky?: boolean;
     className?: string;
-    sx?: any;
+    sx?: SxProps;
 }
 
 const ListSubheaderRoot = styled('li', {

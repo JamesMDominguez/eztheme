@@ -9,6 +9,7 @@ import { alpha } from '../color';
 import { useDefaultProps } from './system/theming';
 import { clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
 import { styled } from './styles/material';
+import type { DivProps, StyledComponent } from './types';
 
 export function getDividerUtilityClass(slot: string) {
     return generateUtilityClass('MuiDivider', slot);
@@ -111,7 +112,7 @@ const DividerWrapper = styled('span', {
     }),
 }));
 
-export type DividerProps = Record<string, any>;
+export type DividerProps = DivProps;
 
 const Divider = React.forwardRef<any, DividerProps>(function Divider(inProps, ref) {
     const props = useDefaultProps({ props: inProps, name: 'MuiDivider' });
@@ -139,7 +140,7 @@ const Divider = React.forwardRef<any, DividerProps>(function Divider(inProps, re
             ) : null}
         </DividerRoot>
     );
-}) as any;
+}) as any as StyledComponent<DividerProps>;
 
 Divider.muiSkipListHighlight = true;
 

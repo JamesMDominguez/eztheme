@@ -20,6 +20,7 @@ import { useDefaultProps } from './system/theming';
 import { capitalize, clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
 import TextareaAutosize from './TextareaAutosize';
 import { isHostComponent, useEnhancedEffect, useForkRef } from './utils';
+import type { SxProps } from './types';
 
 export function getInputBaseUtilityClass(slot: string) {
     return generateUtilityClass('MuiInputBase', slot);
@@ -64,7 +65,7 @@ export interface InputBaseProps {
     inputRef?: React.Ref<any>;
     className?: string;
     classes?: Record<string, any>;
-    sx?: any;
+    sx?: SxProps;
     style?: React.CSSProperties;
     title?: string;
     'aria-describedby'?: string;

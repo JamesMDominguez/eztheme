@@ -10,6 +10,7 @@ import { PersonIcon } from './internalIcons';
 import { styled } from './styles/material';
 import { useDefaultProps } from './system/theming';
 import { clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
+import type { SxProps } from './types';
 
 export function getAvatarUtilityClass(slot: string) {
     return generateUtilityClass('MuiAvatar', slot);
@@ -25,7 +26,7 @@ export interface AvatarProps {
     children?: React.ReactNode;
     className?: string;
     classes?: Record<string, string>;
-    sx?: any;
+    sx?: SxProps;
     style?: React.CSSProperties;
     title?: string;
     [dataOrAria: `data-${string}` | `aria-${string}`]: any;

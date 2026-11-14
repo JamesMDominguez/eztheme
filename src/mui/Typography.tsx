@@ -8,6 +8,7 @@ import { extendSxProp } from './system/styleFunctionSx';
 import { useDefaultProps } from './system/theming';
 import { capitalize, clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
 import { styled } from './styles/material';
+import type { DivProps, StyledComponent } from './types';
 
 export function getTypographyUtilityClass(slot: string) {
     return generateUtilityClass('MuiTypography', slot);
@@ -74,7 +75,7 @@ const colorTransformations: Record<string, string> = {
 
 const transformDeprecatedColors = (color: any) => colorTransformations[color] || color;
 
-export type TypographyProps = Record<string, any>;
+export type TypographyProps = DivProps;
 
 const Typography = React.forwardRef<any, TypographyProps>(function Typography(inProps, ref) {
     const themeProps = useDefaultProps({ props: inProps, name: 'MuiTypography' });
@@ -95,6 +96,6 @@ const Typography = React.forwardRef<any, TypographyProps>(function Typography(in
     const Component = component || (paragraph ? 'p' : variantMapping[variant] || defaultVariantMapping[variant]) || 'span';
     const classes = useUtilityClasses(ownerState);
     return <TypographyRoot as={Component} ref={ref} ownerState={ownerState} className={clsx(classes.root, className)} {...other} />;
-}) as any;
+}) as any as StyledComponent<TypographyProps>;
 
 export default Typography;

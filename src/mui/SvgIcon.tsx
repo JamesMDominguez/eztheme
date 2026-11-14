@@ -9,6 +9,7 @@ import * as React from 'react';
 import { styled } from './styles/material';
 import { useDefaultProps } from './system/theming';
 import { capitalize, clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
+import type { ElementProps, StyledComponent } from './types';
 
 export function getSvgIconUtilityClass(slot: string) {
     return generateUtilityClass('MuiSvgIcon', slot);
@@ -43,7 +44,7 @@ const SvgIconRoot = styled('svg', {
         ?? ({ action: (theme.vars || theme).palette?.action?.active, disabled: (theme.vars || theme).palette?.action?.disabled, inherit: undefined } as Record<string, any>)[ownerState.color],
 }));
 
-export type SvgIconProps = Record<string, any>;
+export type SvgIconProps = ElementProps<React.SVGProps<SVGSVGElement>, { fontSize?: string; color?: string; titleAccess?: string; htmlColor?: string; inheritViewBox?: boolean }>;
 
 const SvgIcon = React.forwardRef<any, SvgIconProps>(function SvgIcon(inProps, ref) {
     const props = useDefaultProps({ props: inProps, name: 'MuiSvgIcon' });
@@ -75,7 +76,7 @@ const SvgIcon = React.forwardRef<any, SvgIconProps>(function SvgIcon(inProps, re
             {titleAccess ? <title>{titleAccess}</title> : null}
         </SvgIconRoot>
     );
-}) as any;
+}) as any as StyledComponent<SvgIconProps>;
 
 SvgIcon.muiName = 'SvgIcon';
 

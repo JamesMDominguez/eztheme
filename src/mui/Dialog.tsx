@@ -24,6 +24,7 @@ import { capitalize, clsx, composeClasses, generateUtilityClass, generateUtility
 import { Fade } from './transitions';
 import Typography from './Typography';
 import { useId } from './utils';
+import type { SxProps } from './types';
 
 type Timeout = number | { appear?: number; enter?: number; exit?: number };
 
@@ -56,7 +57,7 @@ export interface DialogProps {
     TransitionProps?: Record<string, any>;
     'aria-labelledby'?: string;
     className?: string;
-    sx?: any;
+    sx?: SxProps;
 }
 
 const DialogBackdrop = styled(Backdrop, { name: 'MuiDialog', slot: 'Backdrop' })({
@@ -254,7 +255,7 @@ export interface DialogTitleProps {
     children?: React.ReactNode;
     id?: string;
     className?: string;
-    sx?: any;
+    sx?: SxProps;
 }
 
 const DialogTitleRoot = styled(Typography, {
@@ -287,7 +288,7 @@ export interface DialogContentProps {
     children?: React.ReactNode;
     dividers?: boolean;
     className?: string;
-    sx?: any;
+    sx?: SxProps;
 }
 
 const DialogContentRoot = styled('div', {
@@ -335,7 +336,7 @@ export const dialogContentTextClasses = generateUtilityClasses('MuiDialogContent
 export interface DialogContentTextProps {
     children?: React.ReactNode;
     className?: string;
-    sx?: any;
+    sx?: SxProps;
 }
 
 const DialogContentTextRoot = styled(Typography, {
@@ -365,7 +366,7 @@ export const dialogActionsClasses = generateUtilityClasses('MuiDialogActions', [
 export interface DialogActionsProps {
     children?: React.ReactNode;
     className?: string;
-    sx?: any;
+    sx?: SxProps;
 }
 
 const DialogActionsRoot = styled('div', {

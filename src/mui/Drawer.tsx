@@ -16,6 +16,7 @@ import { useDefaultProps } from './system/theming';
 import { capitalize, clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
 import { Slide } from './transitions';
 import { useRtl } from './utils';
+import type { SxProps } from './types';
 
 export function getDrawerUtilityClass(slot: string) {
     return generateUtilityClass('MuiDrawer', slot);
@@ -37,7 +38,7 @@ export interface DrawerProps {
     slotProps?: { backdrop?: Record<string, any> };
     children?: React.ReactNode;
     className?: string;
-    sx?: any;
+    sx?: SxProps;
     onMouseEnter?: React.MouseEventHandler<HTMLDivElement>;
     onMouseLeave?: React.MouseEventHandler<HTMLDivElement>;
 }

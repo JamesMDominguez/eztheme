@@ -10,6 +10,7 @@ import { createUnarySpacing, getValue, handleBreakpoints, mergeBreakpointsInOrde
 import { useDefaultProps } from './system/theming';
 import { clsx, composeClasses, deepmerge, generateUtilityClass } from './system/utils';
 import { styled } from './styles/material';
+import type { DivProps, StyledComponent } from './types';
 
 function joinChildren(children: React.ReactNode, separator: React.ReactElement) {
     const childrenArray = React.Children.toArray(children).filter(Boolean);
@@ -64,7 +65,7 @@ export const style = ({ ownerState, theme }: any) => {
 
 const StackRoot = styled('div', { name: 'MuiStack', slot: 'Root', overridesResolver: (_props, styles) => styles.root })(style);
 
-export type StackProps = Record<string, any>;
+export type StackProps = DivProps;
 
 const Stack = React.forwardRef<any, StackProps>(function Stack(inProps, ref) {
     const themeProps = useDefaultProps({ props: inProps, name: 'MuiStack' });
@@ -77,6 +78,6 @@ const Stack = React.forwardRef<any, StackProps>(function Stack(inProps, ref) {
             {divider ? joinChildren(children, divider) : children}
         </StackRoot>
     );
-}) as any;
+}) as any as StyledComponent<StackProps>;
 
 export default Stack;

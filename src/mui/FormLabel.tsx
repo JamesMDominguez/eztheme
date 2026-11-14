@@ -10,6 +10,7 @@ import { formControlState, useFormControl } from './FormControlContext';
 import { styled } from './styles/material';
 import { useDefaultProps } from './system/theming';
 import { capitalize, clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
+import type { SxProps } from './types';
 
 export function getFormLabelUtilityClasses(slot: string) {
     return generateUtilityClass('MuiFormLabel', slot);
@@ -25,7 +26,7 @@ export interface FormLabelProps extends React.LabelHTMLAttributes<HTMLLabelEleme
     focused?: boolean;
     required?: boolean;
     classes?: Record<string, string>;
-    sx?: any;
+    sx?: SxProps;
 }
 
 const useUtilityClasses = (ownerState: any) => {

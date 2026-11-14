@@ -10,6 +10,7 @@ import { handleBreakpoints, resolveBreakpointValues } from './system/style';
 import { useDefaultProps } from './system/theming';
 import { clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
 import { styled, useTheme } from './styles/material';
+import type { DivProps, StyledComponent } from './types';
 
 export function getGridUtilityClass(slot: string) {
     return generateUtilityClass('MuiGrid', slot);
@@ -196,7 +197,7 @@ const useUtilityClasses = (ownerState: any) => {
     return composeClasses(slots, getGridUtilityClass, classes);
 };
 
-export type GridProps = Record<string, any>;
+export type GridProps = DivProps;
 
 const Grid = React.forwardRef<any, GridProps>(function Grid(inProps, ref) {
     const themeProps = useDefaultProps({ props: inProps, name: 'MuiGrid' });
@@ -239,6 +240,6 @@ const Grid = React.forwardRef<any, GridProps>(function Grid(inProps, ref) {
             <GridRoot ownerState={ownerState} className={clsx(classes.root, className)} as={component} ref={ref} {...otherFiltered} />
         </GridContext.Provider>
     );
-}) as any;
+}) as any as StyledComponent<GridProps>;
 
 export default Grid;

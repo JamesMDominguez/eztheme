@@ -15,8 +15,9 @@ import { useDefaultProps } from './system/theming';
 import { clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
 import { Collapse } from './transitions';
 import { useSlot } from './utils';
+import type { SxProps } from './types';
 
-type Common = { className?: string; classes?: Record<string, string>; sx?: any; style?: React.CSSProperties; children?: React.ReactNode; [dataOrAria: `data-${string}` | `aria-${string}`]: any };
+type Common = { className?: string; classes?: Record<string, string>; sx?: SxProps; style?: React.CSSProperties; children?: React.ReactNode; [dataOrAria: `data-${string}` | `aria-${string}`]: any };
 
 const AccordionContext = React.createContext<any>({});
 

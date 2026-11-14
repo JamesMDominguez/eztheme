@@ -23,6 +23,7 @@ import { styled, rootShouldForwardProp } from './styles/material';
 import { useDefaultProps } from './system/theming';
 import { clsx, deepmerge } from './system/utils';
 import { getReactElementRef, useForkRef } from './utils';
+import type { SxProps } from './types';
 
 export { selectClasses, getSelectUtilityClasses } from './SelectInput';
 
@@ -44,7 +45,7 @@ export interface SelectProps<T = unknown> {
     inputProps?: Record<string, any>;
     input?: React.ReactElement<any>;
     className?: string;
-    sx?: any;
+    sx?: SxProps;
     'aria-label'?: string;
 }
 

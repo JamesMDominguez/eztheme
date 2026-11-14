@@ -12,6 +12,7 @@ import { LINEARPROGRESS__T, LINEARPROGRESS__T2, LINEARPROGRESS__T5, LINEARPROGRE
 import { styled } from './styles/material';
 import { useDefaultProps } from './system/theming';
 import { capitalize, clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
+import type { SxProps } from './types';
 
 export function getLinearProgressUtilityClass(slot: string) {
     return generateUtilityClass('MuiLinearProgress', slot);
@@ -28,7 +29,7 @@ export interface LinearProgressProps {
     color?: 'inherit' | 'primary' | 'secondary' | 'error' | 'info' | 'success' | 'warning';
     className?: string;
     classes?: Record<string, string>;
-    sx?: any;
+    sx?: SxProps;
     style?: React.CSSProperties;
     [dataOrAria: `data-${string}` | `aria-${string}`]: any;
 }

@@ -11,6 +11,7 @@ import ButtonBase from './ButtonBase';
 import { rootShouldForwardProp, styled } from './styles/material';
 import { useDefaultProps } from './system/theming';
 import { capitalize, clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
+import type { SxProps } from './types';
 
 export function getFabUtilityClass(slot: string) {
     return generateUtilityClass('MuiFab', slot);
@@ -23,7 +24,7 @@ export const fabClasses = generateUtilityClasses('MuiFab', [
 export interface FabProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
     variant?: 'circular' | 'extended';
     classes?: Record<string, string>;
-    sx?: any;
+    sx?: SxProps;
     [dataOrAria: `data-${string}` | `aria-${string}`]: any;
 }
 

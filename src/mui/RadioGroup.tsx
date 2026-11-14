@@ -10,6 +10,7 @@ import * as React from 'react';
 import FormGroup from './FormGroup';
 import { clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
 import { useControlled, useForkRef, useId } from './utils';
+import type { SxProps } from './types';
 
 export function getRadioGroupUtilityClass(slot: string) {
     return generateUtilityClass('MuiRadioGroup', slot);
@@ -37,7 +38,7 @@ export interface RadioGroupProps extends Omit<React.HTMLAttributes<HTMLDivElemen
     name?: string;
     row?: boolean;
     classes?: Record<string, string>;
-    sx?: any;
+    sx?: SxProps;
 }
 
 const useUtilityClasses = (props: any) => {

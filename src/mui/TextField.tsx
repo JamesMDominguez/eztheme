@@ -23,6 +23,7 @@ import { styled } from './styles/material';
 import { useDefaultProps } from './system/theming';
 import { clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
 import { useId } from './utils';
+import type { SxProps } from './types';
 
 export function getTextFieldUtilityClass(slot: string) {
     return generateUtilityClass('MuiTextField', slot);
@@ -59,7 +60,7 @@ export interface TextFieldProps extends Omit<React.HTMLAttributes<HTMLDivElement
     InputLabelProps?: Partial<InputLabelProps> & Record<string, any>;
     inputRef?: React.Ref<any>;
     classes?: Record<string, string>;
-    sx?: any;
+    sx?: SxProps;
     select?: boolean;
     SelectProps?: Pick<SelectProps, 'renderValue' | 'MenuProps'>;
     children?: React.ReactNode;

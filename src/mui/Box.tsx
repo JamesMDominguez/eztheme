@@ -11,6 +11,7 @@ import { useSystemTheme } from './system/theming';
 import { ClassNameGenerator, clsx, generateUtilityClasses } from './system/utils';
 import { createTheme } from './styles/createTheme';
 import { THEME_ID } from './styles/material';
+import type { DivProps, StyledComponent } from './types';
 
 export const boxClasses = generateUtilityClasses('MuiBox', ['root']);
 
@@ -18,7 +19,7 @@ const defaultTheme = createTheme();
 
 const BoxRoot = createEmotionStyled('div', { shouldForwardProp: (prop) => prop !== 'theme' && prop !== 'sx' && prop !== 'as' })(styleFunctionSx);
 
-export type BoxProps = Record<string, any>;
+export type BoxProps = DivProps;
 
 const Box = React.forwardRef<any, BoxProps>(function Box(inProps, ref) {
     const theme = useSystemTheme(defaultTheme);
@@ -32,6 +33,6 @@ const Box = React.forwardRef<any, BoxProps>(function Box(inProps, ref) {
             {...other}
         />
     );
-}) as any;
+}) as any as StyledComponent<BoxProps>;
 
 export default Box;

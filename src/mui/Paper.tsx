@@ -10,6 +10,7 @@ import { useDefaultProps } from './system/theming';
 import { clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
 import { getOverlayAlpha } from './styles/createTheme';
 import { styled, useTheme } from './styles/material';
+import type { DivProps, StyledComponent } from './types';
 
 export function getPaperUtilityClass(slot: string) {
     return generateUtilityClass('MuiPaper', slot);
@@ -48,7 +49,7 @@ export const PaperRoot = styled('div', {
     }),
 }));
 
-export type PaperProps = Record<string, any>;
+export type PaperProps = DivProps;
 
 const Paper = React.forwardRef<any, PaperProps>(function Paper(inProps, ref) {
     const props = useDefaultProps({ props: inProps, name: 'MuiPaper' });
@@ -63,6 +64,6 @@ const Paper = React.forwardRef<any, PaperProps>(function Paper(inProps, ref) {
         }
     }
     return <PaperRoot as={component} ownerState={ownerState} className={clsx(classes.root, className)} ref={ref} {...other} />;
-}) as any;
+}) as any as StyledComponent<PaperProps>;
 
 export default Paper;

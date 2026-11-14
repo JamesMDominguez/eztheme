@@ -114,6 +114,27 @@ import { StyleRegistry } from '@ezinputs/ui/mui/registry';
 
 Its tags are marked `data-ez-css`, not `data-emotion`, so the two engines never adopt each other's styles.
 
+### Step 4: the switch (done)
+
+The app now runs this layer. Its imports didn't change: `@mui/material` and its subpaths, `@mui/icons-material`
+and `@mui/utils` resolve here.
+
+| Where | How |
+|---|---|
+| Next (Turbopack) and `tsc` | `paths` in the root `tsconfig.json`. Next applies them to every file it compiles. |
+| Jest, project `app` | Next's SWC transform applies the same `paths`, and `moduleNameMapper` covers files it doesn't transform. |
+| Jest, project `ui` (`__tests__/ui`) | Not aliased. These tests compare this layer against the real MUI and Emotion, so `jest.config.js` takes the `@mui` entries out of that project's transform. |
+
+- `src/mui/icons/` is `@mui/icons-material`: each icon the app imports, as `createSvgIcon(glyph, name)` on our
+  SvgIcon, so it keeps MUI's classes, `sx`, `fontSize`, `color` and `data-testid`. Run
+  `node scripts/codegen/generate-mui-icons.mjs` when the app imports a new one. `__tests__/ui/muiIcons.test.tsx`
+  checks each against MUI's.
+- `src/mui/muiUtils.ts` is `@mui/utils` (`deepmerge`).
+- `src/mui/types.ts` holds the shared prop types (`SxProps`, element props, `StyledComponent`), so the app's
+  handlers and `sx` callbacks stay typed.
+- `@mui/*` and `@emotion/*` are devDependencies now, kept as the reference for `__tests__/ui` and the icon
+  generator. No app code reaches them.
+
 ## The MUI list
 
 `still-on-mui.json` (in this folder) lists every file that still imports `@mui/*` (238 when the move started). It only

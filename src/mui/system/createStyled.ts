@@ -88,13 +88,22 @@ export interface MuiStyledOptions {
     target?: string;
 }
 
+/** The props a style function receives: the component's own, the theme, and its ownerState. */
+export type StyleFunctionProps<P> = P & { theme: any; ownerState?: any; [prop: string]: any };
+type StyleArg<P> = ((props: StyleFunctionProps<P>) => any) | object | string | number | boolean | null | undefined;
+
+/** `styled(tag, options)`: takes styles (or a template), with the extra props as a type argument as in MUI. */
+export interface StyledResolver {
+    <P extends object = object>(first: StyleArg<P> | TemplateStringsArray, ...rest: Array<StyleArg<P>>): any;
+}
+
 export default function createStyled(input: CreateStyledOptions = {}) {
     const { themeId, defaultTheme = systemDefaultTheme, rootShouldForwardProp = shouldForwardProp, slotShouldForwardProp = shouldForwardProp } = input;
 
     const systemSx: any = (props: any) => styleFunctionSx({ ...props, theme: resolveTheme({ ...props, defaultTheme, themeId }) });
     systemSx.__mui_systemSx = true;
 
-    return (tag: any, inputOptions: MuiStyledOptions = {}) => {
+    return (tag: any, inputOptions: MuiStyledOptions = {}): StyledResolver => {
         // Styling a styled component again: drop its sx, which runs last anyway.
         if (Array.isArray(tag.__emotion_styles)) tag.__emotion_styles = tag.__emotion_styles.filter((style: any) => !style?.__mui_systemSx);
 

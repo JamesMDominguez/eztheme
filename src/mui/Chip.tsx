@@ -15,6 +15,7 @@ import { styled } from './styles/material';
 import { useDefaultProps } from './system/theming';
 import { capitalize, clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
 import { useForkRef } from './utils';
+import type { SxProps } from './types';
 
 export function getChipUtilityClass(slot: string) {
     return generateUtilityClass('MuiChip', slot);
@@ -46,7 +47,7 @@ export interface ChipProps {
     onKeyUp?: React.KeyboardEventHandler<any>;
     className?: string;
     classes?: Record<string, string>;
-    sx?: any;
+    sx?: SxProps;
     title?: string;
     style?: React.CSSProperties;
     [dataOrAria: `data-${string}` | `aria-${string}`]: any;

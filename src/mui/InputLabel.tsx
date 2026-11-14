@@ -13,6 +13,7 @@ import FormLabel, { formLabelClasses } from './FormLabel';
 import { rootShouldForwardProp, styled } from './styles/material';
 import { useDefaultProps } from './system/theming';
 import { capitalize, clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
+import type { SxProps } from './types';
 
 export function getInputLabelUtilityClasses(slot: string) {
     return generateUtilityClass('MuiInputLabel', slot);
@@ -25,7 +26,7 @@ export const inputLabelClasses = generateUtilityClasses('MuiInputLabel', [
 export interface InputLabelProps extends React.LabelHTMLAttributes<HTMLLabelElement> {
     shrink?: boolean;
     classes?: Record<string, string>;
-    sx?: any;
+    sx?: SxProps;
 }
 
 const useUtilityClasses = (ownerState: any) => {

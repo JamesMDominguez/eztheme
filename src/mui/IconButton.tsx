@@ -10,6 +10,7 @@ import ButtonBase from './ButtonBase';
 import { styled } from './styles/material';
 import { useDefaultProps } from './system/theming';
 import { capitalize, clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
+import type { ButtonProps, StyledComponent } from './types';
 
 export function getIconButtonUtilityClass(slot: string) {
     return generateUtilityClass('MuiIconButton', slot);
@@ -77,7 +78,7 @@ const IconButtonRoot = styled(ButtonBase, {
     },
 );
 
-export type IconButtonProps = Record<string, any>;
+export type IconButtonProps = ButtonProps<{ color?: string; size?: 'small' | 'medium' | 'large'; edge?: 'start' | 'end' | false }>;
 
 const IconButton = React.forwardRef<any, IconButtonProps>(function IconButton(inProps, ref) {
     const props = useDefaultProps({ props: inProps, name: 'MuiIconButton' });
@@ -93,6 +94,6 @@ const IconButton = React.forwardRef<any, IconButtonProps>(function IconButton(in
             {children}
         </IconButtonRoot>
     );
-}) as any;
+}) as any as StyledComponent<IconButtonProps>;
 
 export default IconButton;

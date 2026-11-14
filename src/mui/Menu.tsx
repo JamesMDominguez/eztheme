@@ -17,6 +17,7 @@ import { styled, rootShouldForwardProp } from './styles/material';
 import { useDefaultProps } from './system/theming';
 import { clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
 import { useRtl, useSlotProps } from './utils';
+import type { SxProps } from './types';
 
 export function getMenuUtilityClass(slot: string) {
     return generateUtilityClass('MuiMenu', slot);
@@ -38,7 +39,7 @@ export interface MenuProps {
     container?: PortalContainer;
     disableScrollLock?: boolean;
     className?: string;
-    sx?: any;
+    sx?: SxProps;
 }
 
 const RTL_ORIGIN: PopoverOrigin = { vertical: 'top', horizontal: 'right' };

@@ -14,7 +14,8 @@
 
 export interface DecomposedColor {
     type: 'rgb' | 'rgba' | 'hsl' | 'hsla' | 'color';
-    values: Array<number | string>;
+    /** Numbers, as MUI types them; `any` because the hsl `%` and `color()` `/` forms are written into them in place. */
+    values: any[];
     colorSpace?: string;
 }
 

@@ -14,6 +14,7 @@ import { clsx, composeClasses, generateUtilityClass, generateUtilityClasses } fr
 import { TransitionGroup } from './transitions/TransitionGroup';
 import { useEventCallback, useForkRef, useIsFocusVisible, useTimeout } from './utils';
 import { ENTER_KEYFRAME, EXIT_KEYFRAME, PULSATE_KEYFRAME, RIPPLE_STYLES } from './ButtonBase.templates';
+import type { ButtonProps, StyledComponent } from './types';
 
 export function getButtonBaseUtilityClass(slot: string) {
     return generateUtilityClass('MuiButtonBase', slot);
@@ -240,7 +241,7 @@ export const ButtonBaseRoot = styled('button', { name: 'MuiButtonBase', slot: 'R
     '@media print': { colorAdjust: 'exact' },
 });
 
-export type ButtonBaseProps = Record<string, any>;
+export type ButtonBaseProps = ButtonProps;
 
 const ButtonBase = React.forwardRef<any, ButtonBaseProps>(function ButtonBase(inProps, ref) {
     const props = useDefaultProps({ props: inProps, name: 'MuiButtonBase' });
@@ -414,6 +415,6 @@ const ButtonBase = React.forwardRef<any, ButtonBaseProps>(function ButtonBase(in
             {enableTouchRipple ? <TouchRipple ref={handleRippleRef} center={centerRipple} {...TouchRippleProps} /> : null}
         </ButtonBaseRoot>
     );
-}) as any;
+}) as any as StyledComponent<ButtonBaseProps>;
 
 export default ButtonBase;

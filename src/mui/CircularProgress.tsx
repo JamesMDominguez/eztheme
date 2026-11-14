@@ -11,6 +11,7 @@ import { CIRCULARPROGRESS__T, CIRCULARPROGRESS__T2, CIRCULARPROGRESS__T3, CIRCUL
 import { styled } from './styles/material';
 import { useDefaultProps } from './system/theming';
 import { capitalize, clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
+import type { SxProps } from './types';
 
 export function getCircularProgressUtilityClass(slot: string) {
     return generateUtilityClass('MuiCircularProgress', slot);
@@ -28,7 +29,7 @@ export interface CircularProgressProps {
     variant?: 'indeterminate' | 'determinate';
     className?: string;
     classes?: Record<string, string>;
-    sx?: any;
+    sx?: SxProps;
     style?: React.CSSProperties;
     [dataOrAria: `data-${string}` | `aria-${string}`]: any;
 }

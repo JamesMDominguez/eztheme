@@ -12,6 +12,7 @@ import { formControlState, useFormControl } from './FormControlContext';
 import { styled } from './styles/material';
 import { useDefaultProps } from './system/theming';
 import { capitalize, clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
+import type { SxProps } from './types';
 
 export function getFormHelperTextUtilityClasses(slot: string) {
     return generateUtilityClass('MuiFormHelperText', slot);
@@ -21,7 +22,7 @@ export const formHelperTextClasses = generateUtilityClasses('MuiFormHelperText',
 
 export interface FormHelperTextProps extends React.HTMLAttributes<HTMLParagraphElement> {
     classes?: Record<string, string>;
-    sx?: any;
+    sx?: SxProps;
 }
 
 const useUtilityClasses = (ownerState: any) => {
