@@ -22,3 +22,4 @@ export { default as IconButton, iconButtonClasses, getIconButtonUtilityClass } f
 export * from './groups/inputs';
 export * from './groups/overlays';
 export * from './groups/display';
+export * from './groups/select';

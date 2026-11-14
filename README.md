@@ -57,7 +57,7 @@ The foundation is in place:
 | inputs | Button, Fab, InputBase, Input, OutlinedInput, FilledInput, InputLabel, FormLabel, FormControl, FormHelperText, FormControlLabel, FormGroup, InputAdornment, TextField (not its `select` mode), TextareaAutosize, Checkbox, Radio, RadioGroup, Switch | `groups/inputs.ts` |
 | overlays and lists | Portal, Modal, Backdrop, Dialog*, Popover, Popper, Menu, MenuList, MenuItem, List, ListItem, ListItemButton, ListItemIcon, ListItemText, ListSubheader, Tooltip, Drawer, ClickAwayListener | `groups/overlays.ts` |
 | display | Chip, Avatar, Badge, Alert, Skeleton, CircularProgress, LinearProgress, Table*, Card, CardContent, Stepper, Step, StepLabel, StepContent, Accordion*, BottomNavigation*, CssBaseline, usePagination | `groups/display.ts` |
-| last, once those merge | Select, TextField's `select` mode, Autocomplete | |
+| select, once those merged | Select (with SelectInput), TextField's `select` mode, Autocomplete, useAutocomplete | `groups/select.ts` |
 
 **Faithful and lean (decided 2026-11-13).** On screen, each component is MUI. In code, it's only what
 ezinputs uses:

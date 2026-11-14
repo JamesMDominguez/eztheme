@@ -2,11 +2,11 @@
 /**
  * MenuList. Ported from @mui/material 5.18 MenuList (MIT, MUI team), lean:
  * the props ezinputs passes — dense, subheader, sx, aria-label, role — and
- * what Menu passes it (actions, autoFocus, autoFocusItem, variant, onKeyDown).
+ * what Menu passes it (actions, autoFocus, autoFocusItem, variant, onKeyDown;
+ * Select's disableListWrap).
  * A List with role="menu" and MUI's keyboard handling: arrows, Home/End and
  * type-to-jump move focus between items, skipping disabled ones; the first
- * (or first selected) item takes tabIndex 0. Not ported: `disabledItemsFocusable`,
- * `disableListWrap`.
+ * (or first selected) item takes tabIndex 0. Not ported: `disabledItemsFocusable`.
  */
 import * as React from 'react';
 import { List, type ListProps } from './List';
@@ -21,6 +21,7 @@ export interface MenuListInternalProps extends MenuListProps {
     actions?: React.Ref<{ adjustStyleForScrollbar: (containerElement: HTMLElement, options: { direction: 'ltr' | 'rtl' }) => HTMLElement | null }>;
     autoFocus?: boolean;
     autoFocusItem?: boolean;
+    disableListWrap?: boolean;
     variant?: 'menu' | 'selectedMenu';
 }
 
@@ -73,9 +74,8 @@ function moveFocus(list: HTMLElement, currentFocus: Element | null, disableListW
 
 /** The component, typed with the props Menu passes it too. */
 export const MenuListBase = React.forwardRef<HTMLUListElement, MenuListInternalProps>(function MenuList(props, ref) {
-    const { actions, autoFocus = false, autoFocusItem = false, children, className, onKeyDown, variant = 'selectedMenu', ...other } = props;
+    const { actions, autoFocus = false, autoFocusItem = false, children, className, disableListWrap = false, onKeyDown, variant = 'selectedMenu', ...other } = props;
     const disabledItemsFocusable = false;
-    const disableListWrap = false;
     const listRef = React.useRef<HTMLUListElement | null>(null);
     const textCriteriaRef = React.useRef<TextCriteria>({ keys: [], repeating: true, previousKeyMatched: true, lastTime: null });
 

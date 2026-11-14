@@ -6,13 +6,10 @@
  *
  * Lean: the props ezinputs passes, directly and through Autocomplete's
  * `renderInput` params (`id`, `disabled`, `fullWidth`, `size`,
- * `InputLabelProps`, `InputProps`, `inputProps`). Not ported:
- * `FormHelperTextProps`, `color`, `margin`, `focused`.
- *
- * TODO(select): MUI's `select` mode (`select`, `SelectProps`, `children`)
- * renders a Select around the input element. It comes with Select, after the
- * inputs and overlays groups merge; until then `select` is not accepted here
- * and Select is deliberately not imported.
+ * `InputLabelProps`, `InputProps`, `inputProps`), and the `select` mode
+ * (`select`, `SelectProps` with `renderValue` and `MenuProps`, `children`),
+ * which renders a Select around the input element. Not ported:
+ * `FormHelperTextProps`, `color`, `margin`, `focused`, `SelectProps.native`.
  */
 import * as React from 'react';
 import FilledInput from './FilledInput';
@@ -21,6 +18,7 @@ import FormHelperText from './FormHelperText';
 import Input from './Input';
 import InputLabel, { type InputLabelProps } from './InputLabel';
 import OutlinedInput from './OutlinedInput';
+import Select, { type SelectProps } from './Select';
 import { styled } from './styles/material';
 import { useDefaultProps } from './system/theming';
 import { clsx, composeClasses, generateUtilityClass, generateUtilityClasses } from './system/utils';
@@ -62,6 +60,9 @@ export interface TextFieldProps extends Omit<React.HTMLAttributes<HTMLDivElement
     inputRef?: React.Ref<any>;
     classes?: Record<string, string>;
     sx?: any;
+    select?: boolean;
+    SelectProps?: Pick<SelectProps, 'renderValue' | 'MenuProps'>;
+    children?: React.ReactNode;
 }
 
 const variantComponent: Record<string, React.ElementType> = {
@@ -83,6 +84,7 @@ const TextField = React.forwardRef<HTMLDivElement, TextFieldProps>(function Text
     const {
         autoComplete,
         autoFocus = false,
+        children,
         className,
         defaultValue,
         disabled = false,
@@ -105,19 +107,26 @@ const TextField = React.forwardRef<HTMLDivElement, TextFieldProps>(function Text
         placeholder,
         required = false,
         rows,
+        select = false,
+        SelectProps,
         type,
         value,
         variant = 'outlined',
         ...other
     } = props;
     const color = 'primary';
-    const ownerState = { ...props, autoFocus, color, disabled, error, fullWidth, multiline, required, select: false, variant };
+    const ownerState = { ...props, autoFocus, color, disabled, error, fullWidth, multiline, required, select, variant };
     const classes = useUtilityClasses(ownerState);
 
     const InputMore: Record<string, any> = {};
     if (variant === 'outlined') {
         if (InputLabelProps && typeof InputLabelProps.shrink !== 'undefined') InputMore.notched = InputLabelProps.shrink;
         InputMore.label = label;
+    }
+    if (select) {
+        // unset defaults from textbox inputs
+        InputMore.id = undefined;
+        InputMore['aria-describedby'] = undefined;
     }
 
     const id = useId(idOverride);
@@ -168,8 +177,13 @@ const TextField = React.forwardRef<HTMLDivElement, TextFieldProps>(function Text
                     {label}
                 </InputLabel>
             )}
-            {/* TODO(select): `select ? <Select … input={InputElement}>{children}</Select> :` goes here. */}
-            {InputElement}
+            {select ? (
+                <Select {...({ 'aria-describedby': helperTextId, id, labelId: inputLabelId } as Record<string, unknown>)} value={value} input={InputElement} {...SelectProps}>
+                    {children}
+                </Select>
+            ) : (
+                InputElement
+            )}
             {helperText && <FormHelperText id={helperTextId}>{helperText}</FormHelperText>}
         </TextFieldRoot>
     );
