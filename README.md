@@ -21,6 +21,57 @@ The replacements for MUI, as a workspace package so the app and the other packag
 - **Nothing changes on screen.** Moving a file off MUI must diff clean with `npm run parity:diff`
   (`scripts/parity/`). A visual change is its own commit with its own reason.
 
+## The compatibility layer (`src/mui/`)
+
+The fast route in `docs/mui-removal-plan.md` ("The route now") makes one deliberate exception to the rules
+above. `src/mui/` is our own implementation of the `@mui/material` API the app uses. It takes the same
+props, emits the same DOM and the same `Mui*` classes, and keeps the theme CSS working. Once it's complete,
+`@mui/material` is aliased to it and MUI and Emotion leave the bundle without the ~225 files being edited.
+The rules above still apply to everything outside `src/mui/`.
+
+The foundation is in place:
+
+| Folder / file | What it is | Ported from (MIT, credited in each file) |
+|---|---|---|
+| `engine/` | The stand-in for Emotion: serializer, hash, stylis compiler, the `<style>` sheet, cache, `styled`, `Global`, and `StyleRegistry` for server rendering | `@emotion/serialize`, `hash`, `unitless`, `is-prop-valid`, `sheet`, `cache`, `react`, `styled`; `stylis` |
+| `system/` | `sx`, breakpoints, spacing, the system theme, MUI's `styled` (overrides, variants, `sx`), ThemeProvider, default props, `useMediaQuery`, GlobalStyles | `@mui/system`, `@mui/utils` |
+| `styles/` | `createTheme` (palette, typography, transitions, shadows, zIndex, mixins), material's ThemeProvider / `useTheme` / `styled`. `styles/index.ts` mirrors `@mui/material/styles` | `@mui/material/styles` |
+| `Box`, `Stack`, `Typography`, `Paper`, `Divider`, `Container`, `Grid` | The layout primitives, one file each, so `@mui/material/<Name>` can alias to `@ezinputs/ui/mui/<Name>` | `@mui/material`, `@mui/system` |
+| `index.ts` | `@mui/material`, as far as it goes so far | |
+
+The controls, overlays and display components come next (step 3 of the route), each in the same shape: a
+port of MUI's component, its classes, and its styles.
+
+**Proven equal, not assumed.** `__tests__/ui/mui*.test.*` compare everything against MUI and Emotion,
+running in the same test:
+
+- `muiEngine`: serialized text, class names, hashes and compiled rules, identical to Emotion's.
+- `muiTheme`: `getAppTheme` built on our `createTheme` against MUI's, for all 15 themes, scaled roundness,
+  a chosen font, a brand colour and photo glass. Compared key by key and in order, with every function
+  called on sample inputs.
+- `muiSx`: every `sx` prop in the codebase (5,049, of which about 3,700 evaluate outside their component)
+  under four themes. Same style object, same CSS.
+- `muiLayout`: each primitive across a spread of props in four themes. Same HTML (generated class names
+  included) and the same inserted CSS. Also covers `styled`, `styled(Paper)`, default props, nested themes
+  and GlobalStyles.
+- `muiSsr` and `muiHydration`: server output matches Emotion under ThemeRegistry; the browser adopts the
+  server's tags at the start of `<head>` (ahead of `globals.css`) and inserts nothing twice. Also
+  `useMediaQuery`.
+
+**One difference on purpose:** stylis's vendor prefixer is left out. Every prefixed declaration it wrote
+came before the standard one, which current browsers apply, so computed styles are unchanged. The full
+parity run at the switch confirms it.
+
+**Server rendering.** At the switch, ThemeRegistry's Emotion cache becomes:
+
+```tsx
+import { useServerInsertedHTML } from 'next/navigation';
+import { StyleRegistry } from '@ezinputs/ui/mui/registry';
+<StyleRegistry useServerInsertedHTML={useServerInsertedHTML}>{children}</StyleRegistry>
+```
+
+Its tags are marked `data-ez-css`, not `data-emotion`, so the two engines never adopt each other's styles.
+
 ## The MUI list
 
 `still-on-mui.json` (in this folder) lists every file that still imports `@mui/*` (238 when the move started). It only
