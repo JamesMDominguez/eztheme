@@ -21,3 +21,4 @@ export { default as Checkbox, checkboxClasses, getCheckboxUtilityClass } from '.
 export { default as Radio, radioClasses, getRadioUtilityClass } from '../Radio';
 export { default as RadioGroup, radioGroupClasses, getRadioGroupUtilityClass, useRadioGroup } from '../RadioGroup';
 export { default as Switch, switchClasses, getSwitchUtilityClass } from '../Switch';
+export type { SwitchProps } from '../Switch';
