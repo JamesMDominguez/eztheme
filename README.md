@@ -59,6 +59,21 @@ The foundation is in place:
 | display | Chip, Avatar, Badge, Alert, Skeleton, CircularProgress, LinearProgress, Table*, Card, CardContent, Stepper, Step, StepLabel, StepContent, Accordion*, BottomNavigation*, CssBaseline, usePagination | `groups/display.ts` |
 | last, once those merge | Select, TextField's `select` mode, Autocomplete | |
 
+**Faithful and lean (decided 2026-11-13).** On screen, each component is MUI. In code, it's only what
+ezinputs uses:
+
+- **Only the props the app passes.** The table at the end of `docs/mui-removal-plan.md` lists them per
+  export; confirm with a grep of `app/`, `features/` and `packages/`. Port those code paths, and leave out
+  MUI's options nobody passes (variants, slots, legacy aliases, CSS-variables branches). The component's
+  props type lists only what is supported, so at the switch `tsc` reports any use that was missed.
+- **For what it does support, the output is identical:** same DOM, classes and CSS, proven by
+  `muiCompare`. Every value of every prop the app uses gets a test case.
+- **The browser where it gives the same result,** for behaviour such as focus handling, scroll lock or
+  `inert`, never where it would change the DOM or computed styles.
+- **No dev-only baggage.** No prop-type checks, and no warnings for misuse the app doesn't commit.
+- **Later, not now:** the `ez-*` class on every component goes in as one pass at the switch, and anything
+  that changes the look (CSS Modules, dropping the ripple) waits until after it.
+
 **How a component is done:**
 
 - One file per export at `src/mui/<Name>.tsx`, so `@mui/material/<Name>` can alias to it.
