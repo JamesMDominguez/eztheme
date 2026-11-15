@@ -137,9 +137,16 @@ and `@mui/utils` resolve here.
 
 ## The MUI list
 
-`still-on-mui.json` (in this folder) lists every file that still imports `@mui/*` (238 when the move started). It only
-shrinks. When a file stops importing MUI, take it off the list; the ratchet test fails until you do.
-No new file may import MUI.
+`still-on-mui.json` (in this folder) lists every file that still imports `@mui/*`: 238 when the move started,
+225 at the switch. Since the switch those imports resolve to the compatibility layer, so the list means the
+files still written against the MUI API (`sx`, MUI's props, `Mui*` classes), not files that load MUI. It only
+shrinks. When a file moves to this package's own components, take it off the list; the ratchet test fails
+until you do. No new file may import `@mui/*`.
+
+`form-react` and `builder-react` import `@mui/*` too. Their standalone builds (`npm run build:packages`)
+typecheck against this layer's built types (`paths` in their `tsconfig.build.json`), and
+`scripts/rewrite-mui-imports.mjs` then points the `@mui/*` imports in their `dist` at `@ezinputs/ui/mui/…`.
+Neither package depends on MUI or Emotion.
 
 ## Icons
 
