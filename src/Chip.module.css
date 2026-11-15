@@ -84,7 +84,7 @@
 .deletable:focus-visible {
     background-color: var(--ez-action-selected-focus, rgba(0, 0, 0, 0.2));
 }
-.deletable.colored:focus-visible {
+.deletable:where(.colored):focus-visible {
     background-color: var(--_c-dark);
 }
 
@@ -103,8 +103,8 @@
 .clickable:active {
     box-shadow: var(--ez-shadow-1);
 }
-.clickable.colored:hover,
-.clickable.colored:focus-visible {
+.clickable:where(.colored):hover,
+.clickable:where(.colored):focus-visible {
     background-color: var(--_c-dark);
 }
 
@@ -123,14 +123,14 @@
 .outlined.small .icon { margin-left: 2px; }
 .outlined .deleteIcon { margin-right: 5px; }
 .outlined.small .deleteIcon { margin-right: 3px; }
-.outlined.colored {
+.outlined:where(.colored) {
     color: var(--_c-main);
     border: 1px solid color-mix(in srgb, var(--_c-main) 70%, transparent);
 }
-.outlined.colored.clickable:hover {
+.outlined:where(.colored).clickable:hover {
     background-color: color-mix(in srgb, var(--_c-main) var(--ez-action-hover-opacity, 4%), transparent);
 }
-.outlined.colored:focus-visible {
+.outlined:where(.colored):focus-visible {
     background-color: color-mix(in srgb, var(--_c-main) var(--ez-action-focus-opacity, 12%), transparent);
 }
 .outlined.colored .deleteIcon {
@@ -149,6 +149,6 @@
     padding-right: 12px;
     white-space: nowrap;
 }
-.outlined .label { padding-left: 11px; padding-right: 11px; }
-.small .label { padding-left: 8px; padding-right: 8px; }
-.small.outlined .label { padding-left: 7px; padding-right: 7px; }
+:where(.outlined) .label { padding-left: 11px; padding-right: 11px; }
+:where(.small) .label { padding-left: 8px; padding-right: 8px; }
+:where(.small.outlined) .label { padding-left: 7px; padding-right: 7px; }

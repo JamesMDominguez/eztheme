@@ -40,10 +40,10 @@
 .text {
     padding: 6px 8px;
 }
-.text:not(.inherit) {
+.text:where(:not(.inherit)) {
     color: var(--_b-text);
 }
-.text:not(.inherit):hover {
+.text:where(:not(.inherit)):hover {
     background-color: color-mix(in srgb, var(--_b-main) var(--ez-action-hover-opacity, 4%), transparent);
 }
 
@@ -52,11 +52,11 @@
     padding: 5px 15px;
     --_b-border: 1px solid currentColor;
 }
-.outlined:not(.inherit) {
+.outlined:where(:not(.inherit)) {
     color: var(--_b-otext);
     --_b-border: 1px solid color-mix(in srgb, var(--_b-main) 50%, transparent);
 }
-.outlined:not(.inherit):hover {
+.outlined:where(:not(.inherit)):hover {
     border: 1px solid var(--_b-main);
     background-color: color-mix(in srgb, var(--_b-main) var(--ez-action-hover-opacity, 4%), transparent);
 }
@@ -68,14 +68,14 @@
     --_b-shadow: var(--ez-shadow-2);
     --_b-shadow-active: var(--ez-shadow-8);
 }
-.contained:not(.inherit) {
+.contained:where(:not(.inherit)) {
     color: var(--_b-on);
     background-color: var(--_b-main);
 }
 .contained:hover {
     box-shadow: var(--ez-shadow-4);
 }
-.contained:not(.inherit):hover {
+.contained:where(:not(.inherit)):hover {
     background-color: var(--_b-dark);
 }
 .contained:focus-visible {
@@ -84,14 +84,14 @@
 
 @media (hover: none) {
     .root:hover,
-    .text:not(.inherit):hover,
-    .outlined:not(.inherit):hover {
+    .text:where(:not(.inherit)):hover,
+    .outlined:where(:not(.inherit)):hover {
         background-color: transparent;
     }
     .contained:hover {
         box-shadow: var(--ez-shadow-2);
     }
-    .contained:not(.inherit):hover {
+    .contained:where(:not(.inherit)):hover {
         background-color: var(--_b-main);
     }
 }
@@ -102,9 +102,9 @@
 }
 
 /* sizes */
-.small.text { padding: 4px 5px; font-size: 0.8125rem; }
-.small.outlined { padding: 3px 9px; font-size: 0.8125rem; }
-.small.contained { padding: 4px 10px; font-size: 0.8125rem; }
+.small:where(.text) { padding: 4px 5px; font-size: 0.8125rem; }
+.small:where(.outlined) { padding: 3px 9px; font-size: 0.8125rem; }
+.small:where(.contained) { padding: 4px 10px; font-size: 0.8125rem; }
 
 .fullWidth {
     width: 100%;
@@ -174,9 +174,9 @@
 }
 .startIcon { margin-right: 8px; margin-left: -4px; }
 .endIcon { margin-right: -4px; margin-left: 8px; }
-.small .startIcon { margin-left: -2px; }
-.small .endIcon { margin-right: -2px; }
-.small .startIcon > :nth-of-type(1),
-.small .endIcon > :nth-of-type(1) { font-size: 18px; }
-.medium .startIcon > :nth-of-type(1),
-.medium .endIcon > :nth-of-type(1) { font-size: 20px; }
+:where(.small) .startIcon { margin-left: -2px; }
+:where(.small) .endIcon { margin-right: -2px; }
+:where(.small) .startIcon > :nth-of-type(1),
+:where(.small) .endIcon > :nth-of-type(1) { font-size: 18px; }
+:where(.medium) .startIcon > :nth-of-type(1),
+:where(.medium) .endIcon > :nth-of-type(1) { font-size: 20px; }

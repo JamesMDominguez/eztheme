@@ -15,8 +15,8 @@
 
 .edgeStart { margin-left: -12px; }
 .edgeEnd { margin-right: -12px; }
-.small.edgeStart { margin-left: -3px; }
-.small.edgeEnd { margin-right: -3px; }
+.small:where(.edgeStart) { margin-left: -3px; }
+.small:where(.edgeEnd) { margin-right: -3px; }
 
 .inherit { color: inherit; }
 .primary { --_ib-main: var(--ez-accent); }

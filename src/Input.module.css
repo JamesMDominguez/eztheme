@@ -37,10 +37,10 @@
     color: var(--ez-text-disabled, rgba(0, 0, 0, 0.38));
     cursor: default;
 }
-.root.multiline {
+.root:where(.multiline) {
     padding: 4px 0 5px;
 }
-.root.multiline.small {
+.root:where(.multiline.small) {
     padding-top: 1px;
 }
 
@@ -68,10 +68,10 @@
 .outlined.disabled .outline {
     border-color: var(--ez-action-disabled, rgba(0, 0, 0, 0.26));
 }
-.outlined.adornedStart { padding-left: 14px; }
-.outlined.adornedEnd { padding-right: 14px; }
-.outlined.multiline { padding: 16.5px 14px; }
-.outlined.multiline.small { padding: 8.5px 14px; }
+.outlined:where(.adornedStart) { padding-left: 14px; }
+.outlined:where(.adornedEnd) { padding-right: 14px; }
+.outlined:where(.multiline) { padding: 16.5px 14px; }
+.outlined:where(.multiline.small) { padding: 8.5px 14px; }
 
 /* Input (standard) root: the underline */
 .standard {
@@ -166,8 +166,8 @@
     animation-duration: 5000s;
     animation-name: ez-auto-fill;
 }
-.small .input { padding-top: 1px; }
-.multiline .input {
+:where(.small) .input { padding-top: 1px; }
+:where(.multiline) .input {
     height: auto;
     resize: none;
     padding: 0;
@@ -178,7 +178,7 @@
 }
 
 /* OutlinedInput input */
-.outlined .input {
+:where(.outlined) .input {
     padding: 16.5px 14px;
 }
 .outlined .input:-webkit-autofill {
@@ -187,10 +187,10 @@
     caret-color: var(--ez-input-autofill-ink, auto);
     border-radius: inherit;
 }
-.outlined.small .input { padding: 8.5px 14px; }
-.outlined.multiline .input { padding: 0; }
-.outlined.adornedStart .input { padding-left: 0; }
-.outlined.adornedEnd .input { padding-right: 0; }
+:where(.outlined.small) .input { padding: 8.5px 14px; }
+:where(.outlined.multiline) .input { padding: 0; }
+:where(.outlined.adornedStart) .input { padding-left: 0; }
+:where(.outlined.adornedEnd) .input { padding-right: 0; }
 
 @keyframes ez-auto-fill { from { display: block; } }
 @keyframes ez-auto-fill-cancel { from { display: block; } }
@@ -282,10 +282,10 @@
     transform: translate(14px, 16px) scale(1);
     max-width: calc(100% - 24px);
 }
-.labelOutlined.labelSmall {
+.labelOutlined:where(.labelSmall) {
     transform: translate(14px, 9px) scale(1);
 }
-.labelOutlined.shrink {
+.labelOutlined:where(.shrink) {
     user-select: none;
     pointer-events: auto;
     max-width: calc(133% - 32px);
@@ -371,7 +371,7 @@
 .selectIconOpen {
     transform: rotate(180deg);
 }
-.outlined .selectIcon {
+.selectIcon:where(.outlined *) {
     right: 7px;
 }
 .nativeInput {

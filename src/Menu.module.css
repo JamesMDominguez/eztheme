@@ -89,17 +89,17 @@
         background-color: transparent;
     }
 }
-.selected {
+.item.selected {
     background-color: color-mix(in srgb, var(--ez-accent) var(--ez-action-selected-opacity, 8%), transparent);
 }
-.selected:focus-visible {
+.item.selected:focus-visible {
     background-color: color-mix(in srgb, var(--ez-accent) var(--ez-action-selected-focus-opacity, 20%), transparent);
 }
-.selected:hover {
+.item.selected:hover {
     background-color: color-mix(in srgb, var(--ez-accent) var(--ez-action-selected-hover-opacity, 12%), transparent);
 }
 @media (hover: none) {
-    .selected:hover {
+    .item.selected:hover {
         background-color: color-mix(in srgb, var(--ez-accent) var(--ez-action-selected-opacity, 8%), transparent);
     }
 }
@@ -119,8 +119,10 @@
 }
 
 /* The icon and text slots (ListItemIcon and ListItemText inside a MenuItem). */
-.icon {
+.item .icon {
     min-width: 36px;
+}
+.icon {
     color: var(--ez-action-active, rgba(0, 0, 0, 0.54));
     flex-shrink: 0;
     display: inline-flex;
@@ -128,6 +130,10 @@
 .text {
     flex: 1 1 auto;
     min-width: 0;
+    margin-top: 4px;
+    margin-bottom: 4px;
+}
+.item .text {
     margin-top: 0;
     margin-bottom: 0;
 }
