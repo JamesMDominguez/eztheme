@@ -1,0 +1,385 @@
+/* The field TextField and Select draw: MUI's FormControl, InputBase,
+   OutlinedInput (with its notched outline), Input (the standard underline),
+   InputLabel, FormHelperText and InputAdornment (@mui/material 5.18, MIT),
+   plus the theme's MuiOutlinedInput override (--ez-input-bg and the outline
+   colours, from ThemeTokens). */
+
+/* FormControl */
+.formControl {
+    display: inline-flex;
+    flex-direction: column;
+    position: relative;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    vertical-align: top;
+}
+.fullWidth {
+    width: 100%;
+}
+
+/* InputBase root */
+.root {
+    font-family: var(--ez-type-body1-family, "Roboto", "Helvetica", "Arial", sans-serif);
+    font-weight: var(--ez-type-body1-weight, 400);
+    font-size: var(--ez-type-body1-size, 1rem);
+    letter-spacing: var(--ez-type-body1-tracking, inherit);
+    color: var(--ez-text, rgba(0, 0, 0, 0.87));
+    line-height: 1.4375em;
+    box-sizing: border-box;
+    position: relative;
+    cursor: text;
+    display: inline-flex;
+    align-items: center;
+}
+.root.disabled {
+    color: var(--ez-text-disabled, rgba(0, 0, 0, 0.38));
+    cursor: default;
+}
+.root.multiline {
+    padding: 4px 0 5px;
+}
+.root.multiline.small {
+    padding-top: 1px;
+}
+
+/* OutlinedInput root */
+.outlined {
+    position: relative;
+    border-radius: var(--ez-shape-radius, 4px);
+    background-color: var(--ez-input-bg, transparent);
+}
+.outlined:hover .outline {
+    border-color: var(--ez-input-outline-hover, var(--ez-text, rgba(0, 0, 0, 0.87)));
+}
+@media (hover: none) {
+    .outlined:hover .outline {
+        border-color: var(--ez-input-outline, rgba(0, 0, 0, 0.23));
+    }
+}
+.outlined.focused .outline {
+    border-color: var(--ez-accent);
+    border-width: 2px;
+}
+.outlined.error .outline {
+    border-color: var(--ez-danger);
+}
+.outlined.disabled .outline {
+    border-color: var(--ez-action-disabled, rgba(0, 0, 0, 0.26));
+}
+.outlined.adornedStart { padding-left: 14px; }
+.outlined.adornedEnd { padding-right: 14px; }
+.outlined.multiline { padding: 16.5px 14px; }
+.outlined.multiline.small { padding: 8.5px 14px; }
+
+/* Input (standard) root: the underline */
+.standard {
+    position: relative;
+}
+.label + .standard {
+    margin-top: 16px;
+}
+.underline::after {
+    border-bottom: 2px solid var(--ez-accent);
+    left: 0;
+    bottom: 0;
+    content: "";
+    position: absolute;
+    right: 0;
+    transform: scaleX(0);
+    transition: transform 200ms cubic-bezier(0.0, 0, 0.2, 1) 0ms;
+    pointer-events: none;
+}
+.underline.focused::after {
+    transform: scaleX(1) translateX(0);
+}
+.underline.error::before,
+.underline.error::after {
+    border-bottom-color: var(--ez-danger);
+}
+.underline::before {
+    border-bottom: 1px solid var(--ez-input-underline, rgba(0, 0, 0, 0.42));
+    left: 0;
+    bottom: 0;
+    content: "\00a0";
+    position: absolute;
+    right: 0;
+    transition: border-bottom-color 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+    pointer-events: none;
+}
+.underline:hover:not(.disabled, .error)::before {
+    border-bottom: 2px solid var(--ez-text, rgba(0, 0, 0, 0.87));
+}
+@media (hover: none) {
+    .underline:hover:not(.disabled, .error)::before {
+        border-bottom: 1px solid var(--ez-input-underline, rgba(0, 0, 0, 0.42));
+    }
+}
+.underline.disabled::before {
+    border-bottom-style: dotted;
+}
+
+/* InputBase input (the <input>, <textarea> or Select's display) */
+.input {
+    font: inherit;
+    letter-spacing: inherit;
+    color: currentColor;
+    padding: 4px 0 5px;
+    border: 0;
+    box-sizing: content-box;
+    background: none;
+    height: 1.4375em;
+    margin: 0;
+    -webkit-tap-highlight-color: transparent;
+    display: block;
+    min-width: 0;
+    width: 100%;
+    animation-name: ez-auto-fill-cancel;
+    animation-duration: 10ms;
+}
+.input::placeholder {
+    color: currentColor;
+    opacity: var(--ez-input-placeholder-opacity, 0.42);
+    transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+}
+.input:focus {
+    outline: 0;
+}
+.input:invalid {
+    box-shadow: none;
+}
+.input::-webkit-search-decoration {
+    -webkit-appearance: none;
+}
+.label[data-shrink="false"] + .root .input::placeholder {
+    opacity: 0 !important;
+}
+.label[data-shrink="false"] + .root .input:focus::placeholder {
+    opacity: var(--ez-input-placeholder-opacity, 0.42);
+}
+.disabled .input {
+    opacity: 1;
+    -webkit-text-fill-color: var(--ez-text-disabled, rgba(0, 0, 0, 0.38));
+}
+.input:-webkit-autofill {
+    animation-duration: 5000s;
+    animation-name: ez-auto-fill;
+}
+.small .input { padding-top: 1px; }
+.multiline .input {
+    height: auto;
+    resize: none;
+    padding: 0;
+    padding-top: 0;
+}
+.input[type="search"] {
+    -moz-appearance: textfield;
+}
+
+/* OutlinedInput input */
+.outlined .input {
+    padding: 16.5px 14px;
+}
+.outlined .input:-webkit-autofill {
+    -webkit-box-shadow: var(--ez-input-autofill, none);
+    -webkit-text-fill-color: var(--ez-input-autofill-ink, inherit);
+    caret-color: var(--ez-input-autofill-ink, auto);
+    border-radius: inherit;
+}
+.outlined.small .input { padding: 8.5px 14px; }
+.outlined.multiline .input { padding: 0; }
+.outlined.adornedStart .input { padding-left: 0; }
+.outlined.adornedEnd .input { padding-right: 0; }
+
+@keyframes ez-auto-fill { from { display: block; } }
+@keyframes ez-auto-fill-cancel { from { display: block; } }
+
+/* The notched outline */
+.outline {
+    text-align: left;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    top: -5px;
+    left: 0;
+    margin: 0;
+    padding: 0 8px;
+    pointer-events: none;
+    border-radius: inherit;
+    border-style: solid;
+    border-width: 1px;
+    overflow: hidden;
+    min-width: 0%;
+    border-color: var(--ez-input-outline, rgba(0, 0, 0, 0.23));
+}
+.legend {
+    float: unset;
+    width: auto;
+    overflow: hidden;
+    padding: 0;
+    line-height: 11px;
+    transition: width 150ms cubic-bezier(0.0, 0, 0.2, 1) 0ms;
+}
+.legendLabel {
+    float: unset;
+    width: auto;
+    overflow: hidden;
+    display: block;
+    padding: 0;
+    height: 11px;
+    font-size: 0.75em;
+    visibility: hidden;
+    max-width: 0.01px;
+    transition: max-width 50ms cubic-bezier(0.0, 0, 0.2, 1) 0ms;
+    white-space: nowrap;
+}
+.legendLabel > span {
+    padding-left: 5px;
+    padding-right: 5px;
+    display: inline-block;
+    opacity: 0;
+    visibility: visible;
+}
+.notched {
+    max-width: 100%;
+    transition: max-width 100ms cubic-bezier(0.0, 0, 0.2, 1) 50ms;
+}
+
+/* InputLabel (FormLabel) */
+.label {
+    color: var(--ez-text-muted, rgba(0, 0, 0, 0.6));
+    font-family: var(--ez-type-body1-family, "Roboto", "Helvetica", "Arial", sans-serif);
+    font-weight: var(--ez-type-body1-weight, 400);
+    font-size: var(--ez-type-body1-size, 1rem);
+    letter-spacing: var(--ez-type-body1-tracking, inherit);
+    line-height: 1.4375em;
+    padding: 0;
+    position: absolute;
+    display: block;
+    transform-origin: top left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    left: 0;
+    top: 0;
+    transform: translate(0, 20px) scale(1);
+    transition: color 200ms cubic-bezier(0.0, 0, 0.2, 1) 0ms, transform 200ms cubic-bezier(0.0, 0, 0.2, 1) 0ms, max-width 200ms cubic-bezier(0.0, 0, 0.2, 1) 0ms;
+}
+.label.labelFocused { color: var(--ez-accent); }
+.label.labelDisabled { color: var(--ez-text-disabled, rgba(0, 0, 0, 0.38)); }
+.label.labelError { color: var(--ez-danger); }
+.labelSmall { transform: translate(0, 17px) scale(1); }
+.shrink {
+    transform: translate(0, -1.5px) scale(0.75);
+    transform-origin: top left;
+    max-width: 133%;
+}
+.labelOutlined {
+    z-index: 1;
+    pointer-events: none;
+    transform: translate(14px, 16px) scale(1);
+    max-width: calc(100% - 24px);
+}
+.labelOutlined.labelSmall {
+    transform: translate(14px, 9px) scale(1);
+}
+.labelOutlined.shrink {
+    user-select: none;
+    pointer-events: auto;
+    max-width: calc(133% - 32px);
+    transform: translate(14px, -9px) scale(0.75);
+}
+.asteriskError { color: var(--ez-danger); }
+
+/* FormHelperText */
+.helper {
+    color: var(--ez-text-muted, rgba(0, 0, 0, 0.6));
+    font-family: var(--ez-type-caption-family, "Roboto", "Helvetica", "Arial", sans-serif);
+    font-weight: var(--ez-type-caption-weight, 400);
+    font-size: var(--ez-type-caption-size, 0.75rem);
+    line-height: var(--ez-type-caption-line, 1.66);
+    letter-spacing: var(--ez-type-caption-tracking, inherit);
+    text-align: left;
+    margin-top: 3px;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+}
+.helper.helperDisabled { color: var(--ez-text-disabled, rgba(0, 0, 0, 0.38)); }
+.helper.helperError { color: var(--ez-danger); }
+.helperSmall { margin-top: 4px; }
+.helperContained { margin-left: 14px; margin-right: 14px; }
+
+/* InputAdornment */
+.adornment {
+    display: flex;
+    height: 0.01em;
+    max-height: 2em;
+    align-items: center;
+    white-space: nowrap;
+    color: var(--ez-action-active, rgba(0, 0, 0, 0.54));
+}
+.adornmentStart { margin-right: 8px; }
+.adornmentEnd { margin-left: 8px; }
+
+/* Select's display, icon and hidden native input */
+.select {
+    -moz-appearance: none;
+    -webkit-appearance: none;
+    user-select: none;
+    border-radius: 0;
+    cursor: pointer;
+}
+.select:focus {
+    border-radius: 0;
+}
+.disabled .select {
+    cursor: default;
+}
+.select.select.select {
+    padding-right: 24px;
+    min-width: 16px;
+}
+.outlined .select {
+    border-radius: var(--ez-shape-radius, 4px);
+}
+.outlined .select:focus {
+    border-radius: var(--ez-shape-radius, 4px);
+}
+.outlined .select.select.select {
+    padding-right: 32px;
+}
+.select.select {
+    height: auto;
+    min-height: 1.4375em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.selectIcon {
+    position: absolute;
+    right: 0;
+    top: calc(50% - .5em);
+    pointer-events: none;
+    color: var(--ez-action-active, rgba(0, 0, 0, 0.54));
+}
+.disabled .selectIcon {
+    color: var(--ez-action-disabled, rgba(0, 0, 0, 0.26));
+}
+.selectIconOpen {
+    transform: rotate(180deg);
+}
+.outlined .selectIcon {
+    right: 7px;
+}
+.nativeInput {
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 100%;
+    box-sizing: border-box;
+}

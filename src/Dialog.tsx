@@ -1,0 +1,176 @@
+'use client';
+/**
+ * Dialog: a modal panel over the page, as MUI's Dialog drew it (the backdrop,
+ * the centred paper at elevation 24, the breakpoint widths, the app's 320ms
+ * entrance and 200ms exit), on a <dialog> element.
+ *
+ * Modal the way MUI's was: Escape and a click outside the paper call
+ * `onClose(event, reason)`, focus moves into the dialog and is held there,
+ * Tab wraps, the page doesn't scroll behind it, and focus returns to what had
+ * it on close. It stacks by z-index beside the compatibility layer's overlays
+ * (see overlay.ts for why it is not the browser's modal top layer).
+ *
+ * Pieces: DialogTitle (labels the dialog), DialogContent (scrolls),
+ * DialogContentText, DialogActions.
+ *
+ * Classes: `ez-dialog`, `ez-dialog-paper` (+ `ez-dialog-paper-fullscreen`),
+ * `ez-paper`, `ez-dialog-title`, `ez-dialog-content`, `ez-dialog-actions`.
+ * MUI → kit: `PaperProps={{ sx }}` → `paperClassName`; `PaperProps.style` →
+ * `paperStyle`; other props the same. `sx` on the pieces → className.
+ */
+import * as React from 'react';
+import { createPortal } from 'react-dom';
+import { cx } from './cx';
+import { useLatest, useMounted, useOverlay, usePresence } from './overlay';
+import paperStyles from './Paper.module.css';
+import styles from './Dialog.module.css';
+
+export type DialogCloseReason = 'backdropClick' | 'escapeKeyDown';
+
+export interface DialogProps {
+    open: boolean;
+    onClose?: (event: React.SyntheticEvent | Event, reason: DialogCloseReason) => void;
+    children?: React.ReactNode;
+    /** The paper's widest, at MUI's breakpoints (xs 444px, sm 600, md 900, lg 1200, xl 1536); false for none. Default sm. */
+    maxWidth?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | false;
+    /** Stretch the paper to maxWidth. */
+    fullWidth?: boolean;
+    fullScreen?: boolean;
+    className?: string;
+    paperClassName?: string;
+    paperStyle?: React.CSSProperties;
+    /** Props for the paper element (ref, data-*, handlers). */
+    paperProps?: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> } & Record<`data-${string}`, any>;
+    'aria-labelledby'?: string;
+    'aria-describedby'?: string;
+    'aria-label'?: string;
+    /** Leave the page scrollable behind it. */
+    disableScrollLock?: boolean;
+}
+
+const DialogContext = React.createContext<{ titleId?: string }>({});
+
+const EXIT_MS = 200;
+
+export function Dialog(props: DialogProps) {
+    const {
+        open,
+        onClose,
+        children,
+        maxWidth = 'sm',
+        fullWidth = false,
+        fullScreen = false,
+        className,
+        paperClassName,
+        paperStyle,
+        paperProps,
+        'aria-labelledby': labelledByProp,
+        'aria-describedby': describedBy,
+        'aria-label': ariaLabel,
+        disableScrollLock = false,
+    } = props;
+    const mounted = useMounted();
+    const { present, state } = usePresence(open, EXIT_MS);
+    const container = React.useRef<HTMLDivElement | null>(null);
+    const autoId = React.useId();
+    const titleId = labelledByProp ?? `ez-dialog-title-${autoId.replace(/:/g, '')}`;
+    const close = useLatest(onClose);
+
+    const { noteReactFocus } = useOverlay({
+        open: open && mounted,
+        root: container,
+        disableScrollLock,
+        onEscape: (event) => close.current?.(event, 'escapeKeyDown'),
+    });
+
+    // A press that starts and ends on the container, outside the paper, is a backdrop click.
+    const pressedBackdrop = React.useRef(false);
+    const handleMouseDown = (event: React.MouseEvent) => {
+        pressedBackdrop.current = event.target === event.currentTarget;
+    };
+    const handleClick = (event: React.MouseEvent) => {
+        if (!pressedBackdrop.current || event.target !== event.currentTarget) return;
+        pressedBackdrop.current = false;
+        close.current?.(event, 'backdropClick');
+    };
+
+    const context = React.useMemo(() => ({ titleId }), [titleId]);
+    if (!mounted || !present) return null;
+    const { className: paperPropsClass, style: paperPropsStyle, ...paperRest } = paperProps || {};
+    return createPortal(
+        <dialog
+            open
+            className={cx('ez-dialog', styles.root, state === 'entered' && styles.entered, state === 'exiting' && styles.exiting, className)}
+            aria-labelledby={ariaLabel ? undefined : titleId}
+            aria-describedby={describedBy}
+            aria-label={ariaLabel}
+            aria-modal="true"
+            data-ez-overlay=""
+            onFocusCapture={noteReactFocus}
+        >
+            <div className={styles.backdrop} aria-hidden />
+            <div
+                ref={container}
+                className={styles.container}
+                role="presentation"
+                tabIndex={-1}
+                onMouseDown={handleMouseDown}
+                onClick={handleClick}
+            >
+                <div
+                    {...paperRest}
+                    className={cx(
+                        'ez-paper',
+                        'ez-dialog-paper',
+                        fullScreen && 'ez-dialog-paper-fullscreen',
+                        paperStyles.paper,
+                        paperStyles.e24,
+                        styles.paper,
+                        maxWidth ? styles[maxWidth] : styles.none,
+                        fullWidth && styles.fullWidth,
+                        fullScreen && styles.fullScreen,
+                        paperPropsClass,
+                        paperClassName,
+                    )}
+                    style={{ ...paperPropsStyle, ...paperStyle }}
+                >
+                    <DialogContext.Provider value={context}>{children}</DialogContext.Provider>
+                </div>
+            </div>
+        </dialog>,
+        document.body,
+    );
+}
+
+export interface DialogTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
+    [data: `data-${string}`]: any;
+}
+
+/** The dialog's name: an h2 in the h6 type, which labels the dialog. */
+export const DialogTitle = React.forwardRef<HTMLHeadingElement, DialogTitleProps>(function DialogTitle({ className, id, ...other }, ref) {
+    const { titleId } = React.useContext(DialogContext);
+    return <h2 ref={ref} id={id ?? titleId} className={cx('ez-dialog-title', styles.title, className)} {...other} />;
+});
+
+export interface DialogContentProps extends React.HTMLAttributes<HTMLDivElement> {
+    /** Rules above and below, for content that scrolls between a title and actions. */
+    dividers?: boolean;
+    [data: `data-${string}`]: any;
+}
+
+/** The dialog's body; it scrolls when the paper runs out of height. */
+export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(function DialogContent({ className, dividers = false, ...other }, ref) {
+    return <div ref={ref} className={cx('ez-dialog-content', styles.content, dividers && styles.dividers, className)} {...other} />;
+});
+
+/** A paragraph of explanation in the secondary text colour. */
+export const DialogContentText = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(function DialogContentText({ className, ...other }, ref) {
+    return <p ref={ref} className={cx('ez-dialog-content-text', styles.contentText, className)} {...other} />;
+});
+
+/** The row of buttons at the foot, to the right, 8px apart. */
+export const DialogActions = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(function DialogActions({ className, ...other }, ref) {
+    return <div ref={ref} className={cx('ez-dialog-actions', styles.actions, className)} {...other} />;
+});
+
+export default Dialog;

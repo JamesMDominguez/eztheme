@@ -1,0 +1,50 @@
+/* IconButton: MUI's IconButton (@mui/material 5.18, MIT). */
+.root {
+    text-align: center;
+    flex: 0 0 auto;
+    font-size: 1.5rem;
+    padding: 8px;
+    border-radius: 50%;
+    overflow: visible;
+    color: var(--ez-action-active, rgba(0, 0, 0, 0.54));
+    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+}
+.root:hover {
+    background-color: var(--ez-action-active-hover, rgba(0, 0, 0, 0.04));
+}
+
+.edgeStart { margin-left: -12px; }
+.edgeEnd { margin-right: -12px; }
+.small.edgeStart { margin-left: -3px; }
+.small.edgeEnd { margin-right: -3px; }
+
+.inherit { color: inherit; }
+.primary { --_ib-main: var(--ez-accent); }
+.secondary { --_ib-main: var(--ez-secondary); }
+.error { --_ib-main: var(--ez-danger); }
+.warning { --_ib-main: var(--ez-warning); }
+.info { --_ib-main: var(--ez-info); }
+.success { --_ib-main: var(--ez-success); }
+.primary, .secondary, .error, .warning, .info, .success {
+    color: var(--_ib-main);
+}
+.primary:hover, .secondary:hover, .error:hover, .warning:hover, .info:hover, .success:hover {
+    background-color: color-mix(in srgb, var(--_ib-main) var(--ez-action-hover-opacity, 4%), transparent);
+}
+
+@media (hover: none) {
+    .root:hover {
+        background-color: transparent;
+    }
+}
+
+.small {
+    padding: 5px;
+    font-size: 1.125rem;
+}
+
+.root:disabled,
+.root[aria-disabled="true"] {
+    background-color: transparent;
+    color: var(--ez-action-disabled, rgba(0, 0, 0, 0.26));
+}

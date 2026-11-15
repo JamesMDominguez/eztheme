@@ -1,0 +1,182 @@
+/* Button: MUI's Button (@mui/material 5.18, MIT) with the theme's overrides
+   (getAppTheme's MuiButton styleOverrides, published as --ez-button-* by
+   ThemeTokens, see app/lib/theme/kitTokens.ts) layered on the same way: an
+   override token, where the theme sets one, wins over the variant's default.
+   Private variables (--_b-*) carry each variant's default to the one place
+   that applies it. */
+
+.root {
+    --_b-border: 0 none;
+    --_b-shadow: none;
+    --_b-shadow-active: var(--_b-shadow);
+    font-family: var(--ez-type-button-family, "Roboto", "Helvetica", "Arial", sans-serif);
+    font-weight: var(--ez-type-button-weight, 500);
+    font-size: var(--ez-type-button-size, 0.875rem);
+    line-height: var(--ez-type-button-line, 1.75);
+    letter-spacing: var(--ez-type-button-tracking, inherit);
+    text-transform: var(--ez-type-button-case, uppercase);
+    min-width: 64px;
+    padding: 6px 16px;
+    border-radius: var(--ez-shape-radius, 4px);
+    transition: var(--ez-button-transition, background-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, border-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms);
+}
+
+/* Colours: each sets the three roles the variants draw with. */
+.root { --_b-text: var(--_b-main); --_b-otext: var(--_b-main); }
+/* Primary text and outlined buttons wear the accent's readable ink (getAppTheme's withPrimaryInk overrides). */
+.primary { --_b-main: var(--ez-accent); --_b-dark: var(--ez-accent-strong); --_b-on: var(--ez-on-accent); --_b-text: var(--ez-button-text-primary-color, var(--_b-main)); --_b-otext: var(--ez-button-outlined-primary-color, var(--_b-main)); }
+.secondary { --_b-main: var(--ez-secondary); --_b-dark: var(--ez-secondary-strong); --_b-on: var(--ez-on-secondary); }
+.error { --_b-main: var(--ez-danger); --_b-dark: var(--ez-danger-strong); --_b-on: var(--ez-on-danger); }
+.warning { --_b-main: var(--ez-warning); --_b-dark: var(--ez-warning-strong); --_b-on: var(--ez-on-warning); }
+.info { --_b-main: var(--ez-info); --_b-dark: var(--ez-info-strong); --_b-on: var(--ez-on-info); }
+.success { --_b-main: var(--ez-success); --_b-dark: var(--ez-success-strong); --_b-on: var(--ez-on-success); }
+
+.root:hover {
+    text-decoration: none;
+    background-color: color-mix(in srgb, var(--ez-text, rgba(0, 0, 0, 0.87)) var(--ez-action-hover-opacity, 4%), transparent);
+}
+
+/* text */
+.text {
+    padding: 6px 8px;
+}
+.text:not(.inherit) {
+    color: var(--_b-text);
+}
+.text:not(.inherit):hover {
+    background-color: color-mix(in srgb, var(--_b-main) var(--ez-action-hover-opacity, 4%), transparent);
+}
+
+/* outlined */
+.outlined {
+    padding: 5px 15px;
+    --_b-border: 1px solid currentColor;
+}
+.outlined:not(.inherit) {
+    color: var(--_b-otext);
+    --_b-border: 1px solid color-mix(in srgb, var(--_b-main) 50%, transparent);
+}
+.outlined:not(.inherit):hover {
+    border: 1px solid var(--_b-main);
+    background-color: color-mix(in srgb, var(--_b-main) var(--ez-action-hover-opacity, 4%), transparent);
+}
+
+/* contained */
+.contained {
+    color: var(--ez-text, rgba(0, 0, 0, 0.87));
+    background-color: var(--ez-action-disabled-bg);
+    --_b-shadow: var(--ez-shadow-2);
+    --_b-shadow-active: var(--ez-shadow-8);
+}
+.contained:not(.inherit) {
+    color: var(--_b-on);
+    background-color: var(--_b-main);
+}
+.contained:hover {
+    box-shadow: var(--ez-shadow-4);
+}
+.contained:not(.inherit):hover {
+    background-color: var(--_b-dark);
+}
+.contained:focus-visible {
+    box-shadow: var(--ez-shadow-6);
+}
+
+@media (hover: none) {
+    .root:hover,
+    .text:not(.inherit):hover,
+    .outlined:not(.inherit):hover {
+        background-color: transparent;
+    }
+    .contained:hover {
+        box-shadow: var(--ez-shadow-2);
+    }
+    .contained:not(.inherit):hover {
+        background-color: var(--_b-main);
+    }
+}
+
+.inherit {
+    color: inherit;
+    border-color: currentColor;
+}
+
+/* sizes */
+.small.text { padding: 4px 5px; font-size: 0.8125rem; }
+.small.outlined { padding: 3px 9px; font-size: 0.8125rem; }
+.small.contained { padding: 4px 10px; font-size: 0.8125rem; }
+
+.fullWidth {
+    width: 100%;
+}
+
+/* disableElevation */
+.flat {
+    --_b-shadow: none;
+    --_b-shadow-active: none;
+}
+.flat:hover,
+.flat:focus-visible,
+.flat:active {
+    box-shadow: none;
+}
+
+/* The theme's overrides, after the variant defaults, as a styleOverride
+   landed after the component's own styles. */
+.root {
+    border-top: var(--ez-button-border-top, var(--_b-border));
+    border-right: var(--ez-button-border-right, var(--_b-border));
+    border-bottom: var(--ez-button-border-bottom, var(--_b-border));
+    border-left: var(--ez-button-border-left, var(--_b-border));
+    box-shadow: var(--ez-button-shadow, var(--_b-shadow));
+    transform: var(--ez-button-transform, none);
+}
+.root:active {
+    transform: var(--ez-button-active-transform, none);
+    box-shadow: var(--ez-button-active-shadow, var(--_b-shadow-active));
+    filter: var(--ez-button-active-filter, none);
+}
+.flat:active {
+    box-shadow: none;
+}
+
+/* A bare button has no container in any theme (getAppTheme's MuiButton.text
+   override for .ez-bare-button). */
+.text:global(.ez-bare-button) {
+    border-color: transparent;
+    box-shadow: none;
+}
+
+/* disabled, after everything, as MUI's .Mui-disabled rules outrank the rest */
+.root:disabled,
+.root[aria-disabled="true"] {
+    color: var(--ez-action-disabled, rgba(0, 0, 0, 0.26));
+}
+.outlined:disabled,
+.outlined[aria-disabled="true"] {
+    border: 1px solid var(--ez-action-disabled-bg, rgba(0, 0, 0, 0.12));
+}
+.contained:disabled,
+.contained[aria-disabled="true"] {
+    color: var(--ez-action-disabled, rgba(0, 0, 0, 0.26));
+    box-shadow: var(--ez-shadow-0, none);
+    background-color: var(--ez-action-disabled-bg, rgba(0, 0, 0, 0.12));
+}
+.flat:disabled,
+.flat[aria-disabled="true"] {
+    box-shadow: none;
+}
+
+/* The icon slots */
+.startIcon,
+.endIcon {
+    display: inherit;
+}
+.startIcon { margin-right: 8px; margin-left: -4px; }
+.endIcon { margin-right: -4px; margin-left: 8px; }
+.small .startIcon { margin-left: -2px; }
+.small .endIcon { margin-right: -2px; }
+.small .startIcon > :nth-of-type(1),
+.small .endIcon > :nth-of-type(1) { font-size: 18px; }
+.medium .startIcon > :nth-of-type(1),
+.medium .endIcon > :nth-of-type(1) { font-size: 20px; }

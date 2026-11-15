@@ -1,0 +1,36 @@
+/* The surface a dialog, menu or list sits on: MUI's Paper (@mui/material
+   5.18, MIT) at an elevation, with the theme's MuiPaper overrides
+   (--ez-paper-*, from ThemeTokens) over it, as a styleOverride was.
+   Internal: Dialog, Menu and Select compose it; the elevation classes set
+   which shadow and dark-mode wash it wears. */
+.paper {
+    --_p-shadow: var(--ez-shadow-8);
+    --_p-overlay: var(--ez-paper-overlay-8, none);
+    background-color: var(--ez-surface);
+    color: var(--ez-text, rgba(0, 0, 0, 0.87));
+    transition: box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+    border-radius: var(--ez-shape-radius, 4px);
+    border-top: var(--ez-paper-border-top, 0 none);
+    border-right: var(--ez-paper-border-right, 0 none);
+    border-bottom: var(--ez-paper-border-bottom, 0 none);
+    border-left: var(--ez-paper-border-left, 0 none);
+    box-shadow: var(--ez-paper-shadow, var(--_p-shadow));
+    background-image: var(--ez-paper-image, var(--_p-overlay));
+    backdrop-filter: var(--ez-paper-backdrop, none);
+    -webkit-backdrop-filter: var(--ez-paper-backdrop, none);
+}
+
+.e0 { --_p-shadow: var(--ez-shadow-0, none); --_p-overlay: var(--ez-paper-overlay-0, none); }
+.e1 { --_p-shadow: var(--ez-shadow-1); --_p-overlay: var(--ez-paper-overlay-1, none); }
+.e2 { --_p-shadow: var(--ez-shadow-2); --_p-overlay: var(--ez-paper-overlay-2, none); }
+.e3 { --_p-shadow: var(--ez-shadow-3); --_p-overlay: var(--ez-paper-overlay-3, none); }
+.e4 { --_p-shadow: var(--ez-shadow-4); --_p-overlay: var(--ez-paper-overlay-4, none); }
+.e6 { --_p-shadow: var(--ez-shadow-6); --_p-overlay: var(--ez-paper-overlay-6, none); }
+.e8 { --_p-shadow: var(--ez-shadow-8); --_p-overlay: var(--ez-paper-overlay-8, none); }
+.e12 { --_p-shadow: var(--ez-shadow-12); --_p-overlay: var(--ez-paper-overlay-12, none); }
+.e16 { --_p-shadow: var(--ez-shadow-16); --_p-overlay: var(--ez-paper-overlay-16, none); }
+.e24 { --_p-shadow: var(--ez-shadow-24); --_p-overlay: var(--ez-paper-overlay-24, none); }
+
+.square {
+    border-radius: 0;
+}
