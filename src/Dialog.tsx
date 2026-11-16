@@ -22,6 +22,7 @@ import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { cx } from './cx';
 import { useLatest, useMounted, useOverlay, usePresence } from './overlay';
+import { useScopeStyle } from './TokenScope';
 import paperStyles from './Paper.module.css';
 import styles from './Dialog.module.css';
 
@@ -75,6 +76,8 @@ export function Dialog(props: DialogProps) {
     const autoId = React.useId();
     const titleId = labelledByProp ?? `ez-dialog-title-${autoId.replace(/:/g, '')}`;
     const close = useLatest(onClose);
+    // A themed subtree's tokens (TokenScope), on the portal root outside it.
+    const scope = useScopeStyle();
 
     const { noteReactFocus } = useOverlay({
         open: open && mounted,
@@ -106,6 +109,7 @@ export function Dialog(props: DialogProps) {
             aria-label={ariaLabel}
             aria-modal="true"
             data-ez-overlay=""
+            style={scope}
             onFocusCapture={noteReactFocus}
         >
             <div className={styles.backdrop} aria-hidden />

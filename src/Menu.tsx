@@ -21,6 +21,7 @@ import { createPortal } from 'react-dom';
 import { ButtonBase } from './ButtonBase';
 import { cx } from './cx';
 import { anchorPaper, autoHeightDuration, type Origin, useLatest, useListKeys, useMounted, useOverlay, usePresence } from './overlay';
+import { useScopeStyle } from './TokenScope';
 import paperStyles from './Paper.module.css';
 import styles from './Menu.module.css';
 
@@ -78,6 +79,8 @@ export function MenuSurface(props: MenuSurfaceProps) {
     const list = React.useRef<HTMLUListElement | null>(null);
     const [placed, setPlaced] = React.useState(false);
     const close = useLatest(onClose);
+    // A themed subtree's tokens (TokenScope), on the portal root outside it.
+    const scope = useScopeStyle();
 
     const items = React.useCallback(() => Array.from(list.current?.querySelectorAll<HTMLElement>(':scope > [data-ez-menu-item]') || []), []);
     const listKeys = useListKeys({ items, wrap });
@@ -139,7 +142,7 @@ export function MenuSurface(props: MenuSurfaceProps) {
     if (!mounted || !present) return null;
     const ctx = context || { itemRole: 'menuitem' as const };
     return createPortal(
-        <div className={cx('ez-menu', styles.root, className)} role="presentation" data-ez-overlay="" onClick={onClick} onFocusCapture={noteReactFocus}>
+        <div className={cx('ez-menu', styles.root, className)} role="presentation" data-ez-overlay="" style={scope} onClick={onClick} onFocusCapture={noteReactFocus}>
             <div className={styles.backdrop} aria-hidden onClick={(e) => close.current?.(e, 'backdropClick')} />
             <div
                 ref={paper}

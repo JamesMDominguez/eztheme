@@ -16,6 +16,7 @@ import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { cx } from './cx';
 import { useMounted, usePresence } from './overlay';
+import { useScopeStyle } from './TokenScope';
 import styles from './Tooltip.module.css';
 
 export type TooltipPlacement = 'top' | 'bottom' | 'left' | 'right';
@@ -175,6 +176,7 @@ export function Tooltip(props: TooltipProps) {
     }
 
     const placementNow = pos?.placement ?? placement;
+    const scope = useScopeStyle();
     const popperEl = mounted && present ? createPortal(
         <div
             ref={popper}
@@ -182,7 +184,7 @@ export function Tooltip(props: TooltipProps) {
             role="tooltip"
             data-popper-placement={placementNow}
             className={cx('ez-tooltip-popper', styles.popper, styles[placementNow], state === 'entered' && pos && styles.entered, state === 'exiting' && styles.exiting, !open && styles.closing)}
-            style={{ transform: pos ? `translate(${pos.x}px, ${pos.y}px)` : undefined, visibility: pos ? undefined : 'hidden' }}
+            style={{ ...scope, transform: pos ? `translate(${pos.x}px, ${pos.y}px)` : undefined, visibility: pos ? undefined : 'hidden' }}
             onMouseOver={disableHoverListener ? undefined : handleEnter}
             onMouseLeave={disableHoverListener ? undefined : handleLeave}
         >
