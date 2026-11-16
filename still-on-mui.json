@@ -210,18 +210,6 @@
     "packages/form-react/src/FormRenderer/fields/inloadVariantQuestion.tsx",
     "packages/form-react/src/FormRenderer/ncfr/RoomAssignmentPanel.tsx",
     "packages/form-react/src/FormRenderer/ncfr/ShiftEditorDialog.tsx",
-    "packages/form-react/src/FormRenderer/scheduleV2/ScheduleGridV2.tsx",
-    "packages/form-react/src/FormRenderer/totalsV2/FormulaEditor.tsx",
-    "packages/form-react/src/FormRenderer/totalsV2/MetricBreakdownPanel.tsx",
-    "packages/form-react/src/FormRenderer/totalsV2/MetricEditorDialog.tsx",
-    "packages/form-react/src/FormRenderer/totalsV2/MetricWorkingDialog.tsx",
-    "packages/form-react/src/FormRenderer/totalsV2/SourceControls.tsx",
-    "packages/form-react/src/FormRenderer/totalsV2/StrictnessControl.tsx",
-    "packages/form-react/src/FormRenderer/totalsV2/TargetConfirmModal.tsx",
-    "packages/form-react/src/FormRenderer/totalsV2/TileEditorDialog.tsx",
-    "packages/form-react/src/FormRenderer/totalsV2/TotalsGridV2.tsx",
-    "packages/form-react/src/FormRenderer/totalsV2/editorKit.tsx",
-    "packages/form-react/src/M3Switch.tsx",
-    "packages/form-react/src/dialogKit.tsx"
+    "packages/form-react/src/FormRenderer/scheduleV2/ScheduleGridV2.tsx"
   ]
 }

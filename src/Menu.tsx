@@ -9,7 +9,7 @@
  * `onClose(event, reason)`, and focus returns to the trigger.
  *
  * Pieces: MenuItem (`icon` gives the icon and text slots of ListItemIcon +
- * ListItemText), MenuDivider.
+ * ListItemText), MenuSubheader, MenuDivider.
  *
  * Classes: `ez-menu`, `ez-menu-paper`, `ez-paper`, `ez-menu-list`,
  * `ez-menu-item`, `ez-menu-divider`.
@@ -239,6 +239,15 @@ export const MenuItem = React.forwardRef<HTMLLIElement, MenuItemProps>(function 
         </ButtonBase>
     );
 });
+
+/**
+ * A group heading among the items (MUI's ListSubheader in a Menu or a
+ * Select's list): sticky at the top while its group scrolls, never focused
+ * or chosen. Class `ez-menu-subheader`.
+ */
+export function MenuSubheader({ className, ...other }: React.LiHTMLAttributes<HTMLLIElement>) {
+    return <li className={cx('ez-menu-subheader', styles.subheader, className)} {...other} />;
+}
 
 /** A rule between groups of items. */
 export function MenuDivider({ className, ...other }: React.HTMLAttributes<HTMLHRElement>) {

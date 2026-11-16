@@ -6,7 +6,7 @@
 .paper {
     --_p-shadow: var(--ez-shadow-8);
     --_p-overlay: var(--ez-paper-overlay-8, none);
-    background-color: var(--ez-surface);
+    background-color: var(--ez-surface, rgb(255, 255, 255));
     color: var(--ez-text, rgba(0, 0, 0, 0.87));
     transition: box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
     border-radius: var(--ez-shape-radius, 4px);

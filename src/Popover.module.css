@@ -1,0 +1,49 @@
+/* Popover: MUI's Popover over Modal (@mui/material 5.18, MIT): the fixed
+   layer, its invisible backdrop, and the paper with Grow. Menu's paper is the
+   same less 64px of height (Menu.module.css). */
+.root {
+    position: fixed;
+    z-index: 1300;
+    inset: 0;
+}
+
+.backdrop {
+    position: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    right: 0;
+    bottom: 0;
+    top: 0;
+    left: 0;
+    background-color: transparent;
+    -webkit-tap-highlight-color: transparent;
+    z-index: -1;
+}
+
+/* MUI's Grow: in from 75% wide and 56% tall over a time that grows with its height (--_g-ms). */
+.paper {
+    position: absolute;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-width: 16px;
+    min-height: 16px;
+    max-width: calc(100% - 32px);
+    max-height: calc(100% - 32px);
+    outline: 0;
+    opacity: 0;
+    transform: scale(0.75, 0.5625);
+}
+.entered {
+    opacity: 1;
+    transform: none;
+    transition: opacity calc(var(--_g-ms, 0) * 1ms) cubic-bezier(0.4, 0, 0.2, 1) 0ms, transform calc(var(--_g-ms, 0) * 0.666ms) cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+}
+.exiting {
+    opacity: 0;
+    transform: scale(0.75, 0.5625);
+    transition: opacity calc(var(--_g-ms, 0) * 1ms) cubic-bezier(0.4, 0, 0.2, 1) 0ms, transform calc(var(--_g-ms, 0) * 0.666ms) cubic-bezier(0.4, 0, 0.2, 1) calc(var(--_g-ms, 0) * 0.333ms);
+}
+.unplaced {
+    opacity: 0;
+}

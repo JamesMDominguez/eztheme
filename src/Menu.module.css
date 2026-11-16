@@ -160,3 +160,20 @@
     margin-top: 8px;
     margin-bottom: 8px;
 }
+
+/* MenuSubheader: ListSubheader with its gutters, sticky. */
+.subheader {
+    box-sizing: border-box;
+    line-height: 48px;
+    list-style: none;
+    color: var(--ez-text-muted, rgba(0, 0, 0, 0.6));
+    font-family: var(--ez-font-family, "Roboto", "Helvetica", "Arial", sans-serif);
+    font-weight: var(--ez-font-weight-medium, 500);
+    font-size: var(--ez-type-subheader-size, 0.875rem);
+    padding-left: 16px;
+    padding-right: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--ez-surface, rgb(255, 255, 255));
+}
