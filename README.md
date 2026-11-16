@@ -21,6 +21,218 @@ The replacements for MUI, as a workspace package so the app and the other packag
 - **Nothing changes on screen.** Moving a file off MUI must diff clean with `npm run parity:diff`
   (`scripts/parity/`). A visual change is its own commit with its own reason.
 
+## The kit (stage 2)
+
+What the area sessions move MUI call sites onto (`docs/mui-removal-plan.md`, "Stage 2"). Each component
+draws what the MUI component drew in each of the 15 themes, so a migrated call site diffs clean. That is
+proven, not assumed: `npm run parity:kit` compares every case on `/kit-compare` (MUI beside kit) element
+by element in every theme, overlays opened, driven and closed from the keyboard (56 cases × 15 themes,
+identical).
+
+Import each from its own path: `import { Button } from '@ezinputs/ui/Button'`.
+
+### How it gets the theme
+
+The kit's CSS is static, so the theme values it needs are CSS variables, published on `<html>` by
+`ThemeTokens` (`app/components/ThemeTokens.tsx`) from the live MUI theme: tenant branding, the UI font
+and photo glass included. `app/lib/theme/kitTokens.ts` builds them:
+
+| Tokens | What |
+|---|---|
+| `--ez-type-<variant>-family/-weight/-size/-line/-tracking/-case` | `theme.typography[variant]`: body1, body2, caption, subtitle1/2, overline, h1–h6, button. Tracking only where MUI sets it (it does only for its default Roboto); otherwise the kit inherits, as MUI did. |
+| `--ez-<colour>`, `--ez-<colour>-strong`, `--ez-on-<colour>` | palette main / dark / contrastText: accent (primary), secondary, danger, warning, info, success |
+| `--ez-text-disabled`, `--ez-action-*`, `--ez-action-*-opacity` | palette.text.disabled, palette.action (opacities as percentages for `color-mix()`) |
+| `--ez-shadow-<n>`, `--ez-paper-overlay-<n>` | theme.shadows, the dark-mode elevation wash |
+| `--ez-button-*`, `--ez-paper-*`, `--ez-input-*` | the theme's own `styleOverrides` for MuiButton, MuiPaper, MuiOutlinedInput. Present only while the theme sets them; a theme switch removes stale ones. `__tests__/theme/kitTokens.test.ts` fails if a theme overrides a key the kit doesn't carry. |
+| `--ez-chip-*`, `--ez-tooltip-*`, `--ez-cta-ink-*`, `--ez-m3-ink` | constants MUI or the app's recipes pick in JS by mode or by contrast |
+
+**Only where ThemeTokens runs:** admin, portal and super-admin mount it. The public form
+(`form-react`) paints with the form's own theme and does not; its session must publish the kit tokens
+for that theme (call `buildKitTokens(formTheme)` on the form's root) before using the kit there.
+
+**Stylesheet order.** `app/layout.tsx` imports `@ezinputs/ui/styles` ahead of `globals.css`, which puts
+every kit stylesheet where Emotion's styles sat. So:
+- a `globals.css` / theme rule wins a specificity tie with the kit, as it did with MUI;
+- a call site's own CSS Module (always later) overrides the kit wherever its `sx` overrode MUI.
+
+The kit holds its selectors to MUI's specificity for the same reason: a variant, size or colour is one
+class (extra conditions go in `:where()`), a state is two (`.contained:hover`). Adding a kit stylesheet
+means adding it to `src/styles.ts`.
+
+### Stable classes, and the theme rules
+
+Every `globals.css` rule for a replaced MUI class lists the kit's class beside it, at the same
+specificity: `:is(.MuiButton-root, .ez-button)`. `__tests__/ui/kitRules.test.js` holds it.
+
+| MUI | kit |
+|---|---|
+| `.MuiTypography-root`, `-caption` … | `.ez-text`, `.ez-text-<variant>` |
+| `.MuiButtonBase-root` | `.ez-button-base` (Button, IconButton, a clickable Chip, MenuItem) |
+| `.MuiButton-root`, `.MuiButton-contained`, `-startIcon`, `-endIcon` | `.ez-button`, `.ez-button-<variant>`, `.ez-button-start-icon`, `.ez-button-end-icon` |
+| `.MuiIconButton-root` | `.ez-icon-button` |
+| `.MuiChip-root`, `-label`, `-icon`, `-deleteIcon` | `.ez-chip`, `.ez-chip-label`, `.ez-chip-icon`, `.ez-chip-delete-icon` |
+| `.MuiPaper-root` (a dialog's or menu's) | `.ez-paper` |
+| `.MuiDialog-paper`, `-paperFullScreen` | `.ez-dialog-paper`, `.ez-dialog-paper-fullscreen` (and `.ez-dialog`, `.ez-dialog-title`, `.ez-dialog-content`, `.ez-dialog-actions`) |
+| `.MuiMenu-root`, `.MuiMenu-paper` / `.MuiPopover-paper`, `.MuiMenuItem-root` | `.ez-menu`, `.ez-menu-paper`, `.ez-menu-item` (`.ez-menu-list`, `.ez-menu-divider`) |
+| `.MuiTooltip-tooltip` | `.ez-tooltip` (`.ez-tooltip-popper`, `.ez-tooltip-arrow`) |
+| `.MuiInputBase-root`, `.MuiOutlinedInput-root`, `.MuiInput-root`, `-notchedOutline` | `.ez-input`, `.ez-input-outlined`, `.ez-input-standard`, `.ez-input-outline` (`.ez-text-field`, `.ez-input-element`, `.ez-input-adornment`) |
+| `.Mui-focused`, `.Mui-error`, `.Mui-disabled` on a field | `.ez-focused`, `.ez-error`, `.ez-disabled` |
+| `.MuiSelect-select`, `-icon` | `.ez-select-display`, `.ez-select-icon` (root `.ez-select`) |
+
+A parent's `sx` that reaches into a child (`'& .MuiButton-startIcon'`) becomes a rule on the kit class
+in the parent's module (`.bar :global(.ez-button-start-icon)`).
+
+### The components
+
+Props are only what the app passes (measured from the 225 files, "faithful and lean"). `sx` is never a
+prop: it becomes a class in the call site's CSS Module, passed as `className`.
+
+**Text** — Typography. `variant` (body1 default, body2, caption, subtitle1, subtitle2, overline,
+h1–h6, inherit) renders Typography's element for it (p, h1–h6, `h6` for subtitles, span for
+caption/overline); `as` overrides it. `type` lays a form-core TYPE role over the variant
+(`displayMedium` … `overline`), exactly as `sx={{ ...TYPE.x }}` did. `tone`: default, muted, disabled,
+accent, danger, warning, success. `align`, `noWrap`, `gutterBottom`. `role` is ARIA's (that is why the
+type prop is not called role).
+
+| MUI | kit |
+|---|---|
+| `<Typography variant="body2">` | `<Text variant="body2">` |
+| `component="span"` | `as="span"` |
+| `color="text.secondary"` / `"textSecondary"` | `tone="muted"` |
+| `color="error"` / `"error.main"`, `"primary.main"`, `"success.main"`, `"warning.main"`, `"text.disabled"` | `tone="danger"`, `"accent"`, `"success"`, `"warning"`, `"disabled"` |
+| `sx={{ ...TYPE.titleSmall, … }}` | `type="titleSmall" className={styles.x}` |
+
+**Button** — `variant` text / outlined / contained, `color` primary / secondary / error / warning /
+info / success / inherit (inherit: text and outlined), `size` small / medium, `startIcon`, `endIcon`,
+`disableElevation`, `fullWidth`, `disabled`, `type`, `href` (an `<a>`), `target`, `rel`, `as` (`span`,
+`div`). A native `<button type="button">` with MUI's ripple and focus ripple. `className="ez-bare-button"`
+keeps working. `component="a"` → `href`; `component="span"` → `as="span"`.
+
+**IconButton** — `size` small / medium, `color` default / inherit / primary / … / success, `edge`
+start / end, `disabled`, `href`. Centred ripple. Wrap an icon from `@ezinputs/ui/icons/*`.
+
+**Chip** — `label`, `size`, `variant` filled / outlined, `color` default / primary / secondary / error /
+warning / info / success, `icon` (gets the chip's icon class and grey unless it has a colour),
+`onClick` (clickable: a role=button div with the ripple), `onDelete` (the cancel icon, Backspace /
+Delete), `deleteIcon`, `disabled`.
+
+**Dialog** — `open`, `onClose(event, 'backdropClick' | 'escapeKeyDown')`, `maxWidth` xs / sm (default)
+/ md / lg / xl / false, `fullWidth`, `fullScreen`, `paperClassName`, `paperStyle`, `paperProps`,
+`aria-labelledby` (default: the DialogTitle), `disableScrollLock`. Pieces `DialogTitle` (h2 in the h6
+type), `DialogContent` (`dividers`), `DialogContentText`, `DialogActions`. A `<dialog>` element shown
+non-modally with the modality supplied by `overlay.ts` (focus held inside, Tab wraps, Escape, scroll
+lock, focus returned): the browser's modal top layer would cover the compatibility layer's menus,
+tooltips and snackbars while both are on screen. Switch to `showModal()` at the last wave.
+`PaperProps={{ sx }}` → `paperClassName`; `PaperProps.style` → `paperStyle`. A dialog's page parity shows
+one expected difference: its layer is a `dialog` element, not a `div` (styles and boxes identical).
+
+**Menu, MenuItem, MenuDivider** — Menu: `open`, `anchorEl`, `onClose(event, 'backdropClick' |
+'escapeKeyDown' | 'tabKeyDown')`, `anchorOrigin` (default bottom-left), `transformOrigin` (top-left),
+`elevation` (8), `paperClassName`, `paperStyle`, `listClassName`, `listProps`, `onClick`,
+`disableScrollLock`, `autoFocus`, `variant` selectedMenu / menu. Keyboard: focus on the selected (or
+first) item on open; ArrowUp / ArrowDown wrap; Home / End; type-to-jump; Escape, Tab, click outside
+close; focus back to the trigger. MenuItem: `selected`, `disabled`, `value` (for Select), `onClick`,
+`icon` (with it, the children sit in ListItemText's slot), `textClassName` (ListItemText's
+`primaryTypographyProps`). `slotProps.paper` / `PaperProps` `{ sx, elevation }` → `paperClassName`,
+`elevation`; `MenuListProps` → `listProps`; `<ListItemIcon>X</ListItemIcon><ListItemText>Y</ListItemText>`
+→ `<MenuItem icon={X}>Y</MenuItem>`; `<Divider />` → `<MenuDivider />`.
+
+**Tooltip** — `title`, `placement` top / bottom (default) / left / right, `arrow`, `enterDelay` (100),
+`disableHoverListener`, `tooltipClassName` (`componentsProps.tooltip.sx`). Hover, keyboard focus or a
+long press; Escape closes; a string title names the child (`aria-label`), as MUI's did. The child is one
+element that takes a ref.
+
+**Select** — `value`, `onChange(event)` with `event.target.value` (as MUI's), MenuItem children,
+`variant` outlined / standard, `size`, `fullWidth`, `displayEmpty`, `renderValue`, `multiple`,
+`disabled`, `error`, `disableUnderline`, `name`, `aria-label`, `menuProps` { `paperClassName`,
+`paperStyle`, `listClassName`, `anchorOrigin`, `transformOrigin`, `elevation` }, `displayClassName`.
+Keyboard: Space / Enter / arrows open on the chosen option; arrows don't wrap; type-to-jump; Enter
+chooses; Escape / Tab / click outside close; focus back to the field. `MenuProps={{ PaperProps: { sx } }}`
+→ `menuProps.paperClassName`; `inputProps={{ 'aria-label' }}` → `aria-label`. `TextField select` → Select.
+
+**TextField** — `value`, `onChange`, `placeholder`, `type`, `variant` outlined / standard, `size`,
+`fullWidth`, `multiline` with `minRows` / `maxRows` (grows, as TextareaAutosize did) or `rows`,
+`label` (the notched outline), `helperText`, `required`, `error`, `disabled`, `startAdornment` /
+`endAdornment` (a string is set as secondary text), `disableUnderline`, `inputRef`, `inputProps`
+(attributes on the input), `inputRootClassName`, `autoFocus`, `autoComplete`, `inputMode`, the focus /
+key handlers. `InputProps.startAdornment: <InputAdornment position="start">X</InputAdornment>` →
+`startAdornment={X}`; `InputProps.sx` → `inputRootClassName`; `hiddenLabel` goes (it does nothing for
+these variants).
+
+### Layout: Box and Stack become classes
+
+There is no Box or Stack. The element they rendered stays (a `div`, or what `component` said), and the
+`sx` / system props become a class in the file's CSS Module, `Name.module.css` beside it.
+
+- **Box** → the element, with a class. `<Box sx={{ px: 3.5, pb: 3 }}>` → `<div className={styles.body}>`
+  with `.body { padding-left: 28px; padding-right: 28px; padding-bottom: 24px; }`. MUI spacing is 8px a
+  step; `borderRadius: 2` is `calc(2 * var(--ez-shape-radius, 4px))`; palette names are tokens
+  (`'divider'` → `var(--ez-border)`, `'text.secondary'` → `var(--ez-text-muted)`, `'background.paper'`
+  → `var(--ez-surface)`). Breakpoints are `@media (min-width: 600px)` (sm), 900 (md), 1200 (lg), 1536 (xl).
+- **Stack** spaced its children with **margins**, not `gap`, and parity sees margins. Use the classes from
+  `@ezinputs/ui/layout`: `stack.column` / `stack.row` for a Stack without `spacing`, `stack.spacedColumn`
+  / `stack.spacedRow` for one with it, and set `--ez-stack-space` in your class. `gap` or `useFlexGap`
+  means plain `gap` on `stack.column` / `stack.row`.
+- A value only JS knows (a computed colour, a prop) goes in as a custom property on `style` and the class
+  reads it; a recipe the app shares goes in `app/lib/theme/recipes.module.css` (below).
+- Keyframes from `globals.css` must be named through a variable (`--_enter: ez-content-in; animation:
+  var(--_enter) …`): a CSS Module renames any keyframes it names directly.
+
+Worked example, `features/people/DeleteUserDialog.tsx`:
+
+```tsx
+// before
+<Stack direction="row" spacing={1} alignItems="center"
+       sx={{ px: 3.5, py: 2, borderTop: '1px solid', borderColor: 'divider', bgcolor: 'var(--ez-surface-low)' }}>
+    <Box sx={{ flex: 1 }} />
+    <Button onClick={onClose} sx={softButtonSx}>Cancel</Button>
+    <Button onClick={onConfirm} sx={primaryCtaSx(danger, 40)}>Delete</Button>
+</Stack>
+
+// after
+<div className={cx(stack.spacedRow, styles.footer)}>
+    <div className={styles.spacer} />
+    <Button onClick={onClose} className={recipes.soft}>Cancel</Button>
+    <Button onClick={onConfirm} className={cx(recipes.cta, recipes.ctaDanger)}>Delete</Button>
+</div>
+```
+
+```css
+/* DeleteUserDialog.module.css */
+.footer {
+    --ez-stack-space: 8px;          /* spacing={1} */
+    align-items: center;
+    padding: 16px 28px;
+    border-top: 1px solid var(--ez-border);
+    background-color: var(--ez-surface-low);
+}
+.spacer { flex: 1; }
+```
+
+### Recipes
+
+The app's shared sx recipes have class versions in `app/lib/theme/recipes.module.css`, value for value:
+`cta` (+ `ctaDanger`) for `primaryCtaSx(accent | error, 40)`, `soft` for `softButtonSx`, `tonal` for
+`tonalButtonSx(primary)`, `icon` for `iconButtonSx(primary)`, `dialogPaper` for `dialogPaperSx`. The
+colours they computed in JS are kit tokens. Add the next recipe there when its first call site moves;
+delete the TS recipe when its last one has.
+
+### Moving a file (the area sessions' checklist)
+
+1. Swap each MUI component for the kit's (the mappings above), `@mui/icons-material/X` for
+   `@ezinputs/ui/icons/X` (its `sx={{ fontSize }}` → `size`, `color` stays), `useTheme` reads for tokens,
+   `alpha(x, a)` for `color-mix(in srgb, x a%, transparent)` on an opaque colour.
+2. Every `sx` becomes a class in the file's CSS Module.
+3. Take the file off `still-on-mui.json` (the ratchet fails until you do).
+4. Tests that asserted on the file's `sx` text read its module now: `componentSource('Name')` includes
+   the `.module.css` the component imports. jsdom applies no CSS Modules, so a test that read
+   `getComputedStyle` reads the rule text instead (see `__tests__/people/peopleSelectionToolbar.test.jsx`).
+5. Parity: the pages that draw the file, 4 themes while iterating, all 15 before merging. Page parity
+   measures a page at rest; a dialog, menu or toolbar needs a scripted state (open it, then measure), or
+   its kit component's case on `/kit-compare`.
+6. A kit prop value nobody passed before: add the case to `app/kit-compare/KitCompare.tsx` and run
+   `npm run parity:kit` (all 15 themes) before using it.
+
 ## The compatibility layer (`src/mui/`)
 
 The fast route in `docs/mui-removal-plan.md` ("The route now") makes one deliberate exception to the rules
