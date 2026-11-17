@@ -35,7 +35,8 @@ Import each from its own path: `import { Button } from '@ezinputs/ui/Button'`.
 
 The kit's CSS is static, so the theme values it needs are CSS variables, published on `<html>` by
 `ThemeTokens` (`app/components/ThemeTokens.tsx`) from the live MUI theme: tenant branding, the UI font
-and photo glass included. `app/lib/theme/kitTokens.ts` builds them:
+and photo glass included. `packages/form-react/src/kitTokens.ts` builds them (re-exported from
+`app/lib/theme/kitTokens.ts`):
 
 | Tokens | What |
 |---|---|
@@ -45,10 +46,28 @@ and photo glass included. `app/lib/theme/kitTokens.ts` builds them:
 | `--ez-shadow-<n>`, `--ez-paper-overlay-<n>` | theme.shadows, the dark-mode elevation wash |
 | `--ez-button-*`, `--ez-paper-*`, `--ez-input-*` | the theme's own `styleOverrides` for MuiButton, MuiPaper, MuiOutlinedInput. Present only while the theme sets them; a theme switch removes stale ones. `__tests__/theme/kitTokens.test.ts` fails if a theme overrides a key the kit doesn't carry. |
 | `--ez-chip-*`, `--ez-tooltip-*`, `--ez-cta-ink-*`, `--ez-m3-ink` | constants MUI or the app's recipes pick in JS by mode or by contrast |
+| `--ez-switch-checked-disabled`, `--ez-segment-track`, `--ez-segment-hover`, `--ez-type-subheader-size` | form-react's: M3Switch's checked-and-disabled base, the totals editors' segmented control washes (by mode), ListSubheader's `pxToRem(14)` (MenuSubheader) |
 
-**Only where ThemeTokens runs:** admin, portal and super-admin mount it. The public form
-(`form-react`) paints with the form's own theme and does not; its session must publish the kit tokens
-for that theme (call `buildKitTokens(formTheme)` on the form's root) before using the kit there.
+**Where ThemeTokens does not run: the public form.** Admin, portal and super-admin mount ThemeTokens.
+`/form/[slug]` has no ThemeTokens and no ThemeProvider, so its MUI components drew with MUI's
+*default* theme (the form paints itself through explicit colours from its own tokens, never through the
+MUI theme). The form renderer therefore publishes the tokens itself, on `.ncfr-root`
+(`form-react/src/kitScope.ts`, `useFormKitTokens()`), for the theme its MUI components drew with: the
+compatibility layer's theme in context (`@ezinputs/ui/mui/themeBridge`, the one place code off the MUI
+API reads it). On `/form` that is the default theme; in the builder's canvas and preview, the portal
+and the submission review it is that surface's own theme, so the tokens on the form root equal the ones
+on `<html>` and nothing inside the form changes. Overlays portal out of the root, so the renderer also
+wraps the form in `TokenScope` (`@ezinputs/ui/TokenScope`): Dialog, Menu (and Select's list), Popover
+and Tooltip put the scope's tokens on their portal root. A surface with a theme of its own does the
+same: `<div style={tokens}><TokenScope tokens={tokens}>…`.
+
+Palette names the kit doesn't publish (`--ez-text`, `--ez-text-muted`, `--ez-border`, `--ez-surface`,
+from ThemeTokens) are therefore absent on `/form`: write them with MUI's default theme as the fallback
+(`var(--ez-text-muted, rgba(0, 0, 0, 0.6))`, `var(--ez-surface, #fff)`), which is exactly what the
+form's MUI components drew there. Paper does (`var(--ez-surface, rgb(255, 255, 255))`).
+
+Authoring chrome that hands concrete theme colours to colour maths (`alpha()` cannot take a CSS
+variable) reads them with `useSurfacePalette()` (form-react/kitScope), the same bridge.
 
 **Stylesheet order.** `app/layout.tsx` imports `@ezinputs/ui/styles` ahead of `globals.css`, which puts
 every kit stylesheet where Emotion's styles sat. So:
@@ -159,6 +178,41 @@ key handlers. `InputProps.startAdornment: <InputAdornment position="start">X</In
 `startAdornment={X}`; `InputProps.sx` → `inputRootClassName`; `hiddenLabel` goes (it does nothing for
 these variants).
 
+Added in wave 1 (form-react), each with its `/kit-compare` cases:
+
+**Popover** (`@ezinputs/ui/Popover`) — `open`, `onClose(event, 'backdropClick' | 'escapeKeyDown')`,
+`anchorEl` with `anchorOrigin` (default top-left, as MUI's), or `anchorPosition` `{ top, left }` (MUI's
+`anchorReference="anchorPosition"`), `transformOrigin`, `elevation` (8), `className` (the layer: a
+root `sx` z-index), `paperClassName`, `paperStyle`, `paperProps` (handlers), `disableScrollLock`,
+`container`, `aria-label`. Focus moves into the paper and Tab wraps there; Escape and a click outside
+close; focus returns. Classes `ez-popover`, `ez-popover-paper` (globals.css lists it beside
+`.MuiPopover-paper`), `ez-paper`. `slotProps.paper.sx` → `paperClassName`.
+
+**Menu** gains `container` (where the layer is portalled) and **MenuSubheader** — a group heading in
+a Menu or a Select's list (MUI's `ListSubheader`: sticky, 48px, never focused or chosen; class
+`ez-menu-subheader`). `<ListSubheader sx={x}>` → `<MenuSubheader className={x}>`. MUI's Select cloned a
+subheader as an option (a click on it chose `undefined`); the kit's is a plain `li`.
+
+**Checkbox** (`@ezinputs/ui/Checkbox`) — `checked` / `defaultChecked`, `onChange(event, checked)`,
+`disabled`, `size` small / medium, `name`, `value`, `inputProps`, `inputRef`, `className`, `style`.
+MUI's on SwitchBase: the round 9px-padded ButtonBase span with a transparent native checkbox over the
+box icon and the centred ripple (ButtonBase's focus ripple answers the focused input inside it).
+Classes `ez-checkbox`, `ez-checked`, `ez-disabled`. `sx={{ '&.Mui-checked': … }}` → a rule on
+`.x:global(.ez-checked)`.
+
+**Paper** (`@ezinputs/ui/Paper`) — `elevation` (default 1), `square`, `as`, `className`: the classes
+Dialog, Menu and Popover draw their papers with (the theme's surface, corner, elevation shadow and
+dark wash, and its MuiPaper overrides). `<Paper elevation={0} sx={x}>` → `<Paper elevation={0}
+className={x}>`.
+
+**TokenScope** (`@ezinputs/ui/TokenScope`) — see "Where ThemeTokens does not run" above.
+
+**form-react's own controls**, not kit components but drawn as MUI drew them: `M3Switch` (native
+elements, `style` replaces its `sx`; classes `ez-switch`, `ez-switch-base`, `ez-switch-thumb`,
+`ez-switch-track`; globals.css lists `.ez-switch` beside `.MuiSwitch-root`), and dialogKit's
+`DialogHead` (`className` replaces `sx`), `CloseButton`, `SectionLabel`, `DialogField`,
+`RefusedAction`.
+
 ### Layout: Box and Stack become classes
 
 There is no Box or Stack. The element they rendered stays (a `div`, or what `component` said), and the
@@ -174,7 +228,8 @@ There is no Box or Stack. The element they rendered stays (a `div`, or what `com
   / `stack.spacedRow` for one with it, and set `--ez-stack-space` in your class. `gap` or `useFlexGap`
   means plain `gap` on `stack.column` / `stack.row`.
 - A value only JS knows (a computed colour, a prop) goes in as a custom property on `style` and the class
-  reads it; a recipe the app shares goes in `app/lib/theme/recipes.module.css` (below).
+  reads it; a recipe the app shares goes in `packages/form-react/src/recipes.module.css` (below).
+  A value only one element knows (a block's position on a grid) can stay inline on `style`.
 - Keyframes from `globals.css` must be named through a variable (`--_enter: ez-content-in; animation:
   var(--_enter) …`): a CSS Module renames any keyframes it names directly.
 
@@ -211,11 +266,20 @@ Worked example, `features/people/DeleteUserDialog.tsx`:
 
 ### Recipes
 
-The app's shared sx recipes have class versions in `app/lib/theme/recipes.module.css`, value for value:
-`cta` (+ `ctaDanger`) for `primaryCtaSx(accent | error, 40)`, `soft` for `softButtonSx`, `tonal` for
-`tonalButtonSx(primary)`, `icon` for `iconButtonSx(primary)`, `dialogPaper` for `dialogPaperSx`. The
-colours they computed in JS are kit tokens. Add the next recipe there when its first call site moves;
-delete the TS recipe when its last one has.
+The app's shared sx recipes have class versions in `packages/form-react/src/recipes.module.css`
+(`@ezinputs/form-react/recipes.module.css`; it moved from `app/lib/theme/` in wave 1, because form-react
+cannot import `app/` and its dialogs need the recipes too), value for value: `cta` (+ `ctaDanger`) for
+`primaryCtaSx(accent | error, 40)` — another accent sets `--_cta-accent` / `--_cta-ink` on the button —,
+`soft` for `softButtonSx`, `tonal` for `tonalButtonSx(primary)`, `icon` for `iconButtonSx(primary)`,
+`dialogPaper` for `dialogPaperSx`, and dialogKit's: `dialogBody` / `dialogBodyStack` / `flushTop`
+(`dialogBodySx`, `dialogBodyStackSx`, `pt: 0`), `dialogFooter`, `dangerText`, `field` (`makeFieldSx` /
+`FIELD_SX` on a TextField, or on the `formControl` (+ `formControlFull`) wrapper a MUI FormControl drew
+around a Select; another accent sets `--_field-accent` / `--_field-ring`), `selectPaper` / `selectList`
+(`SELECT_MENU_PROPS`, as dialogKit's `selectMenuProps` for the kit Select), `menuItem` (`MENU_ITEM_SX`).
+The colours they computed in JS are kit tokens. Add the next recipe there when its first call site moves;
+delete the TS recipe when its last one has. A rule that changes a recipe's value in a call site's own
+module is doubled (`.x.x`), so it comes after the recipe whichever stylesheet loads first, as the sx
+merged after it.
 
 ### Moving a file (the area sessions' checklist)
 
@@ -229,9 +293,15 @@ delete the TS recipe when its last one has.
    `getComputedStyle` reads the rule text instead (see `__tests__/people/peopleSelectionToolbar.test.jsx`).
 5. Parity: the pages that draw the file, 4 themes while iterating, all 15 before merging. Page parity
    measures a page at rest; a dialog, menu or toolbar needs a scripted state (open it, then measure), or
-   its kit component's case on `/kit-compare`.
+   its kit component's case on `/kit-compare`. `scripts/parity/states.mjs` holds the scripted states
+   (form-react's dialogs, popovers and lists; the People dialogs on dialogKit): it opens each by role and
+   name, then measures the whole page as capture.mjs does, so `parity:diff` compares two runs. Capture
+   "before" from a server on the base commit (a second worktree on another port, `--base`) and the
+   tree you work in is never set aside; `--fixtures` makes the editable drafts the builder states need.
 6. A kit prop value nobody passed before: add the case to `app/kit-compare/KitCompare.tsx` and run
-   `npm run parity:kit` (all 15 themes) before using it.
+   `npm run parity:kit` (all 15 themes) before using it. A control a file draws itself (form-react's
+   M3Switch) can be held to its MUI self the same way: keep the MUI version under
+   `app/kit-compare/legacy/` and compare the two.
 
 ## The compatibility layer (`src/mui/`)
 
