@@ -203,13 +203,6 @@
     "features/submissions/submissionReviewHelpers.tsx",
     "features/submissions/useDynamicSubmissions.tsx",
     "packages/builder-react/src/chrome/EdgeInsertButtons.tsx",
-    "packages/builder-react/src/chrome/QuickInsertMenu.tsx",
-    "packages/form-react/src/FormRenderer/components/CalendarSelection.tsx",
-    "packages/form-react/src/FormRenderer/components/DateRangePicker.tsx",
-    "packages/form-react/src/FormRenderer/components/fillHandle.tsx",
-    "packages/form-react/src/FormRenderer/fields/inloadVariantQuestion.tsx",
-    "packages/form-react/src/FormRenderer/ncfr/RoomAssignmentPanel.tsx",
-    "packages/form-react/src/FormRenderer/ncfr/ShiftEditorDialog.tsx",
-    "packages/form-react/src/FormRenderer/scheduleV2/ScheduleGridV2.tsx"
+    "packages/builder-react/src/chrome/QuickInsertMenu.tsx"
   ]
 }

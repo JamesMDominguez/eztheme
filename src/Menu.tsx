@@ -52,6 +52,8 @@ export interface MenuSurfaceProps {
     /** On the root, as Menu's onClick (a click anywhere in it, the backdrop included). */
     onClick?: React.MouseEventHandler<HTMLDivElement>;
     disableScrollLock?: boolean;
+    /** Where the layer is portalled (default document.body), as MUI's `container`. */
+    container?: Element | null;
     /** Move focus to the selected (or first) item on open. Default true. */
     autoFocus?: boolean;
     /** Arrow keys wrap past the ends (a Menu does; a Select's list doesn't). */
@@ -70,7 +72,7 @@ export function MenuSurface(props: MenuSurfaceProps) {
     const {
         open, anchorEl, onClose, children, anchorOrigin = TOP_LEFT, transformOrigin = TOP_LEFT, elevation = 8,
         className, paperClassName, paperStyle, listClassName, listProps, onClick, disableScrollLock = false,
-        autoFocus = true, wrap = true, listRole = 'menu', context, focusSelected = true, id,
+        autoFocus = true, wrap = true, listRole = 'menu', context, focusSelected = true, id, container,
     } = props;
     const mounted = useMounted();
     const [growMs, setGrowMs] = React.useState(0);
@@ -176,7 +178,7 @@ export function MenuSurface(props: MenuSurfaceProps) {
                 </MenuListContext.Provider>
             </div>
         </div>,
-        document.body,
+        container || document.body,
     );
 }
 

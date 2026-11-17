@@ -78,7 +78,9 @@ export const ButtonBase = React.forwardRef<HTMLElement, ButtonBaseProps>(functio
     }, [ref]);
 
     const focusVisible = () => {
-        try { return Boolean(node.current?.matches(':focus-visible')); } catch { return false; }
+        // Its own focus, or (a Checkbox's switch base, as MUI's ButtonBase read
+        // the focused event target) the native input it holds.
+        try { return Boolean(node.current?.matches(':focus-visible') || node.current?.querySelector(':scope > input:focus-visible')); } catch { return false; }
     };
 
     const handleFocus = (event: React.FocusEvent<HTMLElement>) => {
