@@ -33,6 +33,9 @@ export interface CheckboxProps {
     /** Attributes for the native checkbox (aria-label…). */
     inputProps?: React.InputHTMLAttributes<HTMLInputElement> & Record<`data-${string}`, any>;
     inputRef?: React.Ref<HTMLInputElement>;
+    /** Drawn in place of the box when unchecked / checked (MUI's icon / checkedIcon). */
+    icon?: React.ReactNode;
+    checkedIcon?: React.ReactNode;
     disableRipple?: boolean;
     className?: string;
     style?: React.CSSProperties;
@@ -42,7 +45,7 @@ export interface CheckboxProps {
 export const Checkbox = React.forwardRef<HTMLSpanElement, CheckboxProps>(function Checkbox(props, ref) {
     const {
         checked: checkedProp, defaultChecked, onChange, disabled = false, size = 'medium', name, value, required,
-        inputProps, inputRef, disableRipple = false, className, style, ...other
+        inputProps, inputRef, disableRipple = false, icon, checkedIcon, className, style, ...other
     } = props;
     const controlled = checkedProp !== undefined;
     const [own, setOwn] = React.useState(Boolean(defaultChecked));
@@ -80,7 +83,7 @@ export const Checkbox = React.forwardRef<HTMLSpanElement, CheckboxProps>(functio
                 onChange={handleChange}
                 {...inputProps}
             />
-            <Icon fontSize={size} />
+            {(checked ? checkedIcon : icon) ?? <Icon fontSize={size} />}
         </ButtonBase>
     );
 });

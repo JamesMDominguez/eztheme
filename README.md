@@ -207,6 +207,26 @@ className={x}>`.
 
 **TokenScope** (`@ezinputs/ui/TokenScope`) — see "Where ThemeTokens does not run" above.
 
+Added in wave 2 (people + portal), each with its `/kit-compare` cases:
+
+**Avatar** (`@ezinputs/ui/Avatar`) — `src`, `alt`, `variant` circular (default) / rounded / square,
+children (initials), `className`, `style`. MUI's: 40px, the image once it loads, else the children, else
+the person glyph; the default grey (`--ez-avatar-fill` / `--ez-avatar-ink`, kit tokens) when there is no
+image. Classes `ez-avatar` (globals.css lists it beside `.MuiAvatar-root`), `ez-avatar-img`,
+`ez-avatar-fallback`. `sx` → `className`.
+
+**Collapse** (`@ezinputs/ui/Collapse`) — vertical: `in`, `timeout` (300, or `'auto'`), `easing` (one, or
+`{ enter, exit }`), `unmountOnExit`, `onExited`, `className`. MUI's root / wrapper / inner, driven on the
+element's style as MUI's Transition did; mounted open it starts entered. Works as a child of
+react-transition-group's `TransitionGroup` (takes its `in` / `onExited`). Classes `ez-collapse`
+(+ `ez-collapse-entered`), `ez-collapse-wrapper`, `ez-collapse-wrapper-inner`.
+
+**Fade** (`@ezinputs/ui/Fade`) — `in`, `timeout` (225 in / 195 out), `appear` (true). Opacity on its one
+child's style, `visibility: hidden` once out; nothing unmounts.
+
+**Checkbox** gains `icon` / `checkedIcon` (MUI's): drawn in place of the box. MUI handed a custom icon
+`fontSize`, which a Box took as `font-size: medium`; a call site's icon class says so if it matters.
+
 **form-react's own controls**, not kit components but drawn as MUI drew them: `M3Switch` (native
 elements, `style` replaces its `sx`; classes `ez-switch`, `ez-switch-base`, `ez-switch-thumb`,
 `ez-switch-track`; globals.css lists `.ez-switch` beside `.MuiSwitch-root`), and dialogKit's
