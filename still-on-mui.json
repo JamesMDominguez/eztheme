@@ -61,7 +61,6 @@
     "app/components/listkit/AccountPopover.tsx",
     "app/components/listkit/FilterToolbar.tsx",
     "app/components/listkit/IslandSheet.tsx",
-    "app/components/listkit/LayoutPicker.tsx",
     "app/components/listkit/ListPage.legacy.tsx",
     "app/components/listkit/PageTopBar.tsx",
     "app/components/listkit/QuickSettingsPanel.tsx",
