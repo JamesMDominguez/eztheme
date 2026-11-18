@@ -23,3 +23,6 @@ import './Popover.module.css';
 import './Tooltip.module.css';
 import './Input.module.css';
 import './layout.module.css';
+import './Switch.module.css';
+import './Stepper.module.css';
+import './Modal.module.css';

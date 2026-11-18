@@ -207,6 +207,27 @@ className={x}>`.
 
 **TokenScope** (`@ezinputs/ui/TokenScope`) — see "Where ThemeTokens does not run" above.
 
+Added in wave 2 (super-admin), each with its `/kit-compare` cases (`app/kit-compare/SuperAdminCases.tsx`):
+
+**Switch** (`@ezinputs/ui/Switch`) — MUI's own default Switch, not form-react's M3Switch: `checked` /
+`defaultChecked`, `onChange(event, checked)`, `disabled`, `size` small / medium, `name`, `value`,
+`inputProps`, `inputRef`, `className` / `style` on the root. Classes `ez-switch`, `ez-switch-base`
+(globals.css lists it beside `.MuiSwitch-switchBase`), `ez-checked`, `ez-disabled`, `ez-switch-thumb`,
+`ez-switch-track`. An `sx` that recoloured `.MuiSwitch-switchBase.Mui-checked` (and its track) sets
+`--ez-switch-on` on the root. Mode constants: `--ez-switch-thumb*`, `--ez-switch-track*`.
+
+**Stepper, Step, StepLabel, StepContent** (`@ezinputs/ui/Stepper`) — MUI's vertical Stepper, with its
+active / completed / disabled logic from `activeStep` and each Step's props. An active step's content is
+drawn open (Collapse at rest), not animated. `<Stepper orientation="vertical">` → `<Stepper>`;
+`'& .MuiStepLabel-label'` → a rule on `.ez-step-label-text`. The rule's grey is `--ez-step-line`.
+
+**Modal, Backdrop** (`@ezinputs/ui/Modal`) — MUI's Modal with its Backdrop slot: a fixed layer at
+z-index 1300 with a fading scrim (black at 50%) under one child that the caller places itself. Modality comes
+from overlay.ts as Dialog's does. `open`, `onClose(event, 'backdropClick' | 'escapeKeyDown')`, `exitMs`
+(`closeAfterTransition`), `backdropMs` and `backdropClassName` (`slotProps.backdrop` `timeout` / `sx`).
+The child gets the ref and `tabIndex={-1}`; `useModalState()` gives it the phase for its own fade.
+Classes `ez-modal`, `ez-backdrop`.
+
 **form-react's own controls**, not kit components but drawn as MUI drew them: `M3Switch` (native
 elements, `style` replaces its `sx`; classes `ez-switch`, `ez-switch-base`, `ez-switch-thumb`,
 `ez-switch-track`; globals.css lists `.ez-switch` beside `.MuiSwitch-root`), and dialogKit's
