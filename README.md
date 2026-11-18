@@ -362,6 +362,16 @@ delete the TS recipe when its last one has. A rule that changes a recipe's value
 module is doubled (`.x.x`), so it comes after the recipe whichever stylesheet loads first, as the sx
 merged after it.
 
+### The list kit (`app/components/listkit`)
+
+listkit components take `className` / `style`; the `sx` path is legacy and goes when its last caller
+moves. A shell, ListPage, StackedCard, the toolbar pieces or ExpressiveSectionHeader given `sx` (or
+`hoverSx`) draws through its `*.legacy.tsx` sibling, the old MUI code, exactly as before; both props
+are `@deprecated`. The sx recipes have class twins exported beside them from `expressive.tsx`:
+`rowStateClass`, `expressiveRowClass` (it carries the row state), `expressiveSectionClass`; and
+FilterFacets exports `filterPopoverPaperClass` beside `filterPopoverPaperSx`. A shell's `hoverSx`
+becomes `.yourRow:hover …` in the class you pass.
+
 ### Moving a file (the area sessions' checklist)
 
 1. Swap each MUI component for the kit's (the mappings above), `@mui/icons-material/X` for
