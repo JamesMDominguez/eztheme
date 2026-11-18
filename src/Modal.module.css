@@ -1,0 +1,31 @@
+/* Modal and Backdrop: MUI's (@mui/material 5.18, MIT). The layer sits at the
+   theme's modal z-index; the scrim under it (z-index -1, as Modal's backdrop
+   slot sets) fades its opacity as MUI's Fade did. */
+.root {
+    position: fixed;
+    z-index: 1300;
+    right: 0;
+    bottom: 0;
+    top: 0;
+    left: 0;
+}
+
+.backdrop {
+    position: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    right: 0;
+    bottom: 0;
+    top: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    -webkit-tap-highlight-color: transparent;
+    z-index: -1;
+    opacity: 0;
+    transition-property: opacity;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+.backdrop.shown {
+    opacity: 1;
+}

@@ -29,3 +29,7 @@ import './layout.module.css';
 import './Divider.module.css';
 import './CircularProgress.module.css';
 import './Skeleton.module.css';
+// Wave 2 (super-admin).
+import './Switch.module.css';
+import './Stepper.module.css';
+import './Modal.module.css';
