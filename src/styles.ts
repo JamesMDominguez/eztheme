@@ -23,6 +23,11 @@ import './Popover.module.css';
 import './Tooltip.module.css';
 import './Collapse.module.css';
 import './Avatar.module.css';
+import './LinearProgress.module.css';
+import './Alert.module.css';
+import './Badge.module.css';
+import './Table.module.css';
+import './Card.module.css';
 import './Input.module.css';
 import './layout.module.css';
 // Wave 2 (submissions).

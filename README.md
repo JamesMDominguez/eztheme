@@ -224,6 +224,36 @@ react-transition-group's `TransitionGroup` (takes its `in` / `onExited`). Classe
 **Fade** (`@ezinputs/ui/Fade`) — `in`, `timeout` (225 in / 195 out), `appear` (true). Opacity on its one
 child's style, `visibility: hidden` once out; nothing unmounts.
 
+**Alert** (`@ezinputs/ui/Alert`) — `severity` error / warning / info / success (default), `variant`
+standard / outlined, `icon` (false drops it), `onClose` (the small close button). A flat Paper in body2;
+the inks MUI computed from the palette's light shade are kit tokens `--ez-alert-<colour>-ink / -bg / -edge`.
+Classes `ez-alert` (globals.css lists it beside `.MuiAlert-root`), `ez-alert-icon`, `-message`, `-action`.
+
+**LinearProgress** (`@ezinputs/ui/LinearProgress`) — `variant` indeterminate (default) / determinate with
+`value`; primary only. Track `--ez-progress-track` (kit token). Classes `ez-linear-progress`,
+`ez-linear-progress-bar` (`'& .MuiLinearProgress-bar'` → `.x :global(.ez-linear-progress-bar)`).
+
+**Badge** (`@ezinputs/ui/Badge`) — `badgeContent`, `color` (default / a palette colour), `max` (99),
+`badgeClassName` (`'& .MuiBadge-badge'`). Standard, top-right; hides at 0 keeping its last count.
+
+**InputBase** (`@ezinputs/ui/InputBase`) — the bare input: `value`, `onChange`, `placeholder`, `type`,
+`autoFocus`, `disabled`, `fullWidth`, `inputProps`, `inputRef`, focus / key / click handlers, `className`.
+Classes `ez-input` (+ `ez-focused`), `ez-input-element` — the TextField root's, so the theme rules reach it.
+
+**Table** (`@ezinputs/ui/Table`: Table, TableHead, TableBody, TableRow, TableCell, TableContainer) —
+Table `size`, TableCell `align`; a head cell is `th scope="col"`. TableContainer `paper="outlined"` is MUI's
+`component={Paper} variant="outlined"`. Cell rule `--ez-table-rule` (or the theme's MuiTableCell
+borderColor, `--ez-table-rule-override`).
+
+**Card** (`@ezinputs/ui/Card`: Card, CardContent) — `variant` elevation / outlined; the theme's MuiCard
+override over its MuiPaper one (`--ez-card-*`). Class `ez-card` (beside `.MuiCard-root` in globals.css).
+
+**List** (`@ezinputs/ui/List`: List, ListItem, ListItemButton, ListItemIcon, ListItemText) — the
+navigation list: List `as` ul / div / nav and `disablePadding`; ListItem `disablePadding`; ListItemButton
+(on ButtonBase) `selected`, `disableGutters`; ListItemText `primary`, `secondary`, `primaryClassName` /
+`secondaryClassName` (MUI's `primaryTypographyProps.sx`). Each `ez-list*` class sits beside its Mui* class
+in globals.css. Not carried: dense, divider, flex-start alignment, secondary actions.
+
 **Checkbox** gains `icon` / `checkedIcon` (MUI's): drawn in place of the box. MUI handed a custom icon
 `fontSize`, which a Box took as `font-size: medium`; a call site's icon class says so if it matters.
 
