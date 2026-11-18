@@ -59,7 +59,6 @@
     "app/components/dialog-kit.tsx",
     "app/components/listkit/AccountMenu.tsx",
     "app/components/listkit/AccountPopover.tsx",
-    "app/components/listkit/FilterCommandPanel.tsx",
     "app/components/listkit/FilterToolbar.tsx",
     "app/components/listkit/IslandSheet.tsx",
     "app/components/listkit/LayoutPicker.tsx",
