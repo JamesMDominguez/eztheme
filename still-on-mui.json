@@ -164,7 +164,6 @@
     "features/submissions/ReviewContextPanel.tsx",
     "features/submissions/ReviewQueueDialog.tsx",
     "features/submissions/SignupRosterPanel.tsx",
-    "features/submissions/SubmissionActivityTimeline.tsx",
     "features/submissions/SubmissionReview.tsx",
     "features/submissions/SubmissionReviewDecisionPanel.tsx",
     "features/submissions/SubmissionReviewMobileSheet.tsx",
