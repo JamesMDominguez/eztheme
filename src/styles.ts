@@ -21,5 +21,7 @@ import './Menu.module.css';
 import './Checkbox.module.css';
 import './Popover.module.css';
 import './Tooltip.module.css';
+import './Collapse.module.css';
+import './Avatar.module.css';
 import './Input.module.css';
 import './layout.module.css';
