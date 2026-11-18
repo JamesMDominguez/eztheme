@@ -1,24 +1,24 @@
 /* Card and CardContent: MUI's (@mui/material 5.18, MIT). The theme's MuiCard
-   override (--ez-card-*, from ThemeTokens) goes over its MuiPaper one, as
+   override (--ez-card-override-*, from ThemeTokens; not --ez-card-shadow, which the app sets itself) goes over its MuiPaper one, as
    MUI applied it. */
 .card {
     overflow: hidden;
-    border-top: var(--ez-card-border-top, var(--ez-paper-border-top, 0 none));
-    border-right: var(--ez-card-border-right, var(--ez-paper-border-right, 0 none));
-    border-bottom: var(--ez-card-border-bottom, var(--ez-paper-border-bottom, 0 none));
-    border-left: var(--ez-card-border-left, var(--ez-paper-border-left, 0 none));
-    box-shadow: var(--ez-card-shadow, var(--ez-paper-shadow, var(--_p-shadow)));
-    background-image: var(--ez-card-image, var(--ez-paper-image, var(--_p-overlay)));
-    backdrop-filter: var(--ez-card-backdrop, var(--ez-paper-backdrop, none));
-    -webkit-backdrop-filter: var(--ez-card-backdrop, var(--ez-paper-backdrop, none));
+    border-top: var(--ez-card-override-border-top, var(--ez-paper-border-top, 0 none));
+    border-right: var(--ez-card-override-border-right, var(--ez-paper-border-right, 0 none));
+    border-bottom: var(--ez-card-override-border-bottom, var(--ez-paper-border-bottom, 0 none));
+    border-left: var(--ez-card-override-border-left, var(--ez-paper-border-left, 0 none));
+    box-shadow: var(--ez-card-override-shadow, var(--ez-paper-shadow, var(--_p-shadow)));
+    background-image: var(--ez-card-override-image, var(--ez-paper-image, var(--_p-overlay)));
+    backdrop-filter: var(--ez-card-override-backdrop, var(--ez-paper-backdrop, none));
+    -webkit-backdrop-filter: var(--ez-card-override-backdrop, var(--ez-paper-backdrop, none));
 }
 /* Paper's variant="outlined": a divider edge, under the theme's overrides. */
 .outlined {
-    border-top: var(--ez-card-border-top, var(--ez-paper-border-top, 1px solid var(--ez-border, rgba(0, 0, 0, 0.12))));
-    border-right: var(--ez-card-border-right, var(--ez-paper-border-right, 1px solid var(--ez-border, rgba(0, 0, 0, 0.12))));
-    border-bottom: var(--ez-card-border-bottom, var(--ez-paper-border-bottom, 1px solid var(--ez-border, rgba(0, 0, 0, 0.12))));
-    border-left: var(--ez-card-border-left, var(--ez-paper-border-left, 1px solid var(--ez-border, rgba(0, 0, 0, 0.12))));
-    background-image: var(--ez-card-image, var(--ez-paper-image, none));
+    border-top: var(--ez-card-override-border-top, var(--ez-paper-border-top, 1px solid var(--ez-border, rgba(0, 0, 0, 0.12))));
+    border-right: var(--ez-card-override-border-right, var(--ez-paper-border-right, 1px solid var(--ez-border, rgba(0, 0, 0, 0.12))));
+    border-bottom: var(--ez-card-override-border-bottom, var(--ez-paper-border-bottom, 1px solid var(--ez-border, rgba(0, 0, 0, 0.12))));
+    border-left: var(--ez-card-override-border-left, var(--ez-paper-border-left, 1px solid var(--ez-border, rgba(0, 0, 0, 0.12))));
+    background-image: var(--ez-card-override-image, var(--ez-paper-image, none));
 }
 
 .content {

@@ -246,7 +246,7 @@ Table `size`, TableCell `align`; a head cell is `th scope="col"`. TableContainer
 borderColor, `--ez-table-rule-override`).
 
 **Card** (`@ezinputs/ui/Card`: Card, CardContent) — `variant` elevation / outlined; the theme's MuiCard
-override over its MuiPaper one (`--ez-card-*`). Class `ez-card` (beside `.MuiCard-root` in globals.css).
+override over its MuiPaper one (`--ez-card-override-*`; `--ez-card-shadow` is an older app variable, not this). Class `ez-card` (beside `.MuiCard-root` in globals.css).
 
 **List** (`@ezinputs/ui/List`: List, ListItem, ListItemButton, ListItemIcon, ListItemText) — the
 navigation list: List `as` ul / div / nav and `disablePadding`; ListItem `disablePadding`; ListItemButton
