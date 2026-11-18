@@ -1,0 +1,18 @@
+/* Divider (@mui/material 5.18, MIT). */
+.root {
+    margin: 0;
+    flex-shrink: 0;
+    border-width: 0;
+    border-style: solid;
+    border-color: var(--ez-border, rgba(0, 0, 0, 0.12));
+    border-bottom-width: thin;
+}
+.vertical {
+    height: 100%;
+    border-bottom-width: 0;
+    border-right-width: thin;
+}
+.flexItem {
+    align-self: stretch;
+    height: auto;
+}

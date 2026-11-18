@@ -1,0 +1,54 @@
+/* Skeleton (@mui/material 5.18, MIT). The text variant's corner is the
+   theme's, rescaled for the 0.6 vertical squash (MUI computes
+   radius/round(radius/0.6, 1)). */
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+@keyframes wave {
+    0% { transform: translateX(-100%); }
+    50% { transform: translateX(100%); }
+    100% { transform: translateX(100%); }
+}
+.root {
+    display: block;
+    background-color: var(--ez-skeleton-bg, rgba(0, 0, 0, 0.11));
+    height: 1.2em;
+}
+.text {
+    margin-top: 0;
+    margin-bottom: 0;
+    height: auto;
+    transform-origin: 0 55%;
+    transform: scale(1, 0.60);
+    border-radius: var(--ez-skeleton-text-radius, 4px/6.7px);
+}
+.text:empty:before {
+    content: "\00a0";
+}
+.circular {
+    border-radius: 50%;
+}
+.rounded {
+    border-radius: var(--ez-shape-radius, 4px);
+}
+.pulse {
+    animation: pulse 2s ease-in-out 0.5s infinite;
+}
+.wave {
+    position: relative;
+    overflow: hidden;
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+}
+.wave::after {
+    animation: wave 2s linear 0.5s infinite;
+    background: linear-gradient(90deg, transparent, var(--ez-action-hover, rgba(0, 0, 0, 0.04)), transparent);
+    content: '';
+    position: absolute;
+    transform: translateX(-100%);
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: 0;
+}
