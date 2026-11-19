@@ -154,18 +154,12 @@
     "features/settings/ConnectedAppsCard.tsx",
     "features/settings/SettingCard.tsx",
     "features/settings/ThemeSettings.tsx",
-    "features/submissions/AiRecommendationPanel.tsx",
     "features/submissions/ExportSubmissionsDialog.tsx",
     "features/submissions/Inbox.tsx",
     "features/submissions/PeopleNumbersPanel.tsx",
     "features/submissions/ReviewContextPanel.tsx",
     "features/submissions/SignupRosterPanel.tsx",
-    "features/submissions/SubmissionReview.tsx",
-    "features/submissions/SubmissionReviewDecisionPanel.tsx",
-    "features/submissions/SubmissionReviewMobileSheet.tsx",
-    "features/submissions/SubmissionReviewQueue.tsx",
     "features/submissions/SubmissionRow.tsx",
-    "features/submissions/submissionReviewHelpers.tsx",
     "packages/builder-react/src/chrome/EdgeInsertButtons.tsx",
     "packages/builder-react/src/chrome/QuickInsertMenu.tsx"
   ]
