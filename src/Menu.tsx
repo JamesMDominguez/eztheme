@@ -9,10 +9,12 @@
  * `onClose(event, reason)`, and focus returns to the trigger.
  *
  * Pieces: MenuItem (`icon` gives the icon and text slots of ListItemIcon +
- * ListItemText), MenuSubheader, MenuDivider.
+ * ListItemText; `dense` the 32px row), MenuSubheader, MenuDivider, and
+ * MenuList: the same list and keyboard standing on its own, in a Popover or
+ * a panel, as MUI's MenuList (`dense` makes its items dense).
  *
  * Classes: `ez-menu`, `ez-menu-paper`, `ez-paper`, `ez-menu-list`,
- * `ez-menu-item`, `ez-menu-divider`.
+ * `ez-menu-item`, `ez-menu-divider`; a dense item adds `ez-menu-item-dense`.
  * MUI → kit: `slotProps.paper` / `PaperProps` `{ sx, style, elevation }` →
  * `paperClassName`, `paperStyle`, `elevation`; `MenuListProps` → `listProps`.
  */
@@ -33,6 +35,8 @@ interface ListContextValue {
     itemRole: 'menuitem' | 'option';
     isSelected?: (value: unknown) => boolean;
     choose?: (value: unknown, event: React.SyntheticEvent) => void;
+    /** A dense list's items are dense (MUI's ListContext). */
+    dense?: boolean;
 }
 export const MenuListContext = React.createContext<ListContextValue>({ itemRole: 'menuitem' });
 
@@ -203,12 +207,15 @@ export interface MenuItemProps extends Omit<React.LiHTMLAttributes<HTMLLIElement
     icon?: React.ReactNode;
     /** Classes for that text slot's span (ListItemText's primaryTypographyProps). */
     textClassName?: string;
+    /** MUI's dense row: 32px, body2, 4px above and below. Default: the list's. */
+    dense?: boolean;
     [dataOrAria: `data-${string}` | `aria-${string}`]: any;
 }
 
 export const MenuItem = React.forwardRef<HTMLLIElement, MenuItemProps>(function MenuItem(props, ref) {
-    const { value, selected: selectedProp, disabled = false, icon, textClassName, className, children, onClick, role, ...other } = props;
+    const { value, selected: selectedProp, disabled = false, icon, textClassName, dense: denseProp, className, children, onClick, role, ...other } = props;
     const ctx = React.useContext(MenuListContext);
+    const dense = denseProp ?? ctx.dense ?? false;
     const selected = selectedProp ?? (ctx.isSelected ? ctx.isSelected(value) : false);
     const handleClick = (event: React.MouseEvent<HTMLLIElement>) => {
         if (ctx.choose) ctx.choose(value, event);
@@ -226,7 +233,7 @@ export const MenuItem = React.forwardRef<HTMLLIElement, MenuItemProps>(function 
             data-value={option && value !== undefined ? String(value) : undefined}
             aria-selected={option ? selected : undefined}
             data-selected={selected ? '' : undefined}
-            className={cx('ez-menu-item', styles.item, selected && styles.selected, className)}
+            className={cx('ez-menu-item', styles.item, selected && styles.selected, dense && cx('ez-menu-item-dense', styles.dense), className)}
             onClick={handleClick as React.MouseEventHandler<HTMLElement>}
             {...(other as Record<string, unknown>)}
         >
@@ -255,5 +262,70 @@ export function MenuSubheader({ className, ...other }: React.LiHTMLAttributes<HT
 export function MenuDivider({ className, ...other }: React.HTMLAttributes<HTMLHRElement>) {
     return <hr className={cx('ez-menu-divider', styles.divider, className)} {...other} />;
 }
+
+export interface MenuListProps extends React.HTMLAttributes<HTMLUListElement> {
+    /** Its items are dense. */
+    dense?: boolean;
+    /** Drawn first, inside the list; the list then has no top padding (MUI's List). */
+    subheader?: React.ReactNode;
+    /** As MUI's: 'selectedMenu' makes the selected item the tab stop, 'menu' the first. */
+    variant?: 'selectedMenu' | 'menu';
+    /** Stop the arrow keys at the ends instead of wrapping. */
+    disableListWrap?: boolean;
+    [data: `data-${string}`]: any;
+}
+
+/**
+ * MUI's MenuList on its own: a role="menu" list of MenuItems that owns its
+ * arrow keys (ArrowDown / ArrowUp wrap, Home / End, type-to-jump, disabled
+ * items skipped). One item is the tab stop, as MUI's: the selected one, or
+ * the first that isn't disabled. Unlike Menu it opens nothing and closes
+ * nothing; the caller places it (in a Popover, a panel).
+ */
+export const MenuList = React.forwardRef<HTMLUListElement, MenuListProps>(function MenuList(props, ref) {
+    const { dense = false, subheader, variant = 'selectedMenu', disableListWrap = false, className, children, onKeyDown, ...other } = props;
+    const list = React.useRef<HTMLUListElement | null>(null);
+    const setRef = React.useCallback((el: HTMLUListElement | null) => {
+        list.current = el;
+        if (typeof ref === 'function') ref(el);
+        else if (ref) ref.current = el;
+    }, [ref]);
+    const items = React.useCallback(() => Array.from(list.current?.querySelectorAll<HTMLElement>(':scope > [data-ez-menu-item]') || []), []);
+    const listKeys = useListKeys({ items, wrap: !disableListWrap });
+    const ctx = React.useMemo<ListContextValue>(() => ({ itemRole: 'menuitem', dense }), [dense]);
+
+    // The tab stop, chosen as MUI's MenuList chooses it.
+    const kids = React.Children.toArray(children);
+    let active = -1;
+    kids.forEach((child, index) => {
+        if (!React.isValidElement(child)) return;
+        const p = child.props as { disabled?: boolean; selected?: boolean };
+        if (p.disabled) return;
+        if (variant === 'selectedMenu' && p.selected) active = index;
+        else if (active === -1 && child.type === MenuItem) active = index;
+    });
+    const rows = kids.map((child, index) => (
+        index === active && React.isValidElement(child) && (child.props as { tabIndex?: number }).tabIndex === undefined
+            ? React.cloneElement(child as React.ReactElement<{ tabIndex?: number }>, { tabIndex: 0 })
+            : child
+    ));
+
+    return (
+        <MenuListContext.Provider value={ctx}>
+            {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- the list is role="menu" and owns its arrow keys */}
+            <ul
+                role="menu"
+                tabIndex={-1}
+                {...other}
+                ref={setRef}
+                className={cx('ez-menu-list', styles.list, subheader != null && styles.withSubheader, className)}
+                onKeyDown={(event) => { listKeys(event); onKeyDown?.(event); }}
+            >
+                {subheader}
+                {rows}
+            </ul>
+        </MenuListContext.Provider>
+    );
+});
 
 export default Menu;

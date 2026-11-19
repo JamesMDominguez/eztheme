@@ -60,6 +60,11 @@
     outline: 0;
 }
 
+/* A MenuList with a subheader starts at the subheader (MUI's List). */
+.withSubheader {
+    padding-top: 0;
+}
+
 /* MenuItem: body1, a 48px row (auto from 600px up). */
 .item {
     font-family: var(--ez-type-body1-family, "Roboto", "Helvetica", "Arial", sans-serif);
@@ -116,6 +121,21 @@
     .item {
         min-height: auto;
     }
+}
+
+/* A dense row (MUI's MenuItem in a dense list): 32px, body2, at every width. */
+.item.dense {
+    min-height: 32px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    font-family: var(--ez-type-body2-family, "Roboto", "Helvetica", "Arial", sans-serif);
+    font-weight: var(--ez-type-body2-weight, 400);
+    font-size: var(--ez-type-body2-size, 0.875rem);
+    line-height: var(--ez-type-body2-line, 1.43);
+    letter-spacing: var(--ez-type-body2-tracking, inherit);
+}
+.item.dense .icon svg {
+    font-size: 1.25rem;
 }
 
 /* The icon and text slots (ListItemIcon and ListItemText inside a MenuItem). */
