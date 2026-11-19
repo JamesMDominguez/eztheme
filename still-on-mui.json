@@ -55,7 +55,7 @@
     "app/components/TotalsDashboard/VariableBindingConfigurator.tsx",
     "app/components/WorkspaceMenu.tsx",
     "app/components/ZoomBar.tsx",
-    "app/components/dashboard/index.tsx",
+    "app/components/dashboard/index.legacy.tsx",
     "app/components/dialog-kit.tsx",
     "app/components/listkit/AccountPopover.tsx",
     "app/components/listkit/FilterToolbar.tsx",
