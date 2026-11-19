@@ -87,8 +87,6 @@
     "app/share/submission-window/submission-window-fill.tsx",
     "app/super-admin/SuperAdminHomeClient.tsx",
     "app/super-admin/SuperAdminSidebar.tsx",
-    "app/super-admin/docs/DataModelsPanel.tsx",
-    "app/super-admin/docs/SuperAdminDocsClient.tsx",
     "app/super-admin/invoices/InvoicesClient.tsx",
     "app/super-admin/navItems.ts",
     "app/super-admin/projects/SuperAdminProjectsClient.tsx",
