@@ -278,6 +278,16 @@ from overlay.ts as Dialog's does. `open`, `onClose(event, 'backdropClick' | 'esc
 The child (or a `Fade`'s child) gets the ref and `tabIndex={-1}`; `<Fade in={open}>` around it fades it, as in MUI.
 Classes `ez-modal`, `ez-backdrop`.
 
+Added in wave 2 (submissions), cases in `app/kit-compare/SubmissionsCases.tsx`:
+
+**ControlLabel, RadioGroup, FormGroup, Fieldset** (`@ezinputs/ui/ControlLabel`) — MUI's `FormControlLabel`
+(`control`, `label`, `value`, `checked`, `onChange`, `name`, `disabled`; a label that isn't a Text is set in
+one; always `end` placement), `RadioGroup` (`value` / `defaultValue`, `onChange(event, value)`, `name`,
+`row`; the Radios inside read it, so `Radio` now takes `value` / `name` / `checked` from the group when it
+sets none), `FormGroup` (the wrapping flex column) and `Fieldset` (`FormControl component="fieldset"`).
+Classes `ez-control-label`, `ez-control-label-text`, `ez-form-group`, `ez-radio-group`, `ez-fieldset`; no
+theme rule hits them, so globals.css is unchanged. `sx` → `className`.
+
 **form-react's own controls**, not kit components but drawn as MUI drew them: `M3Switch` (native
 elements, `style` replaces its `sx`; classes `ez-switch`, `ez-switch-base`, `ez-switch-thumb`,
 `ez-switch-track`; globals.css lists `.ez-switch` beside `.MuiSwitch-root`), and dialogKit's

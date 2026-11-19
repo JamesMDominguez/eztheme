@@ -9,7 +9,8 @@
  * `checked`, `onChange(event, checked)`, `value`, `name`, `size` small (the
  * 20px ring), `disabled`, `disableRipple`, `tabIndex` (the native input's, as
  * MUI's SwitchBase passed it), `inputProps`, `color` primary (default) or
- * default. No RadioGroup: the callers own the group.
+ * default. A Radio inside a RadioGroup (ControlLabel.tsx) reads the group's
+ * value, name and onChange when it sets none of its own.
  *
  * Classes: `ez-radio` (with `ez-button-base`), `ez-checked`, `ez-disabled`,
  * `ez-radio-input`. MUI → kit: same props; `sx` → className;
@@ -19,6 +20,7 @@ import * as React from 'react';
 import { ButtonBase } from './ButtonBase';
 import { cx } from './cx';
 import { createIcon } from './icons/createIcon';
+import { useRadioGroup } from './radioGroupContext';
 import styles from './Radio.module.css';
 
 const RingIcon = createIcon('RadioButtonUnchecked', undefined, <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z" />);
@@ -44,9 +46,19 @@ export interface RadioProps {
 
 export const Radio = React.forwardRef<HTMLSpanElement, RadioProps>(function Radio(props, ref) {
     const {
-        checked = false, onChange, value, name, disabled = false, size = 'medium', color = 'primary',
+        checked: checkedProp, onChange: onChangeProp, value, name: nameProp, disabled = false, size = 'medium', color = 'primary',
         disableRipple = false, tabIndex, inputProps, inputRef, className, style, ...other
     } = props;
+    // Inside a RadioGroup (ControlLabel.tsx) a Radio that sets none of these takes them from it, as MUI's did.
+    const group = useRadioGroup();
+    let checked = checkedProp ?? false;
+    let name = nameProp;
+    let onChange = onChangeProp;
+    if (group) {
+        if (checkedProp === undefined && value !== undefined) checked = String(group.value) === String(value);
+        if (name === undefined) name = group.name;
+        onChange = (event, isChecked) => { onChangeProp?.(event, isChecked); group.onChange(event); };
+    }
     return (
         <ButtonBase
             ref={ref as React.Ref<HTMLElement>}
