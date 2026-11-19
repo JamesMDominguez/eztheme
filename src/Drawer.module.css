@@ -1,0 +1,24 @@
+/* Drawer: MUI's temporary Drawer (@mui/material 5.18, MIT). The layer sits at
+   the theme's drawer z-index (1200), under a dialog; the paper is fixed to its
+   anchor edge at full height and scrolls inside itself. */
+.root {
+    z-index: 1200;
+}
+
+.paper {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    flex: 1 0 auto;
+    z-index: 1200;
+    -webkit-overflow-scrolling: touch;
+    position: fixed;
+    top: 0;
+    /* MUI drops the focus ring on the paper for every input. */
+    outline: 0;
+}
+
+.anchor-right {
+    right: 0;
+}
