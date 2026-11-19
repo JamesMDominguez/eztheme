@@ -102,15 +102,13 @@ export interface OverlayOptions {
     onEscape?: (event: KeyboardEvent) => void;
     /** Hold Tab inside (a dialog). A menu closes on Tab instead, so it passes false. */
     trapTab?: boolean;
-    /** Pull focus back when it leaves (default). False is MUI Modal's disableEnforceFocus: a live control outside (a phone's nav island) may take it. */
-    enforceFocus?: boolean;
 }
 
 /**
  * Register an open overlay: on the stack, the scroll locked, focus moved in
  * and held there, Escape answered, and on close focus returned to what had it.
  */
-export function useOverlay({ open, root, initialFocus, disableScrollLock = false, onEscape, trapTab = true, enforceFocus = true }: OverlayOptions) {
+export function useOverlay({ open, root, initialFocus, disableScrollLock = false, onEscape, trapTab = true }: OverlayOptions) {
     const token = React.useRef<object>({});
     const reactFocus = React.useRef<EventTarget | null>(null);
     const escape = useLatest(onEscape);
@@ -132,7 +130,7 @@ export function useOverlay({ open, root, initialFocus, disableScrollLock = false
 
         const contain = () => {
             const node = root.current;
-            if (!enforceFocus || !node || !isTopOverlay(token.current) || !doc.hasFocus()) return;
+            if (!node || !isTopOverlay(token.current) || !doc.hasFocus()) return;
             const active = doc.activeElement;
             if (!active || node.contains(active)) return;
             // React saw the focus land in a portal of this overlay's tree.
@@ -172,7 +170,7 @@ export function useOverlay({ open, root, initialFocus, disableScrollLock = false
             // Back to whatever had focus before, as MUI's restoreFocus does.
             if (restoreTo && typeof restoreTo.focus === 'function' && restoreTo.isConnected) restoreTo.focus({ preventScroll: true });
         };
-    }, [open, root, disableScrollLock, trapTab, enforceFocus, escape, initial]);
+    }, [open, root, disableScrollLock, trapTab, escape, initial]);
 
     /** Pass as the root's onFocusCapture: a focus React routes here from a portal counts as inside. */
     const noteReactFocus = React.useCallback((event: React.FocusEvent) => {
