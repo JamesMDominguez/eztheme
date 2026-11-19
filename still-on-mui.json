@@ -154,7 +154,6 @@
     "features/settings/ConnectedAppsCard.tsx",
     "features/settings/SettingCard.tsx",
     "features/settings/ThemeSettings.tsx",
-    "features/submissions/ExportSubmissionsDialog.tsx",
     "features/submissions/Inbox.tsx",
     "features/submissions/PeopleNumbersPanel.tsx",
     "features/submissions/ReviewContextPanel.tsx",
