@@ -57,7 +57,6 @@
     "app/components/ZoomBar.tsx",
     "app/components/dashboard/index.tsx",
     "app/components/dialog-kit.tsx",
-    "app/components/listkit/AccountMenu.tsx",
     "app/components/listkit/AccountPopover.tsx",
     "app/components/listkit/FilterToolbar.tsx",
     "app/components/listkit/IslandSheet.tsx",
