@@ -165,7 +165,6 @@
     "features/submissions/SubmissionReviewMobileSheet.tsx",
     "features/submissions/SubmissionReviewQueue.tsx",
     "features/submissions/SubmissionRow.tsx",
-    "features/submissions/SubmissionWorkspaceDialogs.tsx",
     "features/submissions/submissionReviewHelpers.tsx",
     "packages/builder-react/src/chrome/EdgeInsertButtons.tsx",
     "packages/builder-react/src/chrome/QuickInsertMenu.tsx"
