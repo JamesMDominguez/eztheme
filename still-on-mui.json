@@ -63,7 +63,6 @@
     "app/components/listkit/IslandSheet.tsx",
     "app/components/listkit/ListPage.legacy.tsx",
     "app/components/listkit/PageTopBar.tsx",
-    "app/components/listkit/QuickSettingsPanel.tsx",
     "app/components/listkit/expressive.legacy.tsx",
     "app/components/listkit/shells.legacy.tsx",
     "app/components/listkit/toolbar.legacy.tsx",
