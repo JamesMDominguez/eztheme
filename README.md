@@ -275,7 +275,7 @@ drawn open (Collapse at rest), not animated. `<Stepper orientation="vertical">` 
 z-index 1300 with a fading scrim (black at 50%) under one child that the caller places itself. Modality comes
 from overlay.ts as Dialog's does. `open`, `onClose(event, 'backdropClick' | 'escapeKeyDown')`, `exitMs`
 (`closeAfterTransition`), `backdropMs` and `backdropClassName` (`slotProps.backdrop` `timeout` / `sx`).
-The child gets the ref and `tabIndex={-1}`; `useModalState()` gives it the phase for its own fade.
+The child (or a `Fade`'s child) gets the ref and `tabIndex={-1}`; `<Fade in={open}>` around it fades it, as in MUI.
 Classes `ez-modal`, `ez-backdrop`.
 
 **form-react's own controls**, not kit components but drawn as MUI drew them: `M3Switch` (native
