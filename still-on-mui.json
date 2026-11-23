@@ -157,7 +157,6 @@
     "features/submissions/Inbox.tsx",
     "features/submissions/PeopleNumbersPanel.tsx",
     "features/submissions/ReviewContextPanel.tsx",
-    "features/submissions/SubmissionRow.tsx",
     "packages/builder-react/src/chrome/EdgeInsertButtons.tsx",
     "packages/builder-react/src/chrome/QuickInsertMenu.tsx"
   ]
