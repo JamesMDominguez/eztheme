@@ -118,7 +118,6 @@
     "features/forms/FormListRow.tsx",
     "features/forms/FormsManagement.tsx",
     "features/forms/FormsManagementDialogs.tsx",
-    "features/portal/MySubmissions.tsx",
     "features/portal/portal.tsx",
     "features/settings/ConnectAppCard.tsx",
     "features/settings/ConnectedAppsCard.tsx",
