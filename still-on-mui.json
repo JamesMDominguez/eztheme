@@ -59,7 +59,6 @@
     "app/components/dialog-kit.tsx",
     "app/components/listkit/FilterToolbar.legacy.tsx",
     "app/components/listkit/ListPage.legacy.tsx",
-    "app/components/listkit/PageTopBar.legacy.tsx",
     "app/components/listkit/expressive.legacy.tsx",
     "app/components/listkit/shells.legacy.tsx",
     "app/components/listkit/toolbar.legacy.tsx",
