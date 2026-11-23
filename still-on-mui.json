@@ -155,7 +155,6 @@
     "features/settings/SettingCard.tsx",
     "features/settings/ThemeSettings.tsx",
     "features/submissions/Inbox.tsx",
-    "features/submissions/PeopleNumbersPanel.tsx",
     "features/submissions/ReviewContextPanel.tsx",
     "packages/builder-react/src/chrome/EdgeInsertButtons.tsx",
     "packages/builder-react/src/chrome/QuickInsertMenu.tsx"
