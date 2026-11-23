@@ -85,7 +85,6 @@
     "app/share/login/ShareLoginClient.tsx",
     "app/share/login/workspace/WorkspacePickerClient.tsx",
     "app/share/submission-window/submission-window-fill.tsx",
-    "app/super-admin/navItems.ts",
     "features/accrual/AccrualAdjustmentDialog.tsx",
     "features/accrual/CompBalancesDialog.tsx",
     "features/accrual/CompTimeBreakdown.tsx",
