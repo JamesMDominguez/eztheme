@@ -154,7 +154,6 @@
     "features/settings/ConnectedAppsCard.tsx",
     "features/settings/SettingCard.tsx",
     "features/settings/ThemeSettings.tsx",
-    "features/submissions/ReviewContextPanel.tsx",
     "packages/builder-react/src/chrome/EdgeInsertButtons.tsx",
     "packages/builder-react/src/chrome/QuickInsertMenu.tsx"
   ]
