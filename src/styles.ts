@@ -40,3 +40,5 @@ import './Skeleton.module.css';
 import './Switch.module.css';
 import './Stepper.module.css';
 import './Modal.module.css';
+// Wave 2 (autocomplete).
+import './Autocomplete.module.css';

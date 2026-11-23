@@ -288,6 +288,19 @@ sets none), `FormGroup` (the wrapping flex column) and `Fieldset` (`FormControl 
 Classes `ez-control-label`, `ez-control-label-text`, `ez-form-group`, `ez-radio-group`, `ez-fieldset`; no
 theme rule hits them, so globals.css is unchanged. `sx` → `className`.
 
+**Autocomplete** (`@ezinputs/ui/Autocomplete`, with `useAutocomplete` and `createFilterOptions`) — MUI's
+combobox on the kit TextField: `options`, `value`, `inputValue`, `onInputChange`, `onChange(event, value,
+reason)`, `getOptionLabel`, `isOptionEqualToValue`, `filterOptions`, `multiple` (Chip tags; Backspace takes
+the last off), `freeSolo`, `forcePopupIcon`, `fullWidth`, `size`, `blurOnSelect`, `clearOnEscape`,
+`noOptionsText`, `renderInput`, `renderOption`, `renderTags`, `paperClassName`. `renderInput(params)` is
+`<TextField {...params} />`: the params carry `inputRef`, `inputRootRef`, `inputRootClassName`,
+`startContent` (the tags) and `endContent` (the buttons) for the TextField's matching props. The list is
+a Paper in a portal under the field, not a Popover (that would take focus); the highlighted option is the
+input's `aria-activedescendant`, with `data-focused` on it. Classes `ez-autocomplete`, `-input-root`,
+`-input`, `-tag`, `-clear-indicator`, `-popup-indicator`, `-paper`, `-listbox`, `-no-options`, `-option`.
+No `globals.css` rule names Autocomplete, so none was widened. Cases in `app/kit-compare/AutocompleteCases.tsx`.
+TextField gained `startContent`, `endContent` and `inputRootRef` for it.
+
 **form-react's own controls**, not kit components but drawn as MUI drew them: `M3Switch` (native
 elements, `style` replaces its `sx`; classes `ez-switch`, `ez-switch-base`, `ez-switch-thumb`,
 `ez-switch-track`; globals.css lists `.ez-switch` beside `.MuiSwitch-root`), and dialogKit's

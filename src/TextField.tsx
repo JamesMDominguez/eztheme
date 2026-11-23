@@ -13,7 +13,8 @@
  * `endAdornment` (any node; the kit wraps it as InputAdornment did);
  * `InputProps.sx/className` → `inputRootClassName`; `InputProps.disableUnderline`
  * → `disableUnderline`; `inputProps` stays `inputProps` (attributes for the
- * <input>); `sx` → className; `hiddenLabel` has no effect on these variants and
+ * <input>); a bare node as `InputProps.startAdornment` / `endAdornment` (Autocomplete's)
+ * → `startContent` / `endContent`, unwrapped; `InputProps.ref` → `inputRootRef`; `sx` → className; `hiddenLabel` has no effect on these variants and
  * goes; `select` → use Select.
  */
 import * as React from 'react';
@@ -53,6 +54,11 @@ export interface TextFieldProps {
     helperText?: React.ReactNode;
     startAdornment?: React.ReactNode;
     endAdornment?: React.ReactNode;
+    /** Nodes placed directly in the field, unwrapped, before / after the input (what MUI's InputProps.startAdornment did with a bare node: Autocomplete's tags and indicators). */
+    startContent?: React.ReactNode;
+    endContent?: React.ReactNode;
+    /** The field's own box (`ez-input`), where `ref` is the form control around it; Autocomplete anchors its list here. */
+    inputRootRef?: React.Ref<HTMLDivElement>;
     disableUnderline?: boolean;
     inputRef?: React.Ref<HTMLInputElement | HTMLTextAreaElement>;
     /** Attributes for the <input> / <textarea> itself. */
@@ -120,7 +126,7 @@ export const TextField = React.forwardRef<HTMLDivElement, TextFieldProps>(functi
         value, defaultValue, onChange, onBlur, onFocus, onKeyDown, onKeyUp, onClick, placeholder, type = 'text', name, id: idProp,
         autoComplete, autoFocus, inputMode, readOnly, disabled = false, required = false, error = false, variant = 'outlined',
         size = 'medium', fullWidth = false, multiline = false, rows, minRows, maxRows, label, helperText, startAdornment,
-        endAdornment, disableUnderline = false, inputRef, inputProps, className, style, inputRootClassName, ...rest
+        endAdornment, startContent, endContent, inputRootRef, disableUnderline = false, inputRef, inputProps, className, style, inputRootClassName, ...rest
     } = props;
     const autoId = React.useId();
     const id = idProp ?? (label != null || helperText != null ? `ez-text-field-${autoId.replace(/:/g, '')}` : undefined);
@@ -134,11 +140,11 @@ export const TextField = React.forwardRef<HTMLDivElement, TextFieldProps>(functi
 
     const outlined = variant === 'outlined';
     const withLabel = label != null && label !== '';
-    const shrink = focused || filled || Boolean(startAdornment);
+    const shrink = focused || filled || Boolean(startAdornment) || Boolean(startContent);
     const helperId = helperText != null && id ? `${id}-helper-text` : undefined;
     const labelId = withLabel && id ? `${id}-label` : undefined;
 
-    const { className: inputPropsClass, style: inputPropsStyle, onChange: inputPropsChange, ...inputAttrs } = inputProps || {};
+    const { className: inputPropsClass, style: inputPropsStyle, onChange: inputPropsChange, onFocus: inputPropsFocus, onBlur: inputPropsBlur, ...inputAttrs } = inputProps || {};
     const handleChange = (event: React.ChangeEvent<HTMLInputElement & HTMLTextAreaElement>) => {
         if (value === undefined) setFilledState(event.target.value !== '');
         inputPropsChange?.(event);
@@ -161,8 +167,8 @@ export const TextField = React.forwardRef<HTMLDivElement, TextFieldProps>(functi
         className: cx('ez-input-element', styles.input, inputPropsClass),
         style: inputPropsStyle,
         onChange: handleChange,
-        onFocus: (e: React.FocusEvent<any>) => { setFocused(true); onFocus?.(e); },
-        onBlur: (e: React.FocusEvent<any>) => { setFocused(false); onBlur?.(e); },
+        onFocus: (e: React.FocusEvent<any>) => { setFocused(true); inputPropsFocus?.(e); onFocus?.(e); },
+        onBlur: (e: React.FocusEvent<any>) => { setFocused(false); inputPropsBlur?.(e); onBlur?.(e); },
         onKeyDown,
         onKeyUp,
         ...inputAttrs,
@@ -204,6 +210,7 @@ export const TextField = React.forwardRef<HTMLDivElement, TextFieldProps>(functi
                 </label>
             ) : null}
             <div
+                ref={inputRootRef}
                 className={cx(
                     'ez-input',
                     outlined ? 'ez-input-outlined' : 'ez-input-standard',
@@ -219,14 +226,16 @@ export const TextField = React.forwardRef<HTMLDivElement, TextFieldProps>(functi
                     error && 'ez-error',
                     disabled && styles.disabled,
                     disabled && 'ez-disabled',
-                    startAdornment != null && styles.adornedStart,
-                    endAdornment != null && styles.adornedEnd,
+                    (startAdornment != null || startContent != null) && styles.adornedStart,
+                    (endAdornment != null || endContent != null) && styles.adornedEnd,
                     inputRootClassName,
                 )}
             >
                 {startAdornment != null ? <Adornment position="start">{startAdornment}</Adornment> : null}
+                {startContent}
                 {field}
                 {endAdornment != null ? <Adornment position="end">{endAdornment}</Adornment> : null}
+                {endContent}
                 {outlined ? (
                     <fieldset aria-hidden className={cx('ez-input-outline', styles.outline)}>
                         <legend className={withLabel ? cx(styles.legendLabel, shrink && styles.notched) : styles.legend}>
