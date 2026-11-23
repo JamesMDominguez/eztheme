@@ -118,8 +118,6 @@
     "features/forms/FormListRow.tsx",
     "features/forms/FormsManagement.tsx",
     "features/forms/FormsManagementDialogs.tsx",
-    "features/portal/CounselorDashboard.tsx",
-    "features/portal/DynamicFormFill.tsx",
     "features/portal/MySubmissions.tsx",
     "features/portal/portal.tsx",
     "features/settings/ConnectAppCard.tsx",
