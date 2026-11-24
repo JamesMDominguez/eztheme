@@ -46,19 +46,11 @@
     "features/accrual/CompTimeDialog.tsx",
     "features/accrual/CompTimeMeter.tsx",
     "features/accrual/CompTimeStatement.tsx",
-    "features/builder/FormBuilder.tsx",
-    "features/builder/components/builder-shell/preview-exit-chevron.tsx",
     "features/builder/components/builder-shell/properties/totals-aliases-section.tsx",
     "features/builder/components/builder-shell/workflow-settings-section.tsx",
     "features/forms/FormIdentityComponents.tsx",
     "features/forms/FormListRow.tsx",
     "features/forms/FormsManagement.tsx",
-    "features/forms/FormsManagementDialogs.tsx",
-    "features/settings/ConnectAppCard.tsx",
-    "features/settings/ConnectedAppsCard.tsx",
-    "features/settings/SettingCard.tsx",
-    "features/settings/ThemeSettings.tsx",
-    "packages/builder-react/src/chrome/EdgeInsertButtons.tsx",
-    "packages/builder-react/src/chrome/QuickInsertMenu.tsx"
+    "features/forms/FormsManagementDialogs.tsx"
   ]
 }
