@@ -102,13 +102,17 @@ export interface OverlayOptions {
     onEscape?: (event: KeyboardEvent) => void;
     /** Hold Tab inside (a dialog). A menu closes on Tab instead, so it passes false. */
     trapTab?: boolean;
+    /** Move focus in on open (default true). False leaves it where it was (MUI's disableAutoFocus). */
+    autoFocus?: boolean;
+    /** Pull focus back in when it leaves, and wrap Tab (default true). False does neither (MUI's disableEnforceFocus). */
+    enforceFocus?: boolean;
 }
 
 /**
  * Register an open overlay: on the stack, the scroll locked, focus moved in
  * and held there, Escape answered, and on close focus returned to what had it.
  */
-export function useOverlay({ open, root, initialFocus, disableScrollLock = false, onEscape, trapTab = true }: OverlayOptions) {
+export function useOverlay({ open, root, initialFocus, disableScrollLock = false, onEscape, trapTab = true, autoFocus = true, enforceFocus = true }: OverlayOptions) {
     const token = React.useRef<object>({});
     const reactFocus = React.useRef<EventTarget | null>(null);
     const escape = useLatest(onEscape);
@@ -122,7 +126,7 @@ export function useOverlay({ open, root, initialFocus, disableScrollLock = false
         if (!disableScrollLock) lockScroll(doc);
 
         const el = root.current;
-        if (el && !el.contains(doc.activeElement)) {
+        if (autoFocus && el && !el.contains(doc.activeElement)) {
             const target = initial.current?.() || el;
             if (!target.hasAttribute('tabindex') && target === el) el.setAttribute('tabindex', '-1');
             target.focus({ preventScroll: true });
@@ -130,7 +134,7 @@ export function useOverlay({ open, root, initialFocus, disableScrollLock = false
 
         const contain = () => {
             const node = root.current;
-            if (!node || !isTopOverlay(token.current) || !doc.hasFocus()) return;
+            if (!enforceFocus || !node || !isTopOverlay(token.current) || !doc.hasFocus()) return;
             const active = doc.activeElement;
             if (!active || node.contains(active)) return;
             // React saw the focus land in a portal of this overlay's tree.
@@ -147,7 +151,7 @@ export function useOverlay({ open, root, initialFocus, disableScrollLock = false
         const keydown = (event: KeyboardEvent) => {
             if (!isTopOverlay(token.current)) return;
             const node = root.current;
-            if (event.key !== 'Tab' || !node || !trapTab) return;
+            if (event.key !== 'Tab' || !node || !trapTab || !enforceFocus) return;
             // Tab wraps inside the overlay, as MUI's sentinels made it.
             const list = tabbables(node);
             if (!list.length) { event.preventDefault(); node.focus(); return; }
@@ -170,7 +174,7 @@ export function useOverlay({ open, root, initialFocus, disableScrollLock = false
             // Back to whatever had focus before, as MUI's restoreFocus does.
             if (restoreTo && typeof restoreTo.focus === 'function' && restoreTo.isConnected) restoreTo.focus({ preventScroll: true });
         };
-    }, [open, root, disableScrollLock, trapTab, escape, initial]);
+    }, [open, root, disableScrollLock, trapTab, autoFocus, enforceFocus, escape, initial]);
 
     /** Pass as the root's onFocusCapture: a focus React routes here from a portal counts as inside. */
     const noteReactFocus = React.useCallback((event: React.FocusEvent) => {
