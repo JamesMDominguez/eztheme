@@ -36,8 +36,14 @@ export function useMediaQuery(query: string): boolean {
         return [
             () => list.matches,
             (notify: () => void) => {
-                list.addEventListener('change', notify);
-                return () => list.removeEventListener('change', notify);
+                // Safari before 14 (and older matchMedia stubs) only have the
+                // deprecated addListener; MUI's hook fell back to it, so this does too.
+                if (typeof list.addEventListener === 'function') {
+                    list.addEventListener('change', notify);
+                    return () => list.removeEventListener('change', notify);
+                }
+                list.addListener(notify);
+                return () => list.removeListener(notify);
             },
         ] as const;
     }, [query]);
