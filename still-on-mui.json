@@ -73,7 +73,6 @@
     "app/lib/theme/primaryInk.ts",
     "app/lib/theme/statusColors.ts",
     "app/lib/theme/surfaceRoles.ts",
-    "app/lib/theme/useAppShellTheme.ts",
     "app/lib/workflow/statusIcon.tsx",
     "app/oauth/authorize/ConsentForm.tsx",
     "app/share/login/ShareLoginClient.tsx",
