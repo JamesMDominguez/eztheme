@@ -1,15 +1,6 @@
 {
   "note": "Files still written against the MUI API (they import @mui/*, which since the switch resolves to our compatibility layer, packages/ui/src/mui). The list only shrinks: a file moved to @ezinputs/ui's own components comes off it, and no file may be added. See docs/mui-removal-plan.md, packages/ui/README.md and __tests__/tooling/muiRatchet.test.js.",
   "files": [
-    "app/Skeletons/AccordionListSkeleton.tsx",
-    "app/Skeletons/AdminSubmissionsSkeleton.tsx",
-    "app/Skeletons/ListViewSkeleton.tsx",
-    "app/Skeletons/PageSkeleton.tsx",
-    "app/Skeletons/PortalDashboardSkeleton.tsx",
-    "app/Skeletons/PublicFormSkeleton.tsx",
-    "app/Skeletons/SkeletonLeaving.tsx",
-    "app/Skeletons/SubmissionReviewSkeleton.tsx",
-    "app/Skeletons/tabSkeletons.tsx",
     "app/admin/AdminSidebar.tsx",
     "app/admin/dashboard-builder/widgets/GanttWidget.tsx",
     "app/admin/main.tsx",
