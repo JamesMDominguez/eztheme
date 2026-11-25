@@ -1,3 +1,10 @@
+/* The kit sits in a cascade layer: any class a caller puts on a kit button
+   (a recipe, a page class) is unlayered and wins on its own terms, whatever
+   order production loads the chunks in. Declared in app/globals.css too, so
+   the order is the same whichever sheet arrives first. */
+@layer ez-reset, ez-kit;
+
+@layer ez-kit {
 /* Button: MUI's Button (@mui/material 5.18, MIT) with the theme's overrides
    (getAppTheme's MuiButton styleOverrides, published as --ez-button-* by
    ThemeTokens, see app/lib/theme/kitTokens.ts) layered on the same way: an
@@ -180,3 +187,4 @@
 :where(.small) .endIcon > :nth-of-type(1) { font-size: 18px; }
 :where(.medium) .startIcon > :nth-of-type(1),
 :where(.medium) .endIcon > :nth-of-type(1) { font-size: 20px; }
+}

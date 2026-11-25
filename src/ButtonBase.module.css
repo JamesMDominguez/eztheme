@@ -1,7 +1,19 @@
+/* The kit sits in a cascade layer: any class a caller puts on a kit button
+   (a recipe, a page class) is unlayered and wins on its own terms, whatever
+   order production loads the chunks in. Declared in app/globals.css too, so
+   the order is the same whichever sheet arrives first. */
+@layer ez-reset, ez-kit;
+
+@layer ez-kit {
 /* The reset every pressable starts from: MUI's ButtonBase root
    (@mui/material 5.18, MIT), plus the touch target the app's theme adds to
-   every ButtonBase (getAppTheme's shared MuiButtonBase override). */
-.root {
+   every ButtonBase (getAppTheme's shared MuiButtonBase override).
+
+   Zero specificity (:where) so every class put on top of it wins, whatever
+   order the chunks load in. As a plain `.root` it tied with Button's variant
+   and the recipes' .cta, and production loaded this sheet after theirs: the
+   People page's "New contact" lost its fill, padding and rounding. */
+:where(.root) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -33,7 +45,7 @@
 }
 
 @media print {
-    .root {
+    :where(.root) {
         color-adjust: exact;
     }
 }
@@ -50,4 +62,5 @@
         left: min(0px, calc((100% - 48px) / 2));
         right: min(0px, calc((100% - 48px) / 2));
     }
+}
 }

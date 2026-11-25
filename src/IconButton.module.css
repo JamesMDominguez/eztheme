@@ -1,3 +1,10 @@
+/* The kit sits in a cascade layer: any class a caller puts on a kit button
+   (a recipe, a page class) is unlayered and wins on its own terms, whatever
+   order production loads the chunks in. Declared in app/globals.css too, so
+   the order is the same whichever sheet arrives first. */
+@layer ez-reset, ez-kit;
+
+@layer ez-kit {
 /* IconButton: MUI's IconButton (@mui/material 5.18, MIT). */
 .root {
     text-align: center;
@@ -47,4 +54,5 @@
 .root[aria-disabled="true"] {
     background-color: transparent;
     color: var(--ez-action-disabled, rgba(0, 0, 0, 0.26));
+}
 }
