@@ -50,6 +50,8 @@ export interface PopoverProps {
     disableAutoFocus?: boolean;
     /** Do not pull focus back in or wrap Tab (MUI's disableEnforceFocus). Default false. */
     disableEnforceFocus?: boolean;
+    /** Do not put focus back where it was on close (MUI's disableRestoreFocus). Default false. */
+    disableRestoreFocus?: boolean;
     /** Where the layer is portalled (default document.body). */
     container?: Element | null;
     'aria-label'?: string;
@@ -61,7 +63,7 @@ const TOP_LEFT: Origin = { vertical: 'top', horizontal: 'left' };
 export function Popover(props: PopoverProps) {
     const {
         open, onClose, children, anchorEl, anchorPosition, anchorOrigin = TOP_LEFT, transformOrigin = TOP_LEFT, elevation = 8,
-        className, paperClassName, paperStyle, paperProps, disableScrollLock = false, disableAutoFocus = false, disableEnforceFocus = false, container, 'aria-label': ariaLabel, id,
+        className, paperClassName, paperStyle, paperProps, disableScrollLock = false, disableAutoFocus = false, disableEnforceFocus = false, disableRestoreFocus = false, container, 'aria-label': ariaLabel, id,
     } = props;
     const mounted = useMounted();
     const [growMs, setGrowMs] = React.useState(0);
@@ -77,6 +79,7 @@ export function Popover(props: PopoverProps) {
         disableScrollLock,
         autoFocus: !disableAutoFocus,
         enforceFocus: !disableEnforceFocus,
+        restoreFocus: !disableRestoreFocus,
         onEscape: (event) => close.current?.(event, 'escapeKeyDown'),
     });
 
