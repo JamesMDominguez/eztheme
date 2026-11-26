@@ -1,3 +1,11 @@
+/* In the ez-kit layer with Button and IconButton: their rules that size the
+   icons inside them (Button's 18px / 20px start and end icons) must keep
+   outranking these defaults. Left unlayered, .medium beat every layered
+   Button rule and button icons drew at 24px. Callers' own classes are
+   unlayered and still win. */
+@layer ez-reset, ez-kit;
+
+@layer ez-kit {
 /* MUI's SvgIcon base style, value for value, so a swapped icon draws the same. */
 .icon {
     user-select: none;
@@ -19,3 +27,4 @@
    MUI's sx, so a parent rule that styles its icons still wins. */
 .sized { font-size: var(--ez-icon-size); }
 .tinted { color: var(--ez-icon-tint); }
+}
