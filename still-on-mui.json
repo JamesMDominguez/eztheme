@@ -19,10 +19,6 @@
     "app/components/pageTemplate.tsx",
     "app/components/workflow-components/WorkflowPreview.tsx",
     "app/lib/theme/getAppTheme.ts",
-    "app/lib/theme/primaryInk.ts",
-    "features/forms/FormIdentityComponents.tsx",
-    "features/forms/FormListRow.tsx",
-    "features/forms/FormsManagement.tsx",
-    "features/forms/FormsManagementDialogs.tsx"
+    "app/lib/theme/primaryInk.ts"
   ]
 }
