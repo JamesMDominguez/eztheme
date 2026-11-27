@@ -122,11 +122,19 @@ export function useOverlay({ open, root, initialFocus, disableScrollLock = false
     // Read as the overlay opens, as MUI's FocusTrap kept it: a caller often
     // derives it from the state that closing clears.
     const restore = useLatest(restoreFocus);
+    // What had focus when `open` turned true, read in render: a child with
+    // `autoFocus` takes focus during the commit, before the effect below can see
+    // what to hand it back to (MUI's FocusTrap kept the opener from the focus
+    // event itself).
+    const opener = React.useRef<Element | null | undefined>(undefined);
+    if (!open) opener.current = undefined;
+    else if (opener.current === undefined && typeof document !== 'undefined') opener.current = document.activeElement;
 
     React.useEffect(() => {
         if (!open) return undefined;
         const doc = root.current?.ownerDocument || document;
-        const restoreTo = doc.activeElement as HTMLElement | null;
+        const focused = doc.activeElement;
+        const restoreTo = (focused && root.current?.contains(focused) ? opener.current : focused) as HTMLElement | null | undefined;
         const restoreOnClose = restore.current;
         stack.push(token.current);
         if (!disableScrollLock) lockScroll(doc);
