@@ -10,7 +10,6 @@
     "app/components/TotalsDashboard/VariableAuditTrail.tsx",
     "app/components/TotalsDashboard/VariableBindingConfigurator.tsx",
     "app/components/pageTemplate.tsx",
-    "app/components/workflow-components/WorkflowPreview.tsx",
     "app/lib/theme/getAppTheme.ts",
     "app/lib/theme/primaryInk.ts"
   ]
