@@ -7,15 +7,17 @@
  * out in 195ms on the sharp one. The paper is a Paper at elevation 16, square,
  * fixed to the anchor edge at full height, scrolling inside itself.
  *
- * Only `variant="temporary"` and `anchor="right"` exist so far. The nav's
- * docked Drawer (pageTemplate) is to be added as another `variant`: the paper
- * keeps `ez-drawer-paper` and its anchor class, and the theme rules written
- * for a docked nav stay on `.MuiDrawer-docked` until then.
+ * Two shapes: the temporary sheet (default, `anchor="right"`) and the docked
+ * nav, `variant="permanent"` with `anchor="left"` (pageTemplate): a plain
+ * column in the page's row holding the same paper, flat (elevation 0), fixed
+ * to the left edge with a divider on its right. It is always shown and takes
+ * `onMouseEnter` / `onMouseLeave` on the column.
  *
- * Classes: `ez-drawer` (+ `ez-modal`) on the layer, `ez-drawer-paper` and
- * `ez-drawer-paper-anchor-right` on the paper (globals.css lists
- * `.ez-drawer-paper` beside `.MuiDrawer-paper` in the rules that reach a
- * temporary sheet). MUI → kit: `open`, `onClose`, `anchor` stay; root `sx`
+ * Classes: `ez-drawer` on the layer (+ `ez-modal`) or the docked column
+ * (+ `ez-drawer-docked`, which globals.css's docked-nav rules are written
+ * for), `ez-drawer-paper` and `ez-drawer-paper-anchor-<left|right>` on the
+ * paper (globals.css lists `.ez-drawer-paper` beside `.MuiDrawer-paper` in
+ * the rules that reach a temporary sheet). MUI → kit: `open`, `onClose`, `anchor` stay; root `sx`
  * (a z-index) → `className`; `PaperProps.sx` → `paperClassName` /
  * `paperStyle`; other `PaperProps` → `paperProps`;
  * `slotProps.backdrop.sx` → `backdropClassName`.
@@ -27,15 +29,19 @@ import { usePresence } from './overlay';
 import { Paper } from './Paper';
 import styles from './Drawer.module.css';
 
-export type DrawerAnchor = 'right';
+export type DrawerAnchor = 'left' | 'right';
 
 export interface DrawerProps {
-    open: boolean;
+    /** The temporary sheet's. A permanent drawer is always shown. */
+    open?: boolean;
     onClose?: (event: React.SyntheticEvent | Event, reason: ModalCloseReason) => void;
-    /** The edge the sheet comes from. */
+    /** The edge: a temporary sheet comes from the right, a permanent one docks left. */
     anchor?: DrawerAnchor;
-    /** Only the temporary (modal) sheet so far. */
-    variant?: 'temporary';
+    /** The temporary (modal) sheet, or the docked column. */
+    variant?: 'temporary' | 'permanent';
+    /** The docked column's. */
+    onMouseEnter?: React.MouseEventHandler<HTMLDivElement>;
+    onMouseLeave?: React.MouseEventHandler<HTMLDivElement>;
     children?: React.ReactNode;
     /** On the layer (MUI's root `sx`: a z-index). */
     className?: string;
@@ -123,8 +129,30 @@ const Sheet = React.forwardRef<HTMLDivElement, SheetProps>(function Sheet({ anch
     );
 });
 
-export function Drawer({
-    open, onClose, anchor = 'right', children, className, paperClassName, paperStyle, paperProps, backdropClassName,
+export function Drawer(props: DrawerProps) {
+    return props.variant === 'permanent' ? <DockedDrawer {...props} /> : <TemporaryDrawer {...props} />;
+}
+
+function DockedDrawer({
+    anchor = 'left', children, className, paperClassName, paperStyle, paperProps, onMouseEnter, onMouseLeave,
+}: DrawerProps) {
+    return (
+        <div className={cx('ez-drawer', 'ez-drawer-docked', styles.docked, className)} onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}>
+            <Paper
+                elevation={0}
+                square
+                {...paperProps}
+                className={cx('ez-drawer-paper', `ez-drawer-paper-anchor-${anchor}`, styles.paper, styles[`anchor-${anchor}`], styles[`docked-${anchor}`], paperClassName)}
+                style={paperStyle}
+            >
+                {children}
+            </Paper>
+        </div>
+    );
+}
+
+function TemporaryDrawer({
+    open = false, onClose, anchor = 'right', children, className, paperClassName, paperStyle, paperProps, backdropClassName,
 }: DrawerProps) {
     // MUI's Drawer slides only once it has mounted: a sheet open on the first
     // render is simply there.

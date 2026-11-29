@@ -22,3 +22,17 @@
 .anchor-right {
     right: 0;
 }
+
+/* The permanent drawer: MUI's docked column and its paper's divider. */
+.docked {
+    flex: 0 0 auto;
+}
+.anchor-left {
+    left: 0;
+}
+.docked-left {
+    border-right: 1px solid var(--ez-border, rgba(0, 0, 0, 0.12));
+}
+.docked-right {
+    border-left: 1px solid var(--ez-border, rgba(0, 0, 0, 0.12));
+}

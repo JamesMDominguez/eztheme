@@ -12,6 +12,7 @@ import './icons/Icon.module.css';
 import './ButtonBase.module.css';
 import './Ripple.module.css';
 import './Paper.module.css';
+import './Drawer.module.css';
 import './Text.module.css';
 import './Button.module.css';
 import './IconButton.module.css';
