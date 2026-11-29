@@ -4,11 +4,6 @@
     "app/components/CommandPalette.tsx",
     "app/components/ListViewComponent.tsx",
     "app/components/SearchFilterBar.tsx",
-    "app/components/TotalsDashboard/FormTotalsWrapper.tsx",
-    "app/components/TotalsDashboard/FormulaBuilderCanvas.tsx",
-    "app/components/TotalsDashboard/TotalsDashboardConfigurator.tsx",
-    "app/components/TotalsDashboard/VariableAuditTrail.tsx",
-    "app/components/TotalsDashboard/VariableBindingConfigurator.tsx",
     "app/components/pageTemplate.tsx",
     "app/lib/theme/getAppTheme.ts",
     "app/lib/theme/primaryInk.ts"
