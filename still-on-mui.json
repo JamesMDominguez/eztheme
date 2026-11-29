@@ -3,7 +3,6 @@
   "files": [
     "app/components/CommandPalette.tsx",
     "app/components/ListViewComponent.tsx",
-    "app/components/SearchFilterBar.tsx",
     "app/components/pageTemplate.tsx",
     "app/lib/theme/getAppTheme.ts",
     "app/lib/theme/primaryInk.ts"
