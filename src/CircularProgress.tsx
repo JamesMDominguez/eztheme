@@ -1,6 +1,6 @@
 /**
  * CircularProgress: the indeterminate spinner, as MUI's drew it
- * (@mui/material 5.18, MIT): the same SVG geometry, keyframes and timing.
+ * (MUI Material 5.18, MIT): the same SVG geometry, keyframes and timing.
  * `size` (40), `color` primary (default) or inherit, `thickness` (3.6).
  *
  * Classes: `ez-circular-progress` (globals.css lists it beside

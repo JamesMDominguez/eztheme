@@ -1,6 +1,6 @@
 'use client';
 /**
- * Drawer: MUI's temporary Drawer (@mui/material 5.18, MIT). A sheet on the
+ * Drawer: MUI's temporary Drawer (MUI Material 5.18, MIT). A sheet on the
  * kit Modal (scrim, focus held, Escape and a scrim click close it, scroll
  * locked) whose paper slides in from its anchor edge, as MUI's Slide moved
  * it: from just past the window's edge, 225ms in the deceleration curve, back

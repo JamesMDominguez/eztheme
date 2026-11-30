@@ -2,7 +2,7 @@
 /**
  * Collapse: a vertical height transition, as MUI's Collapse drew it (the
  * root, the flex wrapper and the inner wrapper; 0px collapsed, height: auto
- * once open). Ported from @mui/material 5.18 Collapse (MIT).
+ * once open). Ported from MUI Material 5.18 Collapse (MIT).
  *
  * The height is driven on the element's style, exactly as MUI's Transition
  * callbacks drove it, so the inline transition-duration / -timing-function it

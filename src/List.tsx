@@ -1,7 +1,7 @@
 'use client';
 /**
  * List, ListItem, ListItemButton, ListItemIcon, ListItemText: MUI's
- * (@mui/material 5.18, MIT), lean — the navigation-list shape: a `ul` (or
+ * (MUI Material 5.18, MIT), lean — the navigation-list shape: a `ul` (or
  * `as="div"`), its `li` items (`disablePadding`), a pressable row on
  * ButtonBase (`selected`, `disableGutters`), the 56px icon slot and the text
  * slot with a primary (body1, block) and an optional secondary line (body2,

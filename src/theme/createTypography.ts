@@ -1,6 +1,6 @@
 /**
  * The type scale: h1–h6, subtitles, body, button, caption, overline, built
- * from the theme's font and size. Ported from @mui/material 5.18
+ * from the theme's font and size. Ported from MUI Material 5.18
  * styles/createTypography.js (MIT, MUI team); the dev-only warnings are left out.
  */
 import { deepmerge } from './merge';

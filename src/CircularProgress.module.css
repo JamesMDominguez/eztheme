@@ -1,4 +1,4 @@
-/* CircularProgress, indeterminate (@mui/material 5.18, MIT). */
+/* CircularProgress, indeterminate (MUI Material 5.18, MIT). */
 @keyframes rotate {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }

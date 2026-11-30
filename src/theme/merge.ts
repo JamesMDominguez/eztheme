@@ -1,7 +1,7 @@
 /**
  * The deep merge the theme builders use: plain objects merge key by key,
  * everything else (arrays, strings, functions) is replaced by the source's.
- * Ported from @mui/utils 5.17 deepmerge (MIT, MUI team), without the React
+ * Ported from MUI Utils 5.17 deepmerge (MIT, MUI team), without the React
  * element check: theme data holds no elements.
  */
 export function isPlainObject(item: unknown): item is Record<string, any> {

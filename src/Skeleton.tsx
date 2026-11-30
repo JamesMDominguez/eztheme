@@ -1,6 +1,6 @@
 /**
  * Skeleton: a placeholder block while content loads, as MUI's drew it
- * (@mui/material 5.18, MIT). `variant` text (default) / circular /
+ * (MUI Material 5.18, MIT). `variant` text (default) / circular /
  * rectangular / rounded, `animation` pulse (default) / wave / false,
  * `width`, `height`. No children.
  *

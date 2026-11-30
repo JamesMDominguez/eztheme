@@ -1,6 +1,6 @@
 'use client';
 /**
- * Radio: one choice of several, as MUI's Radio drew it (@mui/material 5.18,
+ * Radio: one choice of several, as MUI's Radio drew it (MUI Material 5.18,
  * MIT): the round 9px-padded switch base, the ring with a dot that scales in
  * on the easing curves MUI used, the centred ripple, and a transparent native
  * radio on top, so the keyboard, the form and a wrapping <label> work as a

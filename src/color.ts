@@ -6,8 +6,8 @@
  * (`var(--ez-accent-soft)`) or `color-mix()` in new CSS. This is for the
  * places that need the number in JavaScript.
  *
- * Ported from @mui/system's colorManipulator (MIT License, Copyright (c) 2014
- * Call-Em-All); __tests__/ui/color.test.ts checks it against MUI over a grid.
+ * Ported from MUI System's colorManipulator (MIT License, Copyright (c) 2014
+ * Call-Em-All); __tests__/ui/color.test.ts holds it to MUI's answers over a grid.
  * Like MUI it throws on a CSS variable: `var(--…)` isn't a colour until the
  * browser resolves it.
  */

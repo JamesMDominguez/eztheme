@@ -1,6 +1,6 @@
 'use client';
 /**
- * Badge: MUI's count on a corner (@mui/material 5.18, MIT) — the standard
+ * Badge: MUI's count on a corner (MUI Material 5.18, MIT) — the standard
  * 20px stadium at the top right of its child, `color` primary / secondary /
  * error / warning / info / success or default (no fill), `max` (99, shown as
  * "99+"). A count of 0 or none hides it (scaled to 0), keeping the last

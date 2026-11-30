@@ -1,7 +1,7 @@
 'use client';
 /**
  * Table, TableHead, TableBody, TableRow, TableCell, TableContainer: MUI's
- * (@mui/material 5.18, MIT), lean. Table `size` small / medium; a cell in a
+ * (MUI Material 5.18, MIT), lean. Table `size` small / medium; a cell in a
  * TableHead is a `th scope="col"` in the head style, else a `td`; TableCell
  * `align`. TableContainer scrolls sideways and, with `paper="outlined"`, is
  * the flat outlined Paper MUI's `component={Paper} variant="outlined"` drew.

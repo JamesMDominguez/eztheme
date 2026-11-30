@@ -1,4 +1,4 @@
-/* Drawer: MUI's temporary Drawer (@mui/material 5.18, MIT). The layer sits at
+/* Drawer: MUI's temporary Drawer (MUI Material 5.18, MIT). The layer sits at
    the theme's drawer z-index (1200), under a dialog; the paper is fixed to its
    anchor edge at full height and scrolls inside itself. */
 .root {

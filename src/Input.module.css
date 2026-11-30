@@ -1,6 +1,6 @@
 /* The field TextField and Select draw: MUI's FormControl, InputBase,
    OutlinedInput (with its notched outline), Input (the standard underline),
-   InputLabel, FormHelperText and InputAdornment (@mui/material 5.18, MIT),
+   InputLabel, FormHelperText and InputAdornment (MUI Material 5.18, MIT),
    plus the theme's MuiOutlinedInput override (--ez-input-bg and the outline
    colours, from ThemeTokens). */
 

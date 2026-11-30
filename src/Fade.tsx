@@ -1,7 +1,7 @@
 'use client';
 /**
  * Fade: an opacity transition on one child, as MUI's Fade ran it
- * (@mui/material 5.18, MIT): 225ms in, 195ms out, in the standard easing,
+ * (MUI Material 5.18, MIT): 225ms in, 195ms out, in the standard easing,
  * written on the child's style, and `visibility: hidden` once it has faded
  * out. Like MUI's it plays on mount (`appear`, default true).
  *

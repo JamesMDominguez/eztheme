@@ -7,9 +7,6 @@
  * buildThemeTokens, buildKitTokens, getSurfaces, getStatusColors and the
  * accent roles take it as they took the MUI theme. See
  * docs/theme-rework-plan.md.
- *
- * No @mui imports here and none from packages/ui/src/mui: the point of the
- * type is to stand without the compatibility layer.
  */
 
 type AnyRecord = Record<string, any>;

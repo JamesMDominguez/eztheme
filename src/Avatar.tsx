@@ -1,7 +1,7 @@
 'use client';
 /**
  * Avatar: a 40px circle holding an image, initials or the person glyph, as
- * MUI's Avatar drew it (@mui/material 5.18, MIT). With `src` it shows the
+ * MUI's Avatar drew it (MUI Material 5.18, MIT). With `src` it shows the
  * image once it loads and falls back if it fails; without one (or on a
  * failure) it wears the default grey (`--ez-avatar-fill`, `--ez-avatar-ink`)
  * unless the caller's class colours it.

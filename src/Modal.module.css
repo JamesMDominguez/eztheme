@@ -1,4 +1,4 @@
-/* Modal and Backdrop: MUI's (@mui/material 5.18, MIT). The layer sits at the
+/* Modal and Backdrop: MUI's (MUI Material 5.18, MIT). The layer sits at the
    theme's modal z-index; the scrim under it (z-index -1, as Modal's backdrop
    slot sets) fades with the kit's Fade, as MUI's Backdrop did. */
 .root {

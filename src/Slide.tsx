@@ -2,7 +2,7 @@
 /**
  * Slide: a transform transition on one child, which enters from the edge it is
  * `direction`ed toward and leaves back to it, as MUI's Slide ran it
- * (@mui/material 5.18, MIT): 225ms in on ease-out, 195ms out on the sharp
+ * (MUI Material 5.18, MIT): 225ms in on ease-out, 195ms out on the sharp
  * curve, the child written `visibility: hidden` once it has left.
  *
  * It is a transition component in the react-transition-group sense so it can

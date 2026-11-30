@@ -1,4 +1,4 @@
-/* Stepper (vertical): MUI's (@mui/material 5.18, MIT). The rule's grey is
+/* Stepper (vertical): MUI's (MUI Material 5.18, MIT). The rule's grey is
    --ez-step-line (grey 400 / 600 by mode, from ThemeTokens). */
 .stepper {
     display: flex;

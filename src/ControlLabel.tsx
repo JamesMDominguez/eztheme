@@ -1,6 +1,6 @@
 'use client';
 /**
- * ControlLabel: MUI's FormControlLabel (@mui/material 5.18, MIT) with its
+ * ControlLabel: MUI's FormControlLabel (MUI Material 5.18, MIT) with its
  * RadioGroup, FormGroup and fieldset FormControl, for the call sites that
  * label a Radio, Checkbox or Switch.
  *

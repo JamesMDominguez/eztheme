@@ -1,7 +1,7 @@
 'use client';
 /**
  * usePagination: the page-item windowing (previous / next, boundaries, siblings, ellipses) behind
- * ListPagination, as MUI's hook gave it (@mui/material 5.18, MIT, MUI team). Controlled only: the
+ * ListPagination, as MUI's hook gave it (MUI Material 5.18, MIT, MUI team). Controlled only: the
  * page is the caller's, and a click reports the page it asks for. __tests__/ui/kitUsePagination
  * holds it to the compatibility layer's port over a sweep of counts and pages.
  */

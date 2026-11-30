@@ -1,7 +1,7 @@
 /**
  * The app's theme object: a palette and a type scale completed from design
  * data, with the corner unit, the elevation ramp and the component overrides.
- * Ported from the parts of @mui/material 5.18 createTheme (MIT, MUI team) that
+ * Ported from the parts of MUI Material 5.18 createTheme (MIT, MUI team) that
  * the app reads; breakpoints, spacing, transitions, zIndex, mixins and the sx
  * system are not built, since nothing reads them (--ez-* tokens and CSS
  * Modules do that work).

@@ -1,7 +1,7 @@
 'use client';
 /**
  * Stepper, Step, StepLabel, StepContent: MUI's vertical Stepper
- * (@mui/material 5.18, MIT), drawn as MUI drew it. A numbered circle per
+ * (MUI Material 5.18, MIT), drawn as MUI drew it. A numbered circle per
  * step, the step's label beside it, the content under it behind the rule
  * that runs down to the next step, and a connector line between steps.
  *

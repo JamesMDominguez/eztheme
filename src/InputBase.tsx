@@ -1,6 +1,6 @@
 'use client';
 /**
- * InputBase: MUI's bare input (@mui/material 5.18, MIT) — the root every
+ * InputBase: MUI's bare input (MUI Material 5.18, MIT) — the root every
  * TextField draws, with no outline, underline or label: body1 at 1.4375em,
  * the input inside it full width. For a field the caller frames itself (a
  * search pill, a rename-in-place).

@@ -5,7 +5,7 @@
 @layer ez-reset, ez-kit;
 
 @layer ez-kit {
-/* Button: MUI's Button (@mui/material 5.18, MIT) with the theme's overrides
+/* Button: MUI's Button (MUI Material 5.18, MIT) with the theme's overrides
    (getAppTheme's MuiButton styleOverrides, published as --ez-button-* by
    ThemeTokens, see app/lib/theme/kitTokens.ts) layered on the same way: an
    override token, where the theme sets one, wins over the variant's default.

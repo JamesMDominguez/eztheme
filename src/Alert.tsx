@@ -1,6 +1,6 @@
 'use client';
 /**
- * Alert: MUI's message strip (@mui/material 5.18, MIT) — a flat Paper in
+ * Alert: MUI's message strip (MUI Material 5.18, MIT) — a flat Paper in
  * body2 with the severity's icon, the message and, given `onClose`, a small
  * close button. `severity` error / warning / info / success (default, as
  * MUI's), `variant` standard (a tinted fill) or outlined (a 1px edge). The

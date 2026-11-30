@@ -1,5 +1,5 @@
 /* The press ripple every pressable draws, as MUI's TouchRipple drew it
-   (@mui/material 5.18 ButtonBase/TouchRipple, MIT): the same element at rest
+   (MUI Material 5.18 ButtonBase/TouchRipple, MIT): the same element at rest
    (a span over the control), the same circle, timings and easing. */
 .root {
     overflow: hidden;

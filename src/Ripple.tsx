@@ -1,7 +1,7 @@
 'use client';
 /**
  * The press ripple: a circle of the control's text colour that grows from
- * where it was pressed, as MUI's TouchRipple (@mui/material 5.18, MIT) draws
+ * where it was pressed, as MUI's TouchRipple (MUI Material 5.18, MIT) draws
  * it, in the same span, with the same sizes and timings. Internal: ButtonBase
  * mounts it and drives it through the handle.
  */

@@ -1,4 +1,4 @@
-/* Text: MUI's Typography (@mui/material 5.18, MIT). Each variant reads the
+/* Text: MUI's Typography (MUI Material 5.18, MIT). Each variant reads the
    theme's own type for it (--ez-type-<variant>-*, from ThemeTokens); the
    fallbacks are MUI's default theme. */
 .root {

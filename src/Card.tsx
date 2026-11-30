@@ -1,6 +1,6 @@
 'use client';
 /**
- * Card and CardContent: MUI's (@mui/material 5.18, MIT). A Card is a Paper
+ * Card and CardContent: MUI's (MUI Material 5.18, MIT). A Card is a Paper
  * that clips its content (`overflow: hidden`), `variant` elevation (default,
  * elevation 1) or outlined (flat, a divider edge); CardContent pads it 16px,
  * 24px under the last one.

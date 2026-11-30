@@ -5,7 +5,7 @@
 @layer ez-reset, ez-kit;
 
 @layer ez-kit {
-/* IconButton: MUI's IconButton (@mui/material 5.18, MIT). */
+/* IconButton: MUI's IconButton (MUI Material 5.18, MIT). */
 .root {
     text-align: center;
     flex: 0 0 auto;

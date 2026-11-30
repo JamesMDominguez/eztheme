@@ -1,4 +1,4 @@
-/* Card and CardContent: MUI's (@mui/material 5.18, MIT). The theme's MuiCard
+/* Card and CardContent: MUI's (MUI Material 5.18, MIT). The theme's MuiCard
    override (--ez-card-override-*, from ThemeTokens; not --ez-card-shadow, which the app sets itself) goes over its MuiPaper one, as
    MUI applied it. */
 .card {

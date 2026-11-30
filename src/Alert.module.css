@@ -1,4 +1,4 @@
-/* Alert: MUI's (@mui/material 5.18, MIT), on a flat Paper. One class per
+/* Alert: MUI's (MUI Material 5.18, MIT), on a flat Paper. One class per
    variant and per severity, as MUI's variants were. */
 .root {
     font-family: var(--ez-type-body2-family, "Roboto", "Helvetica", "Arial", sans-serif);

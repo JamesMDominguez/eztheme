@@ -1,6 +1,6 @@
 'use client';
 /**
- * LinearProgress: MUI's 4px bar (@mui/material 5.18, MIT), primary colour.
+ * LinearProgress: MUI's 4px bar (MUI Material 5.18, MIT), primary colour.
  * `variant` indeterminate (default; the two sliding bars) or determinate with
  * `value` 0-100 (one bar, translated). The track is the accent lightened (or
  * darkened in dark mode) as MUI computed it: `--ez-progress-track`.

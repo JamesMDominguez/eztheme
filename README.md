@@ -1,13 +1,13 @@
 # @ezinputs/ui — ezinputs' own components
 
-The replacements for MUI, as a workspace package so the app and the other packages (the public form in
-`form-react` first) can all use them. The plan, phases and decisions are in `docs/mui-removal-plan.md`.
+The app's components, which replaced MUI, as a workspace package so the app and the other packages (the
+public form in `form-react` first) can all use them. How MUI was removed: `docs/mui-removal-plan.md`.
 
 ## Rules
 
 - **Plain React and CSS.** One component per file, with its styles in a CSS Module beside it
   (`Button.tsx` + `Button.module.css`). No MUI, Emotion, `sx` or headless UI library.
-  `__tests__/tooling/muiRatchet.test.js` fails if anything here imports `@mui/*`.
+  `__tests__/tooling/noMui.test.js` fails if any file imports MUI or Emotion.
 - **Native elements first.** `<button>`, `<input>`, `<dialog>`, the Popover API and `:focus-visible`.
   Menus, the combobox and tooltips are our own code, and each ships with a keyboard test: arrow keys,
   type-to-jump, Escape, and focus returning to where it was.
@@ -15,19 +15,14 @@ The replacements for MUI, as a workspace package so the app and the other packag
   `ThemeTokens`). Spacing, corners, type, row and chip sizes come from the eztheme layout tokens. No hex
   literals.
 - **A stable class for stylesheets.** Each component also carries a plain `ez-*` class (`ez-icon`,
-  `ez-button`, …), so `globals.css` and the theme personality rules can target it the way they target
-  `.Mui*-root` today. While both kinds are on screen, those rules list both: `:is(.MuiSvgIcon-root,
-  .ez-icon)`.
-- **Nothing changes on screen.** Moving a file off MUI must diff clean with `npm run parity:diff`
-  (`scripts/parity/`). A visual change is its own commit with its own reason.
+  `ez-button`, …), so `globals.css` and the theme personality rules can target it.
+- **A change to a component is checked on screen** with `npm run parity:diff` (`scripts/parity/`). A
+  visual change is its own commit with its own reason.
 
-## The kit (stage 2)
+## The kit
 
-What the area sessions move MUI call sites onto (`docs/mui-removal-plan.md`, "Stage 2"). Each component
-draws what the MUI component drew in each of the 15 themes, so a migrated call site diffs clean. That is
-proven, not assumed: `npm run parity:kit` compares every case on `/kit-compare` (MUI beside kit) element
-by element in every theme, overlays opened, driven and closed from the keyboard (56 cases × 15 themes,
-identical).
+Each component was written to draw what the MUI component it replaced drew in each of the 15 themes; the
+MUI names below say which that was.
 
 Import each from its own path: `import { Button } from '@ezinputs/ui/Button'`.
 
@@ -178,7 +173,7 @@ key handlers. `InputProps.startAdornment: <InputAdornment position="start">X</In
 `startAdornment={X}`; `InputProps.sx` → `inputRootClassName`; `hiddenLabel` goes (it does nothing for
 these variants).
 
-Added in wave 1 (form-react), each with its `/kit-compare` cases:
+Added in wave 1 (form-react):
 
 **Popover** (`@ezinputs/ui/Popover`) — `open`, `onClose(event, 'backdropClick' | 'escapeKeyDown')`,
 `anchorEl` with `anchorOrigin` (default top-left, as MUI's), or `anchorPosition` `{ top, left }` (MUI's
@@ -207,7 +202,7 @@ className={x}>`.
 
 **TokenScope** (`@ezinputs/ui/TokenScope`) — see "Where ThemeTokens does not run" above.
 
-Added in wave 2 (people + portal), each with its `/kit-compare` cases:
+Added in wave 2 (people + portal):
 
 **Avatar** (`@ezinputs/ui/Avatar`) — `src`, `alt`, `variant` circular (default) / rounded / square,
 children (initials), `className`, `style`. MUI's: 40px, the image once it loads, else the children, else
@@ -257,7 +252,7 @@ in globals.css. Not carried: dense, divider, flex-start alignment, secondary act
 **Checkbox** gains `icon` / `checkedIcon` (MUI's): drawn in place of the box. MUI handed a custom icon
 `fontSize`, which a Box took as `font-size: medium`; a call site's icon class says so if it matters.
 
-Added in wave 2 (super-admin), each with its `/kit-compare` cases (`app/kit-compare/SuperAdminCases.tsx`):
+Added in wave 2 (super-admin):
 
 **Switch** (`@ezinputs/ui/Switch`) — MUI's own default Switch, not form-react's M3Switch: `checked` /
 `defaultChecked`, `onChange(event, checked)`, `disabled`, `size` small / medium, `name`, `value`,
@@ -278,7 +273,7 @@ from overlay.ts as Dialog's does. `open`, `onClose(event, 'backdropClick' | 'esc
 The child (or a `Fade`'s child) gets the ref and `tabIndex={-1}`; `<Fade in={open}>` around it fades it, as in MUI.
 Classes `ez-modal`, `ez-backdrop`.
 
-Added in wave 2 (submissions), cases in `app/kit-compare/SubmissionsCases.tsx`:
+Added in wave 2 (submissions):
 
 **ControlLabel, RadioGroup, FormGroup, Fieldset** (`@ezinputs/ui/ControlLabel`) — MUI's `FormControlLabel`
 (`control`, `label`, `value`, `checked`, `onChange`, `name`, `disabled`; a label that isn't a Text is set in
@@ -298,7 +293,7 @@ the last off), `freeSolo`, `forcePopupIcon`, `fullWidth`, `size`, `blurOnSelect`
 a Paper in a portal under the field, not a Popover (that would take focus); the highlighted option is the
 input's `aria-activedescendant`, with `data-focused` on it. Classes `ez-autocomplete`, `-input-root`,
 `-input`, `-tag`, `-clear-indicator`, `-popup-indicator`, `-paper`, `-listbox`, `-no-options`, `-option`.
-No `globals.css` rule names Autocomplete, so none was widened. Cases in `app/kit-compare/AutocompleteCases.tsx`.
+No `globals.css` rule names Autocomplete, so none was widened.
 TextField gained `startContent`, `endContent` and `inputRootRef` for it.
 
 **form-react's own controls**, not kit components but drawn as MUI drew them: `M3Switch` (native
@@ -385,179 +380,28 @@ are `@deprecated`. The sx recipes have class twins exported beside them from `ex
 FilterFacets exports `filterPopoverPaperClass` beside `filterPopoverPaperSx`. A shell's `hoverSx`
 becomes `.yourRow:hover …` in the class you pass.
 
-### Moving a file (the area sessions' checklist)
-
-1. Swap each MUI component for the kit's (the mappings above), `@mui/icons-material/X` for
-   `@ezinputs/ui/icons/X` (its `sx={{ fontSize }}` → `size`, `color` stays), `useTheme` reads for tokens,
-   `alpha(x, a)` for `color-mix(in srgb, x a%, transparent)` on an opaque colour.
-2. Every `sx` becomes a class in the file's CSS Module.
-3. Take the file off `still-on-mui.json` (the ratchet fails until you do).
-4. Tests that asserted on the file's `sx` text read its module now: `componentSource('Name')` includes
-   the `.module.css` the component imports. jsdom applies no CSS Modules, so a test that read
-   `getComputedStyle` reads the rule text instead (see `__tests__/people/peopleSelectionToolbar.test.jsx`).
-5. Parity: the pages that draw the file, 4 themes while iterating, all 15 before merging. Page parity
-   measures a page at rest; a dialog, menu or toolbar needs a scripted state (open it, then measure), or
-   its kit component's case on `/kit-compare`. `scripts/parity/states.mjs` holds the scripted states
-   (form-react's dialogs, popovers and lists; the People dialogs on dialogKit): it opens each by role and
-   name, then measures the whole page as capture.mjs does, so `parity:diff` compares two runs. Capture
-   "before" from a server on the base commit (a second worktree on another port, `--base`) and the
-   tree you work in is never set aside; `--fixtures` makes the editable drafts the builder states need.
-6. A kit prop value nobody passed before: add the case to `app/kit-compare/KitCompare.tsx` and run
-   `npm run parity:kit` (all 15 themes) before using it. A control a file draws itself (form-react's
-   M3Switch) can be held to its MUI self the same way: keep the MUI version under
-   `app/kit-compare/legacy/` and compare the two.
-
-## The compatibility layer (`src/mui/`)
-
-The fast route in `docs/mui-removal-plan.md` ("The route now") makes one deliberate exception to the rules
-above. `src/mui/` is our own implementation of the `@mui/material` API the app uses. It takes the same
-props, emits the same DOM and the same `Mui*` classes, and keeps the theme CSS working. Once it's complete,
-`@mui/material` is aliased to it and MUI and Emotion leave the bundle without the ~225 files being edited.
-The rules above still apply to everything outside `src/mui/`.
-
-The foundation is in place:
-
-| Folder / file | What it is | Ported from (MIT, credited in each file) |
-|---|---|---|
-| `engine/` | The stand-in for Emotion: serializer, hash, stylis compiler, the `<style>` sheet, cache, `styled`, `Global`, and `StyleRegistry` for server rendering | `@emotion/serialize`, `hash`, `unitless`, `is-prop-valid`, `sheet`, `cache`, `react`, `styled`; `stylis` |
-| `system/` | `sx`, breakpoints, spacing, the system theme, MUI's `styled` (overrides, variants, `sx`), ThemeProvider, default props, `useMediaQuery`, GlobalStyles | `@mui/system`, `@mui/utils` |
-| `styles/` | `createTheme` (palette, typography, transitions, shadows, zIndex, mixins), material's ThemeProvider / `useTheme` / `styled`. `styles/index.ts` mirrors `@mui/material/styles` | `@mui/material/styles` |
-| `Box`, `Stack`, `Typography`, `Paper`, `Divider`, `Container`, `Grid` | The layout primitives, one file each, so `@mui/material/<Name>` can alias to `@ezinputs/ui/mui/<Name>` | `@mui/material`, `@mui/system` |
-| `index.ts` | `@mui/material`, as far as it goes so far | |
-
-### Step 3: the components
-
-**The shared base is in.** Most components need these pieces, so they're built once:
-
-- `utils/`: ref forking, controlled state, ids, timeouts, focus-visible and slots.
-- `transitions/`: a port of react-transition-group, plus Fade, Grow, Collapse and Slide.
-- `ButtonBase` with its touch ripple, `IconButton`.
-- `SvgIcon`, `createSvgIcon`, and the icons MUI's own components draw (`internalIcons.tsx`).
-
-`__tests__/ui/muiBase.test.tsx` proves them equal to MUI, through ripples, focus and every transition frame.
-
-**Then four groups, each on its own branch:**
-
-| Group | Components | Exports in |
-|---|---|---|
-| inputs | Button, Fab, InputBase, Input, OutlinedInput, FilledInput, InputLabel, FormLabel, FormControl, FormHelperText, FormControlLabel, FormGroup, InputAdornment, TextField (not its `select` mode), TextareaAutosize, Checkbox, Radio, RadioGroup, Switch | `groups/inputs.ts` |
-| overlays and lists | Portal, Modal, Backdrop, Dialog*, Popover, Popper, Menu, MenuList, MenuItem, List, ListItem, ListItemButton, ListItemIcon, ListItemText, ListSubheader, Tooltip, Drawer, ClickAwayListener | `groups/overlays.ts` |
-| display | Chip, Avatar, Badge, Alert, Skeleton, CircularProgress, LinearProgress, Table*, Card, CardContent, Stepper, Step, StepLabel, StepContent, Accordion*, BottomNavigation*, CssBaseline, usePagination | `groups/display.ts` |
-| select, once those merged | Select (with SelectInput), TextField's `select` mode, Autocomplete, useAutocomplete | `groups/select.ts` |
-
-**Faithful and lean (decided 2026-11-13).** On screen, each component is MUI. In code, it's only what
-ezinputs uses:
-
-- **Only the props the app passes.** The table at the end of `docs/mui-removal-plan.md` lists them per
-  export; confirm with a grep of `app/`, `features/` and `packages/`. Port those code paths, and leave out
-  MUI's options nobody passes (variants, slots, legacy aliases, CSS-variables branches). The component's
-  props type lists only what is supported, so at the switch `tsc` reports any use that was missed.
-- **For what it does support, the output is identical:** same DOM, classes and CSS, proven by
-  `muiCompare`. Every value of every prop the app uses gets a test case.
-- **The browser where it gives the same result,** for behaviour such as focus handling, scroll lock or
-  `inert`, never where it would change the DOM or computed styles.
-- **No dev-only baggage.** No prop-type checks, and no warnings for misuse the app doesn't commit.
-- **Later, not now:** the `ez-*` class on every component goes in as one pass at the switch, and anything
-  that changes the look (CSS Modules, dropping the ripple) waits until after it.
-
-**How a component is done:**
-
-- One file per export at `src/mui/<Name>.tsx`, so `@mui/material/<Name>` can alias to it.
-- Ported from MUI 5.18's source, with the credit in the header.
-- Template-literal styles are extracted exactly, as `ButtonBase.templates.ts` does, so class names match.
-- Tested with `__tests__/helpers/muiCompare.tsx` (`drawBoth`, `step`): same HTML, same CSS, in the four
-  compare themes, and through interaction where it has any.
-- A group edits only its own files, its `groups/<name>.ts` and its own tests. It doesn't touch `index.ts`,
-  the base, or another group's components; a change the base needs is reported back instead.
-
-**Proven equal, not assumed.** `__tests__/ui/mui*.test.*` compare everything against MUI and Emotion,
-running in the same test:
-
-- `muiEngine`: serialized text, class names, hashes and compiled rules, identical to Emotion's.
-- `muiTheme`: `getAppTheme` built on our `createTheme` against MUI's, for all 15 themes, scaled roundness,
-  a chosen font, a brand colour and photo glass. Compared key by key and in order, with every function
-  called on sample inputs.
-- `muiSx`: every `sx` prop in the codebase (5,049, of which about 3,700 evaluate outside their component)
-  under four themes. Same style object, same CSS.
-- `muiLayout`: each primitive across a spread of props in four themes. Same HTML (generated class names
-  included) and the same inserted CSS. Also covers `styled`, `styled(Paper)`, default props, nested themes
-  and GlobalStyles.
-- `muiSsr` and `muiHydration`: server output matches Emotion under ThemeRegistry; the browser adopts the
-  server's tags at the start of `<head>` (ahead of `globals.css`) and inserts nothing twice. Also
-  `useMediaQuery`.
-
-**One difference on purpose:** stylis's vendor prefixer is left out. Every prefixed declaration it wrote
-came before the standard one, which current browsers apply, so computed styles are unchanged. The full
-parity run at the switch confirms it.
-
-**Server rendering.** At the switch, ThemeRegistry's Emotion cache becomes:
-
-```tsx
-import { useServerInsertedHTML } from 'next/navigation';
-import { StyleRegistry } from '@ezinputs/ui/mui/registry';
-<StyleRegistry useServerInsertedHTML={useServerInsertedHTML}>{children}</StyleRegistry>
-```
-
-Its tags are marked `data-ez-css`, not `data-emotion`, so the two engines never adopt each other's styles.
-
-### Step 4: the switch (done)
-
-The app now runs this layer. Its imports didn't change: `@mui/material` and its subpaths, `@mui/icons-material`
-and `@mui/utils` resolve here.
-
-| Where | How |
-|---|---|
-| Next (Turbopack) and `tsc` | `paths` in the root `tsconfig.json`. Next applies them to every file it compiles. |
-| Jest, project `app` | Next's SWC transform applies the same `paths`, and `moduleNameMapper` covers files it doesn't transform. |
-| Jest, project `ui` (`__tests__/ui`) | Not aliased. These tests compare this layer against the real MUI and Emotion, so `jest.config.js` takes the `@mui` entries out of that project's transform. |
-
-- `src/mui/icons/` is `@mui/icons-material`: each icon the app imports, as `createSvgIcon(glyph, name)` on our
-  SvgIcon, so it keeps MUI's classes, `sx`, `fontSize`, `color` and `data-testid`. Run
-  `node scripts/codegen/generate-mui-icons.mjs` when the app imports a new one. `__tests__/ui/muiIcons.test.tsx`
-  checks each against MUI's.
-- `src/mui/muiUtils.ts` is `@mui/utils` (`deepmerge`).
-- `src/mui/types.ts` holds the shared prop types (`SxProps`, element props, `StyledComponent`), so the app's
-  handlers and `sx` callbacks stay typed.
-- `@mui/*` and `@emotion/*` are devDependencies now, kept as the reference for `__tests__/ui` and the icon
-  generator. No app code reaches them.
-
-## The MUI list
-
-`still-on-mui.json` (in this folder) lists every file that still imports `@mui/*`: 238 when the move started,
-225 at the switch. Since the switch those imports resolve to the compatibility layer, so the list means the
-files still written against the MUI API (`sx`, MUI's props, `Mui*` classes), not files that load MUI. It only
-shrinks. When a file moves to this package's own components, take it off the list; the ratchet test fails
-until you do. No new file may import `@mui/*`.
-
-`form-react` and `builder-react` import `@mui/*` too. Their standalone builds (`npm run build:packages`)
-typecheck against this layer's built types (`paths` in their `tsconfig.build.json`), and
-`scripts/rewrite-mui-imports.mjs` then points the `@mui/*` imports in their `dist` at `@ezinputs/ui/mui/…`.
-Neither package depends on MUI or Emotion.
-
 ## Icons
 
-`src/icons/` holds the Material icons the app uses (369), one file each, with the same names as
-`@mui/icons-material`:
+`src/icons/` holds the app's Material icons (Google, Apache-2.0), one file each:
 
 ```tsx
-import CloseIcon from '@mui/icons-material/Close';   // before
-import CloseIcon from '@ezinputs/ui/icons/Close';     // after
+import CloseIcon from '@ezinputs/ui/icons/Close';
 ```
 
 They take `fontSize` (`small` | `medium` | `large` | `inherit`), `color` (`primary` | `error` | `warning`
 | `success`, which become the `--ez-*` tokens), `htmlColor`, `titleAccess`, `className`, `style` and any
-SVG attribute. They don't take `sx`: move those styles into the caller's CSS Module. MUI's
-`color="action"` has no token yet; add one when the first caller needs it.
+SVG attribute.
 
-`__tests__/ui/icons.test.tsx` checks every glyph against MUI's. Need an icon that isn't here? Run
-`node scripts/codegen/generate-icons.mjs IconName`.
+Need an icon that isn't here? Add a file beside the others: the glyph's SVG children (24×24 viewBox) in
+`createIcon('<Name>', undefined, …)`. A form icon also goes in `form-icon-catalog.ts`; then run
+`node scripts/codegen/generate-form-icon-paths.mjs`.
 
 ## Building
 
 The app reads `src/` directly through its path aliases (no build step). `npm run build -w @ezinputs/ui`
 compiles to `dist/` and copies the CSS Modules beside the compiled files.
 
-## Checking a migration
+## Checking a visual change
 
 ```sh
 npm run e2e:up && npm run e2e:setup                        # throwaway local database

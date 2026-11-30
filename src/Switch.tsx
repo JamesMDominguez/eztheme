@@ -1,6 +1,6 @@
 'use client';
 /**
- * Switch: MUI's own default Switch (@mui/material 5.18, MIT) — the 58×38
+ * Switch: MUI's own default Switch (MUI Material 5.18, MIT) — the 58×38
  * track and thumb (40×24 at `size="small"`) on a round switch base holding a
  * transparent native checkbox, in the primary colour when on. Not the app's
  * M3 switch (form-react's M3Switch); this is the one MUI drew by default.

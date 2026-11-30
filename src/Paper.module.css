@@ -1,4 +1,4 @@
-/* The surface a dialog, menu or list sits on: MUI's Paper (@mui/material
+/* The surface a dialog, menu or list sits on: MUI's Paper (MUI Material
    5.18, MIT) at an elevation, with the theme's MuiPaper overrides
    (--ez-paper-*, from ThemeTokens) over it, as a styleOverride was.
    Internal: Dialog, Menu and Select compose it; the elevation classes set

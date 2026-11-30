@@ -1,6 +1,6 @@
 /**
  * A theme's palette: each intent completed with light, dark and a readable
- * contrastText, over the light or dark base. Ported from @mui/material 5.18
+ * contrastText, over the light or dark base. Ported from MUI Material 5.18
  * styles/createPalette.js (MIT, MUI team). This is the palette half of
  * resolveTheme; the compat layer keeps its own copy for the MUI-shaped theme
  * until it goes. The dev-only console warnings of the original are left out.

@@ -3,7 +3,7 @@
  * What the kit's overlays share (Dialog, Menu, Select's list): a stack of the
  * open ones, so Escape closes only the top; the page's scroll lock; focus held
  * inside the top one; and focus handed back when it closes. Each does what
- * MUI's Modal did (ModalManager, FocusTrap; @mui/material 5.18, MIT), so an
+ * MUI's Modal did (ModalManager, FocusTrap; MUI Material 5.18, MIT), so an
  * overlay of ours and one from the compatibility layer behave alike side by
  * side:
  *

@@ -1,6 +1,6 @@
 'use client';
 /**
- * Modal and Backdrop: MUI's Modal (@mui/material 5.18, MIT) with its
+ * Modal and Backdrop: MUI's Modal (MUI Material 5.18, MIT) with its
  * Backdrop slot. It's a fixed layer over the page at the modal z-index (1300),
  * with a fading scrim under one child that the caller places and styles itself
  * (a sheet, a centred panel). Unlike Dialog it draws no paper.

@@ -1,5 +1,5 @@
 /**
- * Divider: a hairline, as MUI's Divider drew it (@mui/material 5.18, MIT):
+ * Divider: a hairline, as MUI's Divider drew it (MUI Material 5.18, MIT):
  * an `hr`, horizontal or vertical, in the theme's divider colour. Only what
  * the app passes: `orientation`, `flexItem`. In a Menu, use MenuDivider.
  *
