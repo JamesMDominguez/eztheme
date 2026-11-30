@@ -5,8 +5,7 @@
  * (MUI Material 5.18, MIT): 225ms in on ease-out, 195ms out on the sharp
  * curve, the child written `visibility: hidden` once it has left.
  *
- * It is a transition component in the react-transition-group sense so it can
- * be handed to a library that takes one (notistack's `TransitionComponent`):
+ * It is a transition component in the react-transition-group sense:
  * `in`, `appear`, `timeout`, and the `onEnter` / `onEntering` / `onEntered` /
  * `onExit` / `onExiting` / `onExited` callbacks, each given the node. Props it
  * does not know are ignored.
@@ -68,8 +67,7 @@ export function Slide({
     const ms = (mode: 'enter' | 'exit') => (typeof timeout === 'number' ? timeout : timeout[mode] ?? 0);
     const first = React.useRef(true);
     // The callbacks as of the latest render: a timer started on one render
-    // must call what the parent passes by the time it fires (notistack decides
-    // on a request to close in the onEntered it was handed last).
+    // must call what the parent passes by the time it fires.
     const cb = React.useRef({ onEnter, onEntering, onEntered, onExit, onExiting, onExited });
     cb.current = { onEnter, onEntering, onEntered, onExit, onExiting, onExited };
 

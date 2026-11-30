@@ -412,3 +412,11 @@ npm run parity:diff -- before after
 ```
 
 `--pages` and `--themes` narrow a run (for example `--pages form,builder`).
+
+**Toasts** (`@ezinputs/ui/toast`) — `SnackbarProvider` (`maxSnack` 3, `anchorOrigin`, `autoHideDuration`
+5000, `preventDuplicate`, `slideDirection`, `transitionDuration`, `Components` per variant) and
+`useSnackbar()`: `enqueueSnackbar(message, { key, variant, autoHideDuration, persist,
+preventDuplicate, action })` returns the key, `closeSnackbar(key?)`. `@ezinputs/ui/Snackbar` is one toast
+(timer, slide, collapse), the `role="status"` stack and the plain content. A `Components` entry gets
+`id`, `message`, `variant`, `persist`, `action` and must forward its ref to its root. Classes
+`ez-snackbar-stack`, `ez-snackbar`, `ez-snackbar-content`. In the app, call `useToast` (errors wait).
