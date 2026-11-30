@@ -8,8 +8,11 @@
  * Controlled with `checked` or uncontrolled with `defaultChecked`;
  * `onChange(event, checked)` as MUI's. `size` small draws the 20px box.
  *
+ * `indeterminate` draws the dash box in the checked colour, as MUI's did; the
+ * native checkbox keeps its own `checked` and carries `data-indeterminate`.
+ *
  * Classes: `ez-checkbox` (with `ez-button-base`), `ez-checked`, `ez-disabled`,
- * `ez-checkbox-input`. MUI → kit: same props; `sx` → className, and a rule
+ * `ez-indeterminate`, `ez-checkbox-input`. MUI → kit: same props; `sx` → className, and a rule
  * on `.ez-checked` where it targeted `.Mui-checked`.
  */
 import * as React from 'react';
@@ -21,8 +24,13 @@ import styles from './Checkbox.module.css';
 const CheckBoxOutlineBlankIcon = createIcon('CheckBoxOutlineBlank', undefined, <path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z" />);
 const CheckBoxIcon = createIcon('CheckBox', undefined, <path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />);
 
+const IndeterminateCheckBoxIcon = createIcon('IndeterminateCheckBox', undefined, <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2z" />);
+
 export interface CheckboxProps {
     checked?: boolean;
+    indeterminate?: boolean;
+    /** On the root; the box's own click, before a wrapping row hears it. */
+    onClick?: React.MouseEventHandler<HTMLElement>;
     defaultChecked?: boolean;
     onChange?: (event: React.ChangeEvent<HTMLInputElement>, checked: boolean) => void;
     disabled?: boolean;
@@ -45,7 +53,7 @@ export interface CheckboxProps {
 export const Checkbox = React.forwardRef<HTMLSpanElement, CheckboxProps>(function Checkbox(props, ref) {
     const {
         checked: checkedProp, defaultChecked, onChange, disabled = false, size = 'medium', name, value, required,
-        inputProps, inputRef, disableRipple = false, icon, checkedIcon, className, style, ...other
+        inputProps, inputRef, disableRipple = false, icon, checkedIcon, indeterminate = false, onClick, className, style, ...other
     } = props;
     const controlled = checkedProp !== undefined;
     const [own, setOwn] = React.useState(Boolean(defaultChecked));
@@ -55,7 +63,8 @@ export const Checkbox = React.forwardRef<HTMLSpanElement, CheckboxProps>(functio
         if (!controlled) setOwn(event.target.checked);
         onChange?.(event, event.target.checked);
     };
-    const Icon = checked ? CheckBoxIcon : CheckBoxOutlineBlankIcon;
+    const Icon = indeterminate ? IndeterminateCheckBoxIcon : checked ? CheckBoxIcon : CheckBoxOutlineBlankIcon;
+    const drawn = indeterminate ? undefined : checked ? checkedIcon : icon;
     return (
         <ButtonBase
             ref={ref as React.Ref<HTMLElement>}
@@ -66,8 +75,9 @@ export const Checkbox = React.forwardRef<HTMLSpanElement, CheckboxProps>(functio
             focusRipple
             disableRipple={disableRipple}
             disabled={disabled}
-            className={cx('ez-checkbox', styles.root, styles.primary, checked && cx('ez-checked', styles.checked), disabled && cx('ez-disabled', styles.disabled), className)}
+            className={cx('ez-checkbox', styles.root, styles.primary, checked && 'ez-checked', indeterminate && 'ez-indeterminate', (checked || indeterminate) && styles.checked, disabled && cx('ez-disabled', styles.disabled), className)}
             style={style}
+            onClick={onClick}
             {...(other as Record<string, unknown>)}
         >
             <input
@@ -81,9 +91,10 @@ export const Checkbox = React.forwardRef<HTMLSpanElement, CheckboxProps>(functio
                 required={required}
                 ref={inputRef}
                 onChange={handleChange}
+                {...(indeterminate ? { 'data-indeterminate': true } : {})}
                 {...inputProps}
             />
-            {(checked ? checkedIcon : icon) ?? <Icon fontSize={size} />}
+            {drawn ?? <Icon fontSize={size} />}
         </ButtonBase>
     );
 });
