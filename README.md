@@ -392,8 +392,21 @@ They take `fontSize` (`small` | `medium` | `large` | `inherit`), `color` (`prima
 | `success`, which become the `--ez-*` tokens), `htmlColor`, `titleAccess`, `className`, `style` and any
 SVG attribute.
 
-Need an icon that isn't here? Add a file beside the others: the glyph's SVG children (24×24 viewBox) in
-`createIcon('<Name>', undefined, …)`. A form icon also goes in `form-icon-catalog.ts`; then run
+### Adding an icon
+
+```sh
+npm run icons:add -- SearchRounded
+```
+
+This writes `src/icons/SearchRounded.tsx` from `@material-design-icons/svg` (a pinned devDependency,
+Apache-2.0). There is no index to update: each icon is imported by its own path. A name is the glyph in
+PascalCase (find it at <https://fonts.google.com/icons?icon.set=Material+Icons>) plus its style: nothing
+for filled, or `Outlined`, `Rounded`, `Sharp`, `TwoTone`. A leading number is spelled out (`FourK`).
+You can name several at once. An icon already here is left alone unless you pass `--force`: most were
+first drawn from MUI, whose path data is written differently for the same shapes, so don't redraw them
+without a reason.
+
+A form icon also goes in `form-icon-catalog.ts`; then run
 `node scripts/codegen/generate-form-icon-paths.mjs`.
 
 ## Building
