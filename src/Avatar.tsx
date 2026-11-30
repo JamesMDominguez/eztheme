@@ -6,7 +6,7 @@
  * failure) it wears the default grey (`--ez-avatar-fill`, `--ez-avatar-ink`)
  * unless the caller's class colours it.
  *
- * Classes: `ez-avatar` (globals.css lists it beside `.MuiAvatar-root`),
+ * Classes: `ez-avatar` on the root,
  * `ez-avatar-img`, `ez-avatar-fallback`.
  * MUI → kit: `variant` rounded / square stays; `sx` → `className`.
  */

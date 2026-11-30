@@ -5,8 +5,7 @@
  * the input inside it full width. For a field the caller frames itself (a
  * search pill, a rename-in-place).
  *
- * Classes: `ez-input` (+ `ez-focused`; globals.css lists `.ez-input` beside
- * `.MuiInputBase-root`), `ez-input-element` on the input.
+ * Classes: `ez-input` (+ `ez-focused`), `ez-input-element` on the input.
  * MUI → kit: `sx` → `className`; `inputProps` stay attributes on the input;
  * `'&:focus-within'` stays a rule on the class (or `.x:global(.ez-focused)`).
  */

@@ -1,7 +1,7 @@
 'use client';
 /**
  * Button: MUI's Button, as the app uses it. Draws what MUI's
- * Button drew in each theme (its CSS plus the theme's MuiButton overrides,
+ * Button drew in each theme (its CSS plus the theme's button overrides,
  * which ThemeTokens publishes as --ez-button-*), on a native <button>.
  *
  * Classes: `ez-button`, `ez-button-<variant>`, `ez-button-base`.

@@ -5,7 +5,7 @@
  * elevation 1) or outlined (flat, a divider edge); CardContent pads it 16px,
  * 24px under the last one.
  *
- * Classes: `ez-card` (globals.css lists it beside `.MuiCard-root`; it is an
+ * Classes: `ez-card` (it is an
  * `ez-paper` too), `ez-card-content`.
  * MUI → kit: `sx` → `className`.
  */

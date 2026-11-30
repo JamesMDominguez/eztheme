@@ -6,7 +6,7 @@
 
 @layer ez-kit {
 /* Button: MUI's Button (MUI Material 5.18, MIT) with the theme's overrides
-   (getAppTheme's MuiButton styleOverrides, published as --ez-button-* by
+   (the theme's button styleOverrides, published as --ez-button-* by
    ThemeTokens, see app/lib/theme/kitTokens.ts) layered on the same way: an
    override token, where the theme sets one, wins over the variant's default.
    Private variables (--_b-*) carry each variant's default to the one place
@@ -147,14 +147,13 @@
     box-shadow: none;
 }
 
-/* A bare button has no container in any theme (getAppTheme's MuiButton.text
-   override for .ez-bare-button). */
+/* A bare button has no container in any theme (.ez-bare-button). */
 .text:global(.ez-bare-button) {
     border-color: transparent;
     box-shadow: none;
 }
 
-/* disabled, after everything, as MUI's .Mui-disabled rules outrank the rest */
+/* disabled, after everything, as MUI's disabled rules outranked the rest */
 .root:disabled,
 .root[aria-disabled="true"] {
     color: var(--ez-action-disabled, rgba(0, 0, 0, 0.26));

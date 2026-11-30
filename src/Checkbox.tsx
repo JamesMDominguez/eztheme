@@ -13,7 +13,7 @@
  *
  * Classes: `ez-checkbox` (with `ez-button-base`), `ez-checked`, `ez-disabled`,
  * `ez-indeterminate`, `ez-checkbox-input`. MUI → kit: same props; `sx` → className, and a rule
- * on `.ez-checked` where it targeted `.Mui-checked`.
+ * on `.ez-checked` where it targeted MUI's checked state.
  */
 import * as React from 'react';
 import { ButtonBase } from './ButtonBase';

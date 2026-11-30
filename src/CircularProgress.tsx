@@ -3,8 +3,8 @@
  * (MUI Material 5.18, MIT): the same SVG geometry, keyframes and timing.
  * `size` (40), `color` primary (default) or inherit, `thickness` (3.6).
  *
- * Classes: `ez-circular-progress` (globals.css lists it beside
- * `.MuiCircularProgress-root`). MUI → kit: same props; `sx` → className.
+ * Classes: `ez-circular-progress`.
+ * MUI → kit: same props; `sx` → className.
  */
 import * as React from 'react';
 import { cx } from './cx';

@@ -16,8 +16,7 @@
  * Classes: `ez-drawer` on the layer (+ `ez-modal`) or the docked column
  * (+ `ez-drawer-docked`, which globals.css's docked-nav rules are written
  * for), `ez-drawer-paper` and `ez-drawer-paper-anchor-<left|right>` on the
- * paper (globals.css lists `.ez-drawer-paper` beside `.MuiDrawer-paper` in
- * the rules that reach a temporary sheet). MUI → kit: `open`, `onClose`, `anchor` stay; root `sx`
+ * paper (what globals.css's rules for a temporary sheet reach). MUI → kit: `open`, `onClose`, `anchor` stay; root `sx`
  * (a z-index) → `className`; `PaperProps.sx` → `paperClassName` /
  * `paperStyle`; other `PaperProps` → `paperProps`;
  * `slotProps.backdrop.sx` → `backdropClassName`.

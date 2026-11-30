@@ -7,7 +7,7 @@
  * inks MUI computed from the palette's light shade are kit tokens
  * (`--ez-alert-<colour>-ink / -bg / -edge`); the icon is the main colour.
  *
- * Classes: `ez-alert` (globals.css lists it beside `.MuiAlert-root`),
+ * Classes: `ez-alert` on the root,
  * `ez-alert-icon`, `ez-alert-message`, `ez-alert-action`; it is an
  * `ez-paper` too, as MUI's was a Paper.
  * MUI → kit: `sx` → `className`.

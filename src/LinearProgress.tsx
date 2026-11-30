@@ -6,7 +6,7 @@
  * darkened in dark mode) as MUI computed it: `--ez-progress-track`.
  *
  * Classes: `ez-linear-progress` (role="progressbar"), `ez-linear-progress-bar`.
- * MUI → kit: `sx` → `className`; `'& .MuiLinearProgress-bar'` →
+ * MUI → kit: `sx` → `className`; MUI's bar selector →
  * `.x :global(.ez-linear-progress-bar)`.
  */
 import * as React from 'react';

@@ -12,10 +12,10 @@
  * active.
  *
  * Classes: `ez-stepper`, `ez-step`, `ez-step-connector`, `ez-step-label`
- * (+ `ez-step-label-text` for MUI's `.MuiStepLabel-label`), `ez-step-icon`,
+ * (+ `ez-step-label-text` on the label's text), `ez-step-icon`,
  * `ez-step-content`, with `ez-active`, `ez-completed`, `ez-disabled`. MUI → kit:
  * `<Stepper orientation="vertical">` → `<Stepper>`; `sx` → className, and a rule
- * on `.ez-step-label-text` where it reached into `.MuiStepLabel-label`.
+ * on `.ez-step-label-text` where it reached into MUI's label.
  */
 import * as React from 'react';
 import { cx } from './cx';

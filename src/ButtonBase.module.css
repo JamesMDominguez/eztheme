@@ -6,8 +6,8 @@
 
 @layer ez-kit {
 /* The reset every pressable starts from: MUI's ButtonBase root
-   (MUI Material 5.18, MIT), plus the touch target the app's theme adds to
-   every ButtonBase (getAppTheme's shared MuiButtonBase override).
+   (MUI Material 5.18, MIT), plus the touch target the app adds to
+   every ButtonBase.
 
    Zero specificity (:where) so every class put on top of it wins, whatever
    order the chunks load in. As a plain `.root` it tied with Button's variant

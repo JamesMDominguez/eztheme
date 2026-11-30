@@ -6,7 +6,7 @@
  * `align`. TableContainer scrolls sideways and, with `paper="outlined"`, is
  * the flat outlined Paper MUI's `component={Paper} variant="outlined"` drew.
  * The cell rule is `--ez-table-rule` (the divider, made opaque and lightened
- * as MUI did), or the theme's own MuiTableCell borderColor.
+ * as MUI did), or the theme's own tableCell borderColor.
  *
  * Classes: `ez-table`, `ez-table-head`, `ez-table-body`, `ez-table-row`,
  * `ez-table-cell` (+ `ez-table-cell-head`), `ez-table-container`.

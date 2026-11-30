@@ -7,7 +7,7 @@
  * number it showed while it goes, as MUI's did.
  *
  * Classes: `ez-badge`, `ez-badge-badge` (+ `ez-badge-invisible`).
- * MUI → kit: `sx={{ '& .MuiBadge-badge': … }}` → `badgeClassName`.
+ * MUI → kit: an `sx` rule on the count → `badgeClassName`.
  */
 import * as React from 'react';
 import { cx } from './cx';
@@ -17,7 +17,7 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
     badgeContent?: React.ReactNode;
     color?: 'default' | 'primary' | 'secondary' | 'error' | 'warning' | 'info' | 'success';
     max?: number;
-    /** On the count itself (MUI's `& .MuiBadge-badge`). */
+    /** On the count itself. */
     badgeClassName?: string;
 }
 

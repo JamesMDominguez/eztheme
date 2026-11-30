@@ -1,7 +1,7 @@
 /**
  * Paper: a surface at an elevation, as MUI's Paper drew it (the theme's
  * paper colour, its corner, the elevation's shadow and dark-mode wash, and
- * the theme's MuiPaper overrides — glass, borders — over them). Dialog, Menu
+ * the theme's paper overrides — glass, borders — over them). Dialog, Menu
  * and Popover draw their papers with the same classes.
  *
  * Classes: `ez-paper`. MUI → kit: `elevation`, `square` stay; `sx` →

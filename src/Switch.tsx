@@ -5,11 +5,11 @@
  * transparent native checkbox, in the primary colour when on. Not the app's
  * M3 switch (form-react's M3Switch); this is the one MUI drew by default.
  *
- * Classes: `ez-switch` (globals.css lists it beside `.MuiSwitch-root`),
- * `ez-switch-base` (with `ez-button-base`; beside `.MuiSwitch-switchBase`),
+ * Classes: `ez-switch`,
+ * `ez-switch-base` (with `ez-button-base`),
  * `ez-checked`, `ez-disabled`, `ez-switch-input`, `ez-switch-thumb`,
  * `ez-switch-track`. MUI → kit: same props; an `sx` that set the on colour
- * through `.MuiSwitch-switchBase.Mui-checked` (and its `+ .MuiSwitch-track`)
+ * through MUI's checked switch and track selectors
  * sets `--ez-switch-on` on the root instead (className or style).
  */
 import * as React from 'react';

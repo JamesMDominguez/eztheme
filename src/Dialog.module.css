@@ -1,6 +1,5 @@
 /* Dialog: MUI's Dialog, Modal and Backdrop (MUI Material 5.18, MIT) on a
-   <dialog> element, with the app's entrance (getAppTheme's MuiDialog
-   defaults: 320ms in on the effects spring, 200ms out). */
+   <dialog> element, with the app's entrance (320ms in on the effects spring, 200ms out). */
 .root {
     /* <dialog>'s own box, undone: the element is the full-screen layer MUI's
        Modal root was. */
