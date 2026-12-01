@@ -25,6 +25,7 @@ import { useLatest, useMounted, useOverlay, usePresence } from './overlay';
 import { useScopeStyle } from './TokenScope';
 import paperStyles from './Paper.module.css';
 import styles from './Dialog.module.css';
+import stack from './layout.module.css';
 
 export type DialogCloseReason = 'backdropClick' | 'escapeKeyDown';
 
@@ -175,6 +176,15 @@ export const DialogContentText = React.forwardRef<HTMLParagraphElement, React.HT
 /** The row of buttons at the foot, to the right, 8px apart. */
 export const DialogActions = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(function DialogActions({ className, ...other }, ref) {
     return <div ref={ref} className={cx('ez-dialog-actions', styles.actions, className)} {...other} />;
+});
+
+/**
+ * The footer band: a row of buttons on a tinted strip with a hairline above
+ * it, children spaced 8px apart. Use DialogActions for a plain right-aligned
+ * row with no band.
+ */
+export const DialogFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(function DialogFooter({ className, ...other }, ref) {
+    return <div ref={ref} className={cx('ez-dialog-footer', stack.spacedRow, styles.footer, className)} {...other} />;
 });
 
 export default Dialog;
