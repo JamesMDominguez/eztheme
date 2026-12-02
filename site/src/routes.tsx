@@ -12,33 +12,45 @@ import MenuPage from './pages/MenuPage';
 import SwitchPage from './pages/SwitchPage';
 import HomeRounded from '@ezinputs/ui/icons/HomeRounded';
 import PaletteRounded from '@ezinputs/ui/icons/PaletteRounded';
-import WidgetsRounded from '@ezinputs/ui/icons/WidgetsRounded';
+import PlayArrowRounded from '@ezinputs/ui/icons/PlayArrowRounded';
+import TuneRounded from '@ezinputs/ui/icons/TuneRounded';
+import LayersRounded from '@ezinputs/ui/icons/LayersRounded';
+
+/**
+ * The rail's groups. Components are grouped by what they do, as
+ * m3.material.io groups them, so each group's pages fit in one row of tabs
+ * when the whole kit is written up. Still to come: Display (Chip, Badge,
+ * Avatar, Card, List, Table, Alert) and Layout (Shell, NavRail, Sheet).
+ */
+export type Group = 'Start' | 'Foundations' | 'Actions' | 'Inputs' | 'Overlays';
 
 export interface Route {
     path: string;
     title: string;
-    group: 'Get started' | 'Foundations' | 'Components';
+    group: Group;
     summary: string;
     Page: React.ComponentType;
 }
 
-// The rail's destinations: one per group of pages, opening its first page.
-// The icon also heads each page in the group (Page in docs/blocks).
-export const RAIL: Array<{ group: Route['group']; label: string; Icon: React.ComponentType }> = [
-    { group: 'Get started', label: 'Start', Icon: HomeRounded },
-    { group: 'Foundations', label: 'Foundations', Icon: PaletteRounded },
-    { group: 'Components', label: 'Components', Icon: WidgetsRounded },
+// The rail: one item per group, opening the group's first page. The icon
+// also heads each page in the group (Page in docs/blocks).
+export const RAIL: Array<{ group: Group; Icon: React.ComponentType }> = [
+    { group: 'Start', Icon: HomeRounded },
+    { group: 'Foundations', Icon: PaletteRounded },
+    { group: 'Actions', Icon: PlayArrowRounded },
+    { group: 'Inputs', Icon: TuneRounded },
+    { group: 'Overlays', Icon: LayersRounded },
 ];
 
 export const ROUTES: Route[] = [
-    { path: '/', title: 'Overview', group: 'Get started', summary: 'What the kit is and how to install it.', Page: Overview },
+    { path: '/', title: 'Overview', group: 'Start', summary: 'What the kit is and how to install it.', Page: Overview },
     { path: '/foundations/colour', title: 'Colour', group: 'Foundations', summary: 'The colour roles, as tokens, in the current theme.', Page: Colour },
     { path: '/foundations/typography', title: 'Typography', group: 'Foundations', summary: 'The type scale and the tokens behind it.', Page: Typography },
-    { path: '/components/button', title: 'Button', group: 'Components', summary: 'Text, outlined and contained actions.', Page: ButtonPage },
-    { path: '/components/select', title: 'Select', group: 'Components', summary: 'Pick one option, or several, from a list.', Page: SelectPage },
-    { path: '/components/dialog', title: 'Dialog', group: 'Components', summary: 'A modal window for a decision or a short task.', Page: DialogPage },
-    { path: '/components/menu', title: 'Menu', group: 'Components', summary: 'A list of actions opened from a button.', Page: MenuPage },
-    { path: '/components/switch', title: 'Switch', group: 'Components', summary: 'Turn one setting on or off.', Page: SwitchPage },
+    { path: '/components/button', title: 'Button', group: 'Actions', summary: 'Text, outlined and contained actions.', Page: ButtonPage },
+    { path: '/components/menu', title: 'Menu', group: 'Actions', summary: 'A list of actions opened from a button.', Page: MenuPage },
+    { path: '/components/select', title: 'Select', group: 'Inputs', summary: 'Pick one option, or several, from a list.', Page: SelectPage },
+    { path: '/components/switch', title: 'Switch', group: 'Inputs', summary: 'Turn one setting on or off.', Page: SwitchPage },
+    { path: '/components/dialog', title: 'Dialog', group: 'Overlays', summary: 'A modal window for a decision or a short task.', Page: DialogPage },
 ];
 
 const pathOf = () => {

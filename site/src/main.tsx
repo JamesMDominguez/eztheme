@@ -48,18 +48,17 @@ function App() {
     );
     const nav = (
         <NavRail aria-label="Sections">
-            {RAIL.map(({ group, label, Icon }) => (
-                <NavRailItem key={group} icon={<Icon />} label={label} href={href(ROUTES.find((r) => r.group === group)!.path)} selected={group === route.group} />
+            {RAIL.map(({ group, Icon }) => (
+                <NavRailItem key={group} icon={<Icon />} label={group} href={href(ROUTES.find((r) => r.group === group)!.path)} selected={group === route.group} />
             ))}
         </NavRail>
     );
     return (
         <Shell bar={bar} nav={nav}>
             <Sheet className="d-sheet" padded={false}>
-                <div className={pages.length > 1 ? 'd-sheet-grid' : 'd-sheet-grid single'}>
+                <div className="d-sheet-grid">
                     {pages.length > 1 && (
-                        <nav className="d-nav" aria-label={route.group}>
-                            <h2>{route.group}</h2>
+                        <nav className="d-tabs" aria-label={route.group}>
                             {pages.map((r) => (
                                 <a key={r.path} href={href(r.path)} aria-current={r.path === route.path ? 'page' : undefined}>
                                     {r.title}
