@@ -121,7 +121,10 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "demo": "npm run build && node scripts/serve.mjs",
-    "readme-images": "node scripts/readme-images.mjs"
+    "readme-images": "node scripts/readme-images.mjs",
+    "docs": "vite --config site/vite.config.ts",
+    "docs:build": "vite build --config site/vite.config.ts",
+    "docs:typecheck": "tsc --noEmit -p site/tsconfig.json"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

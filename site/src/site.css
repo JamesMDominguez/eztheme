@@ -1,0 +1,139 @@
+/* The docs' own chrome. Everything reads the theme's tokens, so switching
+   theme repaints the page as well as the components on it. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { color-scheme: light; }
+body {
+    margin: 0;
+    background: var(--ez-surface-muted);
+    color: var(--ez-text);
+    font-family: var(--ez-font-body, system-ui, sans-serif);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+a { color: var(--ez-button-text-primary-color, var(--ez-accent)); }
+code, pre, kbd { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; }
+:not(pre) > code { background: var(--ez-fill); padding: 1px 5px; border-radius: 4px; }
+
+/* The frame is the kit's Shell, NavRail and Sheet (Studio layout). Only the
+   bar's contents and the page inside the sheet are the site's own. */
+html, body { height: 100%; }
+body { font-size: var(--ez-type-body-large, 15px); }
+.d-brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; color: var(--ez-text); white-space: nowrap; }
+.d-brand b { font-family: var(--ez-font-heading, inherit); font-size: var(--ez-type-headline-small, 24px); font-weight: 600; letter-spacing: -.01em; }
+.d-brand span { color: var(--ez-text-muted); font-size: var(--ez-type-body-medium, 14px); }
+.d-top-spacer { flex: 1; }
+.d-top-label { color: var(--ez-text-muted); font-size: var(--ez-type-body-medium, 14px); }
+
+.d-sheet-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 8px; padding: var(--ez-page-pad-y, 34px) var(--ez-page-pad-x, 40px) 80px; }
+.d-sheet-grid.single { grid-template-columns: minmax(0, 1fr); }
+
+/* A section's pages, beside the content. */
+.d-nav { position: sticky; top: 0; align-self: start; padding-top: 8px; }
+.d-nav h2 { margin: 0 12px 8px; font-size: var(--ez-type-label-medium, 12px); font-weight: 600; color: var(--ez-text-muted); }
+.d-nav a {
+    display: block; padding: 10px 16px; border-radius: var(--ez-corner-full, 999px);
+    color: var(--ez-text); text-decoration: none; font-size: var(--ez-type-body-medium, 14px);
+}
+.d-nav a:hover { background: color-mix(in srgb, var(--ez-text) var(--ez-action-hover-opacity, 4%), transparent); }
+.d-nav a[aria-current="page"] { background: var(--ez-accent-soft); font-weight: 600; }
+
+.d-main { min-width: 0; }
+.d-page { max-width: 1040px; }
+.d-page > header { padding: 0 0 8px; }
+.d-page h1 { font-family: var(--ez-font-heading, inherit); font-size: var(--ez-type-headline-large, 34px); line-height: 1.15; letter-spacing: -.01em; margin: 0 0 12px; font-weight: 600; }
+.d-lede { font-size: 17px; color: var(--ez-text-muted); max-width: 62ch; margin: 0; }
+.d-import { margin-top: 16px; }
+
+.d-section { padding-top: 40px; }
+.d-section > h2 { font-family: var(--ez-font-heading, inherit); font-size: var(--ez-type-headline-small, 24px); margin: 0 0 8px; font-weight: 600; }
+.d-section > h3 { font-size: 17px; margin: 24px 0 8px; font-weight: 600; }
+.d-section > p, .d-section li { max-width: 70ch; }
+.d-section > p { margin: 0 0 12px; }
+.d-muted { color: var(--ez-text-muted); }
+
+/* A live example: the stage, then its code. */
+.d-example { border: 1px solid var(--ez-border); border-radius: 16px; overflow: hidden; background: var(--ez-surface); margin: 16px 0; }
+.d-stage { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; align-content: center; padding: 32px; min-height: 120px; }
+.d-stage.center { justify-content: center; }
+.d-stage.column { flex-direction: column; align-items: flex-start; }
+.d-code { position: relative; border-top: 1px solid var(--ez-border); background: var(--ez-surface-low); }
+.d-code pre { margin: 0; padding: 16px 20px; overflow: auto; line-height: 1.6; color: var(--ez-text); }
+.d-code .d-copy { position: absolute; top: 8px; right: 8px; }
+
+/* Playground: stage on the left, controls on the right. */
+.d-play { display: grid; grid-template-columns: minmax(0, 1fr) 260px; }
+.d-play .d-stage { min-height: 220px; justify-content: center; }
+.d-controls { border-left: 1px solid var(--ez-border); padding: 16px; display: grid; gap: 14px; align-content: start; background: var(--ez-surface-low); }
+.d-control { display: grid; gap: 4px; font-size: 13px; color: var(--ez-text-muted); }
+.d-play .d-code { grid-column: 1 / -1; }
+
+/* A grid of labelled specimens. */
+.d-states { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin: 0 -1px -1px 0; }
+.d-state { border-right: 1px solid var(--ez-border); border-bottom: 1px solid var(--ez-border); padding: 24px 16px 14px; display: grid; justify-items: center; align-content: space-between; gap: 14px; }
+.d-state small { color: var(--ez-text-muted); font-size: 12px; text-align: center; }
+
+/* The same specimen in several themes at once. */
+.d-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 16px 0; }
+.d-tile { border-radius: 16px; overflow: hidden; border: 1px solid var(--ez-border); background: var(--ez-surface); color: var(--ez-text); font-family: var(--ez-font-body, inherit); }
+.d-tile header { display: flex; justify-content: space-between; padding: 10px 14px; font-size: 12px; color: var(--ez-text-muted); border-bottom: 1px solid var(--ez-border); background: var(--ez-surface-muted); }
+.d-tile > div { padding: 20px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; min-height: 92px; }
+
+/* Usage guidance. */
+.d-dodont { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 16px 0; }
+.d-guide { border-radius: 16px; background: var(--ez-surface); border: 1px solid var(--ez-border); overflow: hidden; }
+.d-guide .d-stage { min-height: 140px; justify-content: center; background: var(--ez-surface-low); }
+.d-guide footer { padding: 12px 16px 16px; border-top: 4px solid var(--_edge); font-size: 14px; }
+.d-guide footer b { display: block; margin-bottom: 2px; color: var(--_edge-ink); }
+.d-guide.do { --_edge: var(--ez-success); --_edge-ink: var(--ez-success-ink); }
+.d-guide.dont { --_edge: var(--ez-danger); --_edge-ink: var(--ez-danger-ink); }
+
+/* Tables. */
+.d-table-wrap { overflow-x: auto; border: 1px solid var(--ez-border); border-radius: 12px; background: var(--ez-surface); margin: 12px 0; }
+.d-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.d-table th, .d-table td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--ez-border); vertical-align: top; }
+.d-table tr:last-child td { border-bottom: 0; }
+.d-table th { font-weight: 600; font-size: 12px; color: var(--ez-text-muted); background: var(--ez-surface-low); }
+.d-table td:first-child code { white-space: nowrap; }
+.d-table .d-type code { background: none; padding: 0; color: var(--ez-text-muted); }
+
+/* Overview cards. */
+.d-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
+.d-card { position: relative; color: var(--ez-text); border-radius: 16px; background: var(--ez-surface); border: 1px solid var(--ez-border); overflow: hidden; }
+.d-card:hover { border-color: var(--ez-outline); }
+.d-card a { display: block; color: var(--ez-text); font-weight: 600; text-decoration: none; }
+.d-card a::after { content: ""; position: absolute; inset: 0; }
+.d-card a:focus-visible { outline: none; }
+.d-card:has(a:focus-visible) { outline: 2px solid var(--ez-accent); outline-offset: 2px; }
+.d-card .d-card-art { height: 120px; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--ez-surface-low); pointer-events: none; }
+.d-card > div:last-child { padding: 12px 16px 16px; }
+.d-card > div:last-child > span { color: var(--ez-text-muted); font-size: 14px; }
+
+/* Colour. */
+.d-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+.d-swatch { border-radius: 14px; overflow: hidden; border: 1px solid var(--ez-border); background: var(--ez-surface); }
+.d-swatch .chip { height: 84px; padding: 12px 14px; display: flex; align-items: flex-end; justify-content: space-between; font-size: 13px; font-weight: 600; }
+.d-swatch .meta { padding: 10px 14px 12px; font-size: 12px; display: grid; gap: 2px; }
+.d-swatch .meta code { background: none; padding: 0; font-size: 12px; }
+.d-swatch .meta span { color: var(--ez-text-muted); }
+.d-ratio { font-size: 11px; font-weight: 600; padding: 2px 6px; border-radius: 999px; background: rgb(0 0 0 / .12); }
+
+/* Type. */
+.d-type-row { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--ez-border); align-items: baseline; }
+.d-type-row .meta { font-size: 12px; color: var(--ez-text-muted); display: grid; gap: 2px; }
+.d-type-row .meta code { background: none; padding: 0; }
+.d-type-row .meta b { color: var(--ez-text); font-size: 13px; }
+.d-type-sample { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+@media (max-width: 900px) {
+    .d-sheet-grid { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 64px; }
+    .d-nav { position: static; display: flex; gap: 4px; overflow-x: auto; padding: 0 0 8px; }
+    .d-nav h2 { display: none; }
+    .d-nav a { white-space: nowrap; }
+    .d-play { grid-template-columns: 1fr; }
+    .d-controls { border-left: 0; border-top: 1px solid var(--ez-border); }
+    .d-type-row { grid-template-columns: 1fr; gap: 8px; }
+    .d-brand span { display: none; }
+}

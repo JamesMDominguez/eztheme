@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": false,
+    "types": ["vite/client"],
+    "paths": {
+      "@ezinputs/ui/*": ["../ui/src/*"],
+      "eztheme": ["../src/index.ts"],
+      "eztheme/dom": ["../src/dom.ts"]
+    }
+  },
+  "include": ["src", "vite.config.ts", "../ui/src/css-modules.d.ts"]
+}
