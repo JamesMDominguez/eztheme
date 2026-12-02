@@ -41,6 +41,14 @@ export const DEFAULT_SITE_THEME = 'light';
 export const siteTheme = (id: string | null | undefined): SiteTheme =>
     SITE_THEMES.find((t) => t.id === id) || SITE_THEMES[0];
 
+/** ezInputs' Studio frame, measured on its admin Home (Dec 2026). */
+const EZINPUTS_FRAME: Record<string, string> = {
+    '--ez-bar-height': '64px',
+    '--ez-rail-column': '96px',
+    '--ez-rail-label-size': '11px',
+    '--ez-sheet-inset': '12px',
+};
+
 const kitWritten = new WeakMap<HTMLElement, string[]>();
 const ezWritten = new WeakMap<HTMLElement, Set<string>>();
 
@@ -56,6 +64,9 @@ export function applySiteTheme(id: string, el: HTMLElement = document.documentEl
     const ez = applyTheme(theme, { target: el, scheme: s.scheme ?? 'auto' });
     ezWritten.set(el, new Set(Object.keys(ez)));
     applyLayout('studio', { target: el, mode: 'studio' });
+    // ezInputs' Studio sizes, which are tighter than Photo Studio's that
+    // applyLayout writes: a 64px bar, a 96px rail, a 12px gap around the sheet.
+    for (const [k, v] of Object.entries(EZINPUTS_FRAME)) el.style.setProperty(k, v);
     const mode: 'light' | 'dark' = isAppTheme(theme) ? theme.mode : (s.scheme ?? 'light');
     const input = isAppTheme(theme) ? kitInputForAppTheme(theme) : kitInputFromElement(el, mode);
     const tokens = buildKitTokens(input);

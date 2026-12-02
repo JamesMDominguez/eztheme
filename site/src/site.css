@@ -24,8 +24,19 @@ body { font-size: var(--ez-type-body-large, 15px); }
 /* The ground around the sheet: ezInputs' shell ground for the theme (siteThemes.ts). Text on it is
    --ez-text, not muted: muted ink drops to 2.9:1 on Corkboard's brown. */
 .ez-shell { background-color: var(--d-ground, var(--ez-surface-muted)); }
+/* The rail as ezInputs draws it: 58px items stacked with no gap, an 11px
+   label in muted ink (bold and full ink when open, with the icon in the
+   accent), and 16px inside curves on the open tab. */
+.ez-shell .ez-nav-rail { gap: 0; }
+.ez-shell .ez-nav-rail-item { padding: 4px 0; color: var(--ez-text-muted); font-weight: 600; letter-spacing: .01em; }
+.ez-shell .ez-nav-rail-item.ez-selected { color: var(--ez-text); font-weight: 700; }
+.ez-shell .ez-nav-rail-item.ez-selected .ez-nav-rail-icon { color: var(--ez-button-text-primary-color, var(--ez-accent)); }
+.ez-shell .ez-nav-rail-item.ez-selected::before,
+.ez-shell .ez-nav-rail-item.ez-selected::after { width: 16px; height: 16px; }
+.ez-shell .ez-nav-rail-item.ez-selected::before { top: -16px; background: radial-gradient(circle at 0 0, transparent 15.5px, var(--ez-sheet-bg) 16px); }
+.ez-shell .ez-nav-rail-item.ez-selected::after { bottom: -16px; background: radial-gradient(circle at 0 100%, transparent 15.5px, var(--ez-sheet-bg) 16px); }
 .d-brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; color: var(--ez-text); white-space: nowrap; }
-.d-brand b { font-family: var(--ez-font-heading, inherit); font-size: var(--ez-type-headline-small, 24px); font-weight: 600; letter-spacing: -.01em; }
+.d-brand b { font-family: var(--ez-font-heading, inherit); font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
 .d-brand span { color: var(--ez-text); font-size: var(--ez-type-body-medium, 14px); }
 .d-top-spacer { flex: 1; }
 .d-top-label { color: var(--ez-text); font-size: var(--ez-type-body-medium, 14px); }
