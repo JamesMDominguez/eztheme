@@ -1,8 +1,10 @@
 # @ezinputs/ui — ezinputs' own components
 
-The app's component kit, a workspace package so the app and the other packages (the public form in
-`form-react` first) can all use it. It replaced MUI, which is gone from the repo; the record of that is
-`docs/mui-removal-plan.md`.
+React components for ezinputs and James's other apps, built on eztheme's `--ez-*` tokens (the package
+one folder up). It was written inside the ezinputs app to replace MUI (the record of that is
+`docs/mui-removal-plan.md` there) and moved here in December 2026 so other apps can install it.
+
+Paths below that start `app/` or `packages/` are in the ezinputs app, which is still the main user.
 
 ## Rules
 
@@ -17,8 +19,9 @@ The app's component kit, a workspace package so the app and the other packages (
   literals.
 - **A stable class for stylesheets.** Each component also carries a plain `ez-*` class (`ez-icon`,
   `ez-button`, …), so `globals.css` and the theme personality rules can target it.
-- **A change to a component is checked on screen** with `npm run parity:diff` (`scripts/parity/`). A
-  visual change is its own commit with its own reason.
+- **A change to a component is checked on screen** before it is released, with the ezinputs app's
+  `npm run parity:diff` (see "Checking a visual change"). A visual change is its own commit with its own
+  reason.
 
 ## The kit
 
@@ -353,15 +356,37 @@ You can name several at once. An icon already here is left alone unless you pass
 first drawn from MUI, whose path data is written differently for the same shapes, so don't redraw them
 without a reason.
 
-A form icon also goes in `form-icon-catalog.ts`; then run
-`node scripts/codegen/generate-form-icon-paths.mjs`.
+A form icon also goes in the ezinputs app's `form-icon-catalog.ts`; once a release with the icon is
+installed there, run `node scripts/codegen/generate-form-icon-paths.mjs` in the app.
 
 ## Building
 
-The app reads `src/` directly through its path aliases (no build step). `npm run build -w @ezinputs/ui`
-compiles to `dist/` and copies the CSS Modules beside the compiled files.
+```sh
+npm install          # at the eztheme repo root: ui is a workspace
+npm test -w ui       # Vitest, jsdom
+npm run typecheck -w ui
+npm run build -w ui  # tsc to dist/ (CommonJS), then the CSS Modules copied beside it
+```
+
+The package ships `dist/` and `src/`. A Next.js app lists it in `transpilePackages`, because it imports
+CSS Modules.
+
+## Releasing
+
+Apps install a release tarball attached to a GitHub release, so no npm account or token is needed:
+
+1. Bump `version` in `ui/package.json` and commit.
+2. `npm run pack -w ui` writes `releases/ezinputs-ui-<version>.tgz` (git-ignored).
+3. Tag `ui-v<version>`, push the tag, and attach the tarball to a GitHub release of that tag:
+   `gh release create ui-v<version> releases/ezinputs-ui-<version>.tgz --title "@ezinputs/ui <version>"`.
+4. In an app: `npm install https://github.com/JamesMDominguez/eztheme/releases/download/ui-v<version>/ezinputs-ui-<version>.tgz`.
+
+To try a change in an app before releasing, `npm run pack -w ui` and install the tarball by its file
+path, then put the release URL back.
 
 ## Checking a visual change
+
+In the ezinputs app, with the candidate installed from a local tarball:
 
 ```sh
 npm run e2e:up && npm run e2e:setup                        # throwaway local database

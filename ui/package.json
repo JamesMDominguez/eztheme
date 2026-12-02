@@ -2,7 +2,7 @@
   "name": "@ezinputs/ui",
   "version": "0.1.0",
   "private": true,
-  "description": "ezinputs' own components, replacing MUI: plain React with CSS Modules on the --ez-* tokens, native elements first. Icons are the Material set ezinputs uses, vendored.",
+  "description": "ezinputs' own React components: plain React with CSS Modules on eztheme's --ez-* tokens, native elements first. Icons are the Material set, vendored.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "typesVersions": {
@@ -30,10 +30,33 @@
     "./dist/styles.js"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && node scripts/copy-css.mjs",
-    "clean": "rm -rf dist"
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && node scripts/copy-css.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "pack": "npm run build && npm pack --pack-destination ../releases",
+    "clean": "rm -rf dist",
+    "icons:add": "node scripts/generate-icons.mjs"
   },
   "peerDependencies": {
-    "react": ">=18"
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "license": "MIT",
+  "author": "James Dominguez",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JamesMDominguez/eztheme.git",
+    "directory": "ui"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.2.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "jsdom": "^26.0.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "typescript": "^5",
+    "vitest": "^3.2.0",
+    "@material-design-icons/svg": "0.14.15"
   }
 }
