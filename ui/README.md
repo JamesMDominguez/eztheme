@@ -365,11 +365,13 @@ installed there, run `node scripts/codegen/generate-form-icon-paths.mjs` in the 
 npm install          # at the eztheme repo root: ui is a workspace
 npm test -w ui       # Vitest, jsdom
 npm run typecheck -w ui
-npm run build -w ui  # tsc to dist/ (CommonJS), then the CSS Modules copied beside it
+npm run build -w ui  # CommonJS in dist/, ES modules in dist/esm/, the CSS Modules once, in dist/
 ```
 
-The package ships `dist/` and `src/`. A Next.js app lists it in `transpilePackages`, because it imports
-CSS Modules.
+The package ships `dist/` and `src/`. Bundlers take the ES-module build (`import`), Node and Jest the
+CommonJS one (`require`). Both import the same stylesheet files, so an app that also imports
+`@ezinputs/ui/layout.module.css` directly gets one copy. A Next.js app lists the kit in
+`transpilePackages`, because it imports CSS Modules; Vite needs nothing extra.
 
 ## Releasing
 

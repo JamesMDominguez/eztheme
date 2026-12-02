@@ -1,6 +1,6 @@
 {
   "name": "@ezinputs/ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "ezinputs' own React components: plain React with CSS Modules on eztheme's --ez-* tokens, native elements first. Icons are the Material set, vendored.",
   "main": "dist/index.js",
@@ -16,6 +16,7 @@
     "./*.css": "./dist/*.css",
     "./*": {
       "types": "./dist/*.d.ts",
+      "import": "./dist/esm/*.js",
       "require": "./dist/*.js",
       "default": "./dist/*.js"
     },
@@ -29,10 +30,11 @@
   "sideEffects": [
     "*.css",
     "./src/styles.ts",
-    "./dist/styles.js"
+    "./dist/styles.js",
+    "./dist/esm/styles.js"
   ],
   "scripts": {
-    "build": "rm -rf dist && tsc -p tsconfig.build.json && node scripts/copy-css.mjs",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && tsc -p tsconfig.esm.json && node scripts/copy-css.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "pack": "npm run build && npm pack --pack-destination ../releases",
@@ -60,5 +62,6 @@
     "typescript": "^5",
     "vitest": "^3.2.0",
     "@material-design-icons/svg": "0.14.15"
-  }
+  },
+  "module": "dist/esm/index.js"
 }
