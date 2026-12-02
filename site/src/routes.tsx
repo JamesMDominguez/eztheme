@@ -10,6 +10,9 @@ import SelectPage from './pages/SelectPage';
 import DialogPage from './pages/DialogPage';
 import MenuPage from './pages/MenuPage';
 import SwitchPage from './pages/SwitchPage';
+import HomeRounded from '@ezinputs/ui/icons/HomeRounded';
+import PaletteRounded from '@ezinputs/ui/icons/PaletteRounded';
+import WidgetsRounded from '@ezinputs/ui/icons/WidgetsRounded';
 
 export interface Route {
     path: string;
@@ -18,6 +21,14 @@ export interface Route {
     summary: string;
     Page: React.ComponentType;
 }
+
+// The rail's destinations: one per group of pages, opening its first page.
+// The icon also heads each page in the group (Page in docs/blocks).
+export const RAIL: Array<{ group: Route['group']; label: string; Icon: React.ComponentType }> = [
+    { group: 'Get started', label: 'Start', Icon: HomeRounded },
+    { group: 'Foundations', label: 'Foundations', Icon: PaletteRounded },
+    { group: 'Components', label: 'Components', Icon: WidgetsRounded },
+];
 
 export const ROUTES: Route[] = [
     { path: '/', title: 'Overview', group: 'Get started', summary: 'What the kit is and how to install it.', Page: Overview },

@@ -7,10 +7,7 @@ import { MenuItem } from '@ezinputs/ui/Menu';
 import { Shell } from '@ezinputs/ui/Shell';
 import { NavRail, NavRailItem } from '@ezinputs/ui/NavRail';
 import { Sheet } from '@ezinputs/ui/Sheet';
-import HomeRounded from '@ezinputs/ui/icons/HomeRounded';
-import PaletteRounded from '@ezinputs/ui/icons/PaletteRounded';
-import WidgetsRounded from '@ezinputs/ui/icons/WidgetsRounded';
-import { ROUTES, href, useRoute, type Route } from './routes';
+import { RAIL, ROUTES, href, useRoute } from './routes';
 import { ThemeIdContext } from './theme/ThemeIdContext';
 import { DEFAULT_SITE_THEME, SITE_THEMES, applySiteTheme, siteTheme } from './theme/siteThemes';
 
@@ -24,13 +21,6 @@ function useSiteTheme(): [string, (id: string) => void] {
     }, [id]);
     return [id, setId];
 }
-
-// The rail's destinations: one per group of pages, opening its first page.
-const RAIL: Array<{ group: Route['group']; label: string; Icon: React.ComponentType }> = [
-    { group: 'Get started', label: 'Start', Icon: HomeRounded },
-    { group: 'Foundations', label: 'Foundations', Icon: PaletteRounded },
-    { group: 'Components', label: 'Components', Icon: WidgetsRounded },
-];
 
 function App() {
     const route = useRoute();

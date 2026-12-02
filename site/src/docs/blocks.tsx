@@ -11,15 +11,25 @@ import { TextField } from '@ezinputs/ui/TextField';
 import ContentCopy from '@ezinputs/ui/icons/ContentCopy';
 import Check from '@ezinputs/ui/icons/Check';
 import { applySiteTheme, siteTheme } from '../theme/siteThemes';
+import { RAIL, useRoute } from '../routes';
 
 export function Page({ title, lede, importLine, children }: { title: string; lede: React.ReactNode; importLine?: string; children?: React.ReactNode }) {
     React.useEffect(() => {
         document.title = `${title} · @ezinputs/ui`;
     }, [title]);
+    const group = useRoute().group;
+    const Icon = RAIL.find((r) => r.group === group)?.Icon;
     return (
         <article className="d-page">
             <header>
-                <h1>{title}</h1>
+                <div className="d-title">
+                    {Icon && (
+                        <span className="d-title-tile" aria-hidden="true">
+                            <Icon />
+                        </span>
+                    )}
+                    <h1>{title}</h1>
+                </div>
                 <p className="d-lede">{lede}</p>
                 {importLine && (
                     <div className="d-import">
