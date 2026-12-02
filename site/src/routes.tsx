@@ -10,19 +10,30 @@ import SelectPage from './pages/SelectPage';
 import DialogPage from './pages/DialogPage';
 import MenuPage from './pages/MenuPage';
 import SwitchPage from './pages/SwitchPage';
+import AlertPage from './pages/AlertPage';
+import AvatarPage from './pages/AvatarPage';
+import BadgePage from './pages/BadgePage';
+import CardPage from './pages/CardPage';
+import ChipPage from './pages/ChipPage';
+import ListPage from './pages/ListPage';
+import TablePage from './pages/TablePage';
+import ShellPage from './pages/ShellPage';
+import NavRailPage from './pages/NavRailPage';
+import SheetPage from './pages/SheetPage';
 import HomeRounded from '@ezinputs/ui/icons/HomeRounded';
 import PaletteRounded from '@ezinputs/ui/icons/PaletteRounded';
 import PlayArrowRounded from '@ezinputs/ui/icons/PlayArrowRounded';
 import TuneRounded from '@ezinputs/ui/icons/TuneRounded';
 import LayersRounded from '@ezinputs/ui/icons/LayersRounded';
+import ViewQuiltRounded from '@ezinputs/ui/icons/ViewQuiltRounded';
+import WebRounded from '@ezinputs/ui/icons/WebRounded';
 
 /**
  * The rail's groups. Components are grouped by what they do, as
  * m3.material.io groups them, so each group's pages fit in one row of tabs
- * when the whole kit is written up. Still to come: Display (Chip, Badge,
- * Avatar, Card, List, Table, Alert) and Layout (Shell, NavRail, Sheet).
+ * when the whole kit is written up.
  */
-export type Group = 'Start' | 'Foundations' | 'Actions' | 'Inputs' | 'Overlays';
+export type Group = 'Start' | 'Foundations' | 'Actions' | 'Inputs' | 'Overlays' | 'Display' | 'Layout';
 
 export interface Route {
     path: string;
@@ -40,6 +51,8 @@ export const RAIL: Array<{ group: Group; Icon: React.ComponentType }> = [
     { group: 'Actions', Icon: PlayArrowRounded },
     { group: 'Inputs', Icon: TuneRounded },
     { group: 'Overlays', Icon: LayersRounded },
+    { group: 'Display', Icon: ViewQuiltRounded },
+    { group: 'Layout', Icon: WebRounded },
 ];
 
 export const ROUTES: Route[] = [
@@ -51,6 +64,16 @@ export const ROUTES: Route[] = [
     { path: '/components/select', title: 'Select', group: 'Inputs', summary: 'Pick one option, or several, from a list.', Page: SelectPage },
     { path: '/components/switch', title: 'Switch', group: 'Inputs', summary: 'Turn one setting on or off.', Page: SwitchPage },
     { path: '/components/dialog', title: 'Dialog', group: 'Overlays', summary: 'A modal window for a decision or a short task.', Page: DialogPage },
+    { path: '/components/alert', title: 'Alert', group: 'Display', summary: 'A short message about something that happened.', Page: AlertPage },
+    { path: '/components/avatar', title: 'Avatar', group: 'Display', summary: 'A person or team, as a photo, initials or a glyph.', Page: AvatarPage },
+    { path: '/components/badge', title: 'Badge', group: 'Display', summary: 'A count on the corner of an icon.', Page: BadgePage },
+    { path: '/components/card', title: 'Card', group: 'Display', summary: 'One subject and its actions, on a surface.', Page: CardPage },
+    { path: '/components/chip', title: 'Chip', group: 'Display', summary: 'A compact label, filter or tag.', Page: ChipPage },
+    { path: '/components/list', title: 'List', group: 'Display', summary: 'Rows of text and icons, plain or pressable.', Page: ListPage },
+    { path: '/components/table', title: 'Table', group: 'Display', summary: 'Records in rows, fields in columns.', Page: TablePage },
+    { path: '/layout/shell', title: 'Shell', group: 'Layout', summary: 'The Studio frame: bar, rail and sheet.', Page: ShellPage },
+    { path: '/layout/nav-rail', title: 'NavRail', group: 'Layout', summary: 'The column of destinations down the left.', Page: NavRailPage },
+    { path: '/layout/sheet', title: 'Sheet', group: 'Layout', summary: 'The rounded page surface that scrolls.', Page: SheetPage },
 ];
 
 const pathOf = () => {

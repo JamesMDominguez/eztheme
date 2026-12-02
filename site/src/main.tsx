@@ -27,6 +27,15 @@ function App() {
     const [themeId, setThemeId] = useSiteTheme();
     const pages = ROUTES.filter((r) => r.group === route.group);
     const { Page } = route;
+    // On a narrow screen the tab row and the rail scroll sideways: bring the
+    // open tab and the open group into view.
+    const tabsRef = React.useRef<HTMLElement>(null);
+    React.useLayoutEffect(() => {
+        for (const row of [tabsRef.current, document.querySelector<HTMLElement>('.ez-nav-rail')]) {
+            const open = row?.querySelector<HTMLElement>('[aria-current="page"]');
+            if (row && open && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, open.offsetLeft - row.clientWidth / 2 + open.offsetWidth / 2);
+        }
+    }, [route.path]);
     const bar = (
         <>
             <a className="d-brand" href={href('/')}>
@@ -58,7 +67,7 @@ function App() {
             <Sheet className="d-sheet" padded={false}>
                 <div className="d-sheet-grid">
                     {pages.length > 1 && (
-                        <nav className="d-tabs" aria-label={route.group}>
+                        <nav className="d-tabs" aria-label={route.group} ref={tabsRef}>
                             {pages.map((r) => (
                                 <a key={r.path} href={href(r.path)} aria-current={r.path === route.path ? 'page' : undefined}>
                                     {r.title}

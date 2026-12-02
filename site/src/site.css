@@ -55,7 +55,7 @@ body { font-size: var(--ez-type-body-large, 15px); }
 /* A group's pages: ezInputs' Studio top row, one 48px tonal pill holding
    the tabs, the open one in the sheet's colour like the rail's open tab. */
 .d-tabs {
-    justify-self: start; max-width: 100%; display: flex; gap: 2px; padding: 4px; overflow-x: auto; scrollbar-width: none;
+    position: relative; justify-self: start; max-width: 100%; display: flex; gap: 2px; padding: 4px; overflow-x: auto; scrollbar-width: none;
     min-height: 48px; border-radius: var(--ez-corner-full, 999px); background: var(--d-card);
 }
 .d-tabs a {
@@ -170,6 +170,10 @@ body { font-size: var(--ez-type-body-large, 15px); }
     .d-page h1 { font-size: 32px; }
     .d-play { grid-template-columns: minmax(0, 1fr); }
     .d-top-label { display: none; }
+    /* Seven groups don't fit across a phone: the rail row scrolls sideways
+       instead of squeezing the labels past the edges. */
+    .ez-shell .ez-nav-rail { position: relative; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+    .ez-shell .ez-nav-rail-item { flex: 1 0 auto; padding: 4px 8px; }
     .d-controls { border-left: 0; border-top: 1px solid var(--ez-border); }
     .d-type-row { grid-template-columns: 1fr; gap: 8px; }
     .d-brand span { display: none; }

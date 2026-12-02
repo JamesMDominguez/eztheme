@@ -2,6 +2,11 @@ import { Button } from '@ezinputs/ui/Button';
 import { Switch } from '@ezinputs/ui/Switch';
 import { Select } from '@ezinputs/ui/Select';
 import { MenuItem } from '@ezinputs/ui/Menu';
+import { Alert } from '@ezinputs/ui/Alert';
+import { Avatar } from '@ezinputs/ui/Avatar';
+import { Badge } from '@ezinputs/ui/Badge';
+import { Chip } from '@ezinputs/ui/Chip';
+import InboxRounded from '@ezinputs/ui/icons/InboxRounded';
 import { Page, Section, Code, ThemeStrip } from '../docs/blocks';
 import { ROUTES, href } from '../routes';
 
@@ -57,6 +62,51 @@ function Art({ path }: { path: string }) {
                     {[70, 50, 60].map((w) => (
                         <span key={w} style={{ height: 8, width: w, marginLeft: 14, borderRadius: 4, background: 'var(--ez-fill)' }} />
                     ))}
+                </span>
+            );
+        case '/components/alert':
+            return <Alert severity="success" style={{ width: 170, fontSize: 12 }}>Published.</Alert>;
+        case '/components/avatar':
+            return (
+                <>
+                    <Avatar>AR</Avatar>
+                    <Avatar>JD</Avatar>
+                </>
+            );
+        case '/components/badge':
+            return (
+                <Badge badgeContent={4} color="error">
+                    <InboxRounded />
+                </Badge>
+            );
+        case '/components/chip':
+            return (
+                <>
+                    <Chip label="Approved" color="success" size="small" />
+                    <Chip label="Fall 2026" variant="outlined" size="small" />
+                </>
+            );
+        case '/components/card':
+            return <span style={{ width: 120, height: 72, borderRadius: 4, background: 'var(--ez-surface)', boxShadow: 'var(--ez-shadow-1)' }} />;
+        case '/components/list':
+        case '/components/table':
+            return (
+                <span style={{ width: 130, display: 'grid', gap: 7 }}>
+                    {[0, 1, 2].map((i) => (
+                        <span key={i} style={{ height: 10, borderRadius: 3, background: i === 0 && path.endsWith('table') ? 'var(--ez-text-muted)' : 'var(--ez-fill)' }} />
+                    ))}
+                </span>
+            );
+        case '/layout/shell':
+        case '/layout/nav-rail':
+        case '/layout/sheet':
+            return (
+                <span style={{ width: 140, height: 84, borderRadius: 8, background: 'var(--d-ground, var(--ez-surface-muted))', display: 'grid', gridTemplateColumns: '28px 1fr', gridTemplateRows: '16px 1fr', padding: '0 6px 6px 0' }}>
+                    <span style={{ gridColumn: 2, gridRow: 2, borderRadius: 8, background: 'var(--ez-surface)', outline: path === '/layout/sheet' ? '2px solid var(--ez-accent)' : undefined }} />
+                    <span style={{ gridColumn: 1, gridRow: 2, display: 'grid', alignContent: 'center', justifyItems: 'center', gap: 6, outline: path === '/layout/nav-rail' ? '2px solid var(--ez-accent)' : undefined, borderRadius: 6 }}>
+                        <span style={{ width: 12, height: 6, borderRadius: 3, background: 'var(--ez-text-muted)' }} />
+                        <span style={{ width: 12, height: 6, borderRadius: 3, background: 'var(--ez-fill)' }} />
+                    </span>
                 </span>
             );
         default:
@@ -127,8 +177,8 @@ export default function Overview() {
                     ))}
                 </div>
                 <p className="d-muted" style={{ marginTop: 16 }}>
-                    Not written up yet: Alert, Autocomplete, Avatar, Badge, Card, Checkbox, Chip, ControlLabel, Divider, Drawer, IconButton, List, Popover, Progress, Radio,
-                    Skeleton, Snackbar, Stepper, Table, Text, TextField, Tooltip. The README in <code>ui/</code> lists their props.
+                    Not written up yet: Autocomplete, Checkbox, ControlLabel, Divider, Drawer, IconButton, Popover, Progress, Radio, Skeleton, Snackbar, Stepper, Text,
+                    TextField, Tooltip. The README in <code>ui/</code> lists their props.
                 </p>
             </Section>
         </Page>
