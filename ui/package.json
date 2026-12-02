@@ -13,11 +13,13 @@
     }
   },
   "exports": {
+    "./*.css": "./dist/*.css",
     "./*": {
       "types": "./dist/*.d.ts",
       "require": "./dist/*.js",
       "default": "./dist/*.js"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
