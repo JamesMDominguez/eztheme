@@ -20,7 +20,7 @@ export default function SheetPage() {
             <Section title="Try it">
                 <Playground
                     knobs={[{ name: 'padded', kind: 'bool', initial: true }]}
-                    render={(v) => <DemoApp padded={v.padded as boolean} height={300} />}
+                    render={(v) => <DemoApp padded={v.padded as boolean} height={440} />}
                     code={(v) => `<Sheet${v.padded ? '' : ' padded={false}'}>
     <h1>Home</h1>
     …

@@ -29,7 +29,7 @@ export function DemoRail({ align = 'center', open, onOpen }: { align?: 'center' 
 }
 
 export function DemoApp({
-    height = 380,
+    height = 440,
     align = 'center',
     withNav = true,
     withBar = true,

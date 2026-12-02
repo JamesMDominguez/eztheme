@@ -29,7 +29,7 @@ export default function NavRailPage() {
             <Section title="Try it">
                 <Playground
                     knobs={[{ name: 'align', kind: 'enum', options: ['center', 'start'], initial: 'center' }]}
-                    render={(v) => <DemoApp align={v.align as 'center'} height={380} />}
+                    render={(v) => <DemoApp align={v.align as 'center'} height={440} />}
                     code={(v) => `<NavRail aria-label="Main"${v.align !== 'center' ? ` align="${v.align}"` : ''}>
     <NavRailItem icon={<HomeRounded />} label="Home" selected={open === 'Home'} onClick={() => setOpen('Home')} />
     <NavRailItem icon={<InboxRounded />} label="Inbox" selected={open === 'Inbox'} onClick={() => setOpen('Inbox')} />

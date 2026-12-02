@@ -36,7 +36,7 @@ export default function ShellPage() {
                         { name: 'bar', kind: 'bool', initial: true },
                         { name: 'nav', kind: 'bool', initial: true },
                     ]}
-                    render={(v) => <DemoApp withBar={v.bar as boolean} withNav={v.nav as boolean} height={320} />}
+                    render={(v) => <DemoApp withBar={v.bar as boolean} withNav={v.nav as boolean} height={440} />}
                     code={(v) => `<Shell${v.bar ? '\n    bar={<Brand />}' : ''}${v.nav ? '\n    nav={<NavRail aria-label="Main">…</NavRail>}' : ''}
 >
     <Sheet>…</Sheet>
@@ -64,7 +64,7 @@ export default function ShellPage() {
                     it grows with its content and the page scrolls as a whole; the demos on these pages use that, inside a box.
                 </p>
                 <Example layout="column" code={`<Shell fixed={false} bar={…} nav={…}>\n    <Sheet>…</Sheet>\n</Shell>`}>
-                    <DemoApp height={260} />
+                    <DemoApp height={440} />
                 </Example>
             </Section>
 

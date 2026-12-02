@@ -7,10 +7,26 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
+    /* Safe: when the items don't fit, they start at the top rather than
+       spilling out of both ends, up into the bar. */
+    justify-content: safe center;
     gap: 6px;
     min-height: 0;
-    /* Centre on the window, not on the column under the bar. */
-    padding: 0 0 var(--ez-bar-height, 72px) var(--ez-corner-medium, 12px);
+    /* A window too short for every item scrolls the rail, not the page. */
+    overflow-y: auto;
+    scrollbar-width: none;
+    /* The Sheet's corner plus the tab's 18px curve, top and bottom, so the
+       open tab's curves always land on the Sheet's straight edge. */
+    padding: calc(var(--ez-corner-extra-large, 28px) + 18px) 0 calc(var(--ez-corner-extra-large, 28px) + 18px) var(--ez-corner-medium, 12px);
+}
+.rail > * { flex-shrink: 0; }
+/* Centre on the window, not on the column under the bar: a spacer the
+   bar's height after the items. It gives way first when the column is
+   short, so the rail only scrolls when the items themselves don't fit. */
+.rail:not(.start)::after {
+    content: "";
+    flex: 0 1 var(--ez-bar-height, 72px);
+    min-height: 0;
 }
 .start {
     justify-content: flex-start;
@@ -80,6 +96,7 @@
 
 @media (max-width: 899.98px) {
     .rail, .start { flex: none; flex-direction: row; justify-content: center; padding: 0 12px 8px; }
+    .rail:not(.start)::after { display: none; }
     .item { flex: 1; border-radius: var(--ez-corner-large, 16px); }
     .selected::before, .selected::after { display: none; }
 }
