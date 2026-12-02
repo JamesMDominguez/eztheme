@@ -277,7 +277,9 @@ page on a rounded sheet. Sizes come from the layout tokens (`applyLayout('studio
 `Shell`: `bar` (the bar's row), `nav` (a NavRail), children (a Sheet), `fixed` (default true: fill the
 window and let only the Sheet scroll). It sets `--ez-sheet-bg` (the surface) for the Sheet and the rail's
 open tab together; override it on the Shell to change both. `NavRail`: `aria-label`, `align` center
-(default, centred on the window) / start. `NavRailItem`: `icon`, `label` (about 11 characters fit),
+(default, centred on the window) / start. Switching items slides one tab (`ez-nav-rail-tab`) to the new
+one, leading edge first (260ms, the far edge 520ms); without layout, on a phone or with reduced motion
+the open item paints its own tab. `NavRailItem`: `icon`, `label` (about 11 characters fit),
 `selected` (`aria-current="page"`, drawn as a tab that joins the Sheet), `href` (a link) or `onClick` (a
 button), `disabled`. `Sheet`: `as` main (default) / div / section, `padded` (default true); in a fixed
 Shell it is what scrolls, so a router scrolls its ref to the top. Gap to the window `--ez-sheet-inset`
@@ -363,8 +365,9 @@ FilterFacets exports `filterPopoverPaperClass`. The object-shaped twins beside t
 ### The M3 look
 
 The components draw MUI's look by default. Put `data-ez-look="m3"` on `<html>` (or `<body>`) and Button,
-Dialog and the Menu / Select dropdown take ezInputs' Material 3 look instead: 40px pill buttons with
-sentence-case labels and state layers, 28px dialog corners with one soft shadow and 28px insets, and a
+Dialog, TextField / Select fields and the Menu / Select dropdown take ezInputs' Material 3 look instead: 40px pill buttons with
+sentence-case labels and state layers, 28px dialog corners with one soft shadow and 28px insets, 44px fields with 12px corners and a soft
+focus ring, and a
 12px dropdown with a hairline and rounded rows. Dialogs and menus are portalled to `<body>`, so the
 attribute has to sit there or above. Every rule is under `:where([data-ez-look="m3"])`, so an app that
 doesn't set it sees no change.

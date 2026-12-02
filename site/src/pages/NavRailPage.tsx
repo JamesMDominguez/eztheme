@@ -74,6 +74,14 @@ export default function NavRailPage() {
                 />
             </Section>
 
+            <Section title="Switching">
+                <p>
+                    Open another item and the tab slides to it. The edge on the side it is heading moves first and the far edge follows, so the tab stretches toward
+                    the new item and then draws in behind it, as ezInputs' rail does. It takes about half a second. With reduced motion turned on, it moves
+                    without the slide. On a phone the rail is a row and the open item is a plain pill.
+                </p>
+            </Section>
+
             <Section title="Links or buttons">
                 <p>
                     Give an item <code>href</code> and it is a link, so it opens in a new tab on a middle-click and shows its address. Without one it is a button and
@@ -155,6 +163,7 @@ export default function NavRailPage() {
                 <ClassTable
                     rows={[
                         ['ez-nav-rail', 'The nav.'],
+                        ['ez-nav-rail-tab', 'The sliding tab behind the open item.'],
                         ['ez-nav-rail-item', 'An item; ez-selected when open, ez-disabled when disabled.'],
                         ['ez-nav-rail-icon', 'The icon and its pill.'],
                         ['ez-nav-rail-label', 'The label.'],

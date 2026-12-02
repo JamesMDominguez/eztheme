@@ -7,9 +7,10 @@ import { describe, it, expect, vi } from 'vitest';
 import * as React from 'react';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { Button } from '@ezinputs/ui/Button';
 import { Dialog, DialogHead, DialogContent } from '@ezinputs/ui/Dialog';
+import { NavRail, NavRailItem } from '@ezinputs/ui/NavRail';
 
 // Split a selector list on its top-level commas, not those inside :is() or :where().
 const parts = (sel: string) => {
@@ -62,7 +63,7 @@ describe('DialogHead', () => {
 });
 
 describe('the M3 rules are opt-in', () => {
-    it.each(['Button.module.css', 'Dialog.module.css', 'Menu.module.css'])('%s scopes its M3 rules to [data-ez-look="m3"]', (file) => {
+    it.each(['Button.module.css', 'Dialog.module.css', 'Menu.module.css', 'Input.module.css'])('%s scopes its M3 rules to [data-ez-look="m3"]', (file) => {
         const src = css(file);
         expect(src).toContain(':where([data-ez-look="m3"])');
         // Every rule after the M3 marker is scoped, so the default look is untouched.
@@ -76,5 +77,55 @@ describe('the M3 rules are opt-in', () => {
         for (const sel of selectors) {
             for (const part of parts(sel)) expect(part.trim()).toMatch(/^:where\(\[data-ez-look="m3"\]\)/);
         }
+    });
+});
+
+describe('NavRail sliding tab', () => {
+    // jsdom lays nothing out, so give every rail item a box: 58px tall, stacked.
+    function laidOut() {
+        const h = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) {
+            return this.classList.contains('ez-nav-rail-item') ? 58 : 0;
+        });
+        const t = vi.spyOn(HTMLElement.prototype, 'offsetTop', 'get').mockImplementation(function (this: HTMLElement) {
+            const items = [...(this.parentElement?.querySelectorAll('.ez-nav-rail-item') ?? [])];
+            return 46 + items.indexOf(this) * 58;
+        });
+        const c = vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(600);
+        return () => { h.mockRestore(); t.mockRestore(); c.mockRestore(); };
+    }
+
+    function Rail() {
+        const [open, setOpen] = React.useState('Home');
+        return (
+            <NavRail aria-label="Main">
+                {['Home', 'Inbox', 'Forms'].map((l) => (
+                    <NavRailItem key={l} icon={<svg />} label={l} selected={open === l} onClick={() => setOpen(l)} />
+                ))}
+            </NavRail>
+        );
+    }
+
+    it('places one tab on the open item and follows it', async () => {
+        const restore = laidOut();
+        try {
+            const { container } = render(<Rail />);
+            const nav = container.querySelector('nav')!;
+            const tab = () => container.querySelector<HTMLElement>('.ez-nav-rail-tab')!;
+            expect(nav.hasAttribute('data-ez-tab')).toBe(true);
+            expect(container.querySelectorAll('.ez-nav-rail-tab')).toHaveLength(1);
+            expect(tab().getAttribute('aria-hidden')).toBe('true');
+            expect(tab().style.top).toBe('46px');
+            expect(tab().style.bottom).toBe(`${600 - 46 - 58}px`);
+            fireEvent.click(screen.getByRole('button', { name: 'Forms' }));
+            await waitFor(() => expect(tab().style.top).toBe(`${46 + 2 * 58}px`));
+        } finally {
+            restore();
+        }
+    });
+
+    it('draws no tab before layout: the open item paints its own', () => {
+        const { container } = render(<Rail />);
+        expect(container.querySelector('.ez-nav-rail-tab')).toBeNull();
+        expect(container.querySelector('nav')!.hasAttribute('data-ez-tab')).toBe(false);
     });
 });

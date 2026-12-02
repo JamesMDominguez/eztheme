@@ -383,3 +383,51 @@
     width: 100%;
     box-sizing: border-box;
 }
+
+/* ── The M3 look ── inside [data-ez-look="m3"]: ezInputs' outlined field
+   (its FIELD_SX), on a TextField or a Select: 44px tall (36px small), 12px
+   corners on the surface, a 1px outline that darkens on hover, and on focus
+   the accent outline with a 3px soft ring rather than a 2px border. Text is
+   14px, weight 500. A multiline field keeps its own height. */
+:where([data-ez-look="m3"]) .outlined {
+    border-radius: 12px;
+    background-color: var(--ez-input-bg, var(--ez-surface, rgb(255, 255, 255)));
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    transition: box-shadow 150ms ease;
+}
+:where([data-ez-look="m3"]) .outlined .outline {
+    border-color: var(--ez-outline, var(--ez-input-outline, rgba(0, 0, 0, 0.23)));
+    transition: border-color 150ms ease;
+}
+:where([data-ez-look="m3"]) .outlined:hover .outline {
+    border-color: var(--ez-text-muted, rgba(0, 0, 0, 0.6));
+}
+:where([data-ez-look="m3"]) .outlined.focused .outline {
+    border-color: var(--ez-accent, rgb(37, 99, 235));
+    border-width: 1px;
+}
+:where([data-ez-look="m3"]) .outlined.focused {
+    box-shadow: 0 0 0 3px var(--ez-accent-soft, color-mix(in srgb, var(--ez-accent, rgb(37, 99, 235)) 20%, transparent));
+}
+:where([data-ez-look="m3"]) .outlined.error .outline { border-color: var(--ez-danger, rgb(211, 47, 47)); }
+:where([data-ez-look="m3"]) .outlined.disabled .outline { border-color: var(--ez-action-disabled, rgba(0, 0, 0, 0.26)); }
+:where([data-ez-look="m3"]) .outlined:not(.multiline) .input {
+    box-sizing: border-box;
+    height: 44px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+:where([data-ez-look="m3"]) .outlined.small:not(.multiline) .input { height: 36px; }
+:where([data-ez-look="m3"]) .outlined .select.select {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: 44px;
+    min-height: 0;
+    border-radius: 12px;
+}
+:where([data-ez-look="m3"]) .outlined.small .select.select { height: 36px; }
+:where([data-ez-look="m3"]) .labelOutlined:not(.shrink) { transform: translate(14px, 11px) scale(1); }
+:where([data-ez-look="m3"]) .labelOutlined.labelSmall:not(.shrink) { transform: translate(14px, 7px) scale(1); }

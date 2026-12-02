@@ -94,9 +94,42 @@
 
 .disabled { color: var(--ez-text-disabled, rgba(0, 0, 0, 0.38)); cursor: default; }
 
+/* The sliding tab (NavRail measures the open item and places it). Once it
+   is there the open item stops painting its own; the tab sits behind the
+   items, first in the rail. Material's emphasized decelerate: quick off the
+   mark, a long settle. */
+.rail { position: relative; }
+.tab {
+    --_tab-ease: cubic-bezier(0.05, 0.7, 0.1, 1);
+    position: absolute;
+    right: 0;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: var(--ez-corner-large, 16px) 0 0 var(--ez-corner-large, 16px);
+    background-color: var(--ez-sheet-bg, var(--ez-surface, rgb(255, 255, 255)));
+    transition: var(--_tab-transition, none);
+}
+.tab::before,
+.tab::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    width: 18px;
+    height: 18px;
+}
+.tab::before { bottom: 100%; background: radial-gradient(circle at 0 0, transparent 17.5px, var(--ez-sheet-bg, var(--ez-surface, rgb(255, 255, 255))) 18px); }
+.tab::after { top: 100%; background: radial-gradient(circle at 0 100%, transparent 17.5px, var(--ez-sheet-bg, var(--ez-surface, rgb(255, 255, 255))) 18px); }
+.rail[data-ez-tab] .selected { background-color: transparent; }
+.rail[data-ez-tab] .selected::before,
+.rail[data-ez-tab] .selected::after { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    .tab { transition: none; }
+}
+
 @media (max-width: 899.98px) {
     .rail, .start { flex: none; flex-direction: row; justify-content: center; padding: 0 12px 8px; }
     .rail:not(.start)::after { display: none; }
+    .tab { display: none; }
     .item { flex: 1; border-radius: var(--ez-corner-large, 16px); }
     .selected::before, .selected::after { display: none; }
 }
