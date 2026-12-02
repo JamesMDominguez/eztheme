@@ -1,0 +1,42 @@
+/* Shell: the Studio layout's frame (Photo Studio's editor.css). A grid of the
+   bar row and the rail column; the Sheet takes the rest. --ez-sheet-bg is set
+   here so the Sheet and the rail's open tab share one colour: override it on
+   the Shell to change both. */
+.shell {
+    --ez-sheet-bg: var(--ez-surface, rgb(255, 255, 255));
+    display: grid;
+    grid-template-rows: var(--ez-bar-height, 72px) minmax(0, 1fr);
+    grid-template-columns: var(--ez-rail-column, 104px) minmax(0, 1fr);
+    background-color: var(--ez-surface-muted, rgb(243, 244, 246));
+    color: var(--ez-text, rgba(0, 0, 0, 0.87));
+    font-family: var(--ez-font-family, inherit);
+}
+/* Fill the window; the Sheet scrolls, not the page. */
+.fixed {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+.noNav { grid-template-columns: minmax(0, 1fr); }
+
+.bar {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    padding: 0 22px 0 28px;
+}
+
+.nav {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Narrow windows: the rail becomes a row under the bar, the Sheet the full width. */
+@media (max-width: 899.98px) {
+    .shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--ez-bar-height, 72px) auto minmax(0, 1fr); }
+    .bar { padding: 0 12px 0 16px; }
+}

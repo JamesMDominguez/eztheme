@@ -43,3 +43,7 @@ import './Stepper.module.css';
 import './Modal.module.css';
 // Wave 2 (autocomplete).
 import './Autocomplete.module.css';
+// The Studio layout's frame.
+import './Shell.module.css';
+import './NavRail.module.css';
+import './Sheet.module.css';

@@ -266,6 +266,33 @@ input's `aria-activedescendant`, with `data-focused` on it. Classes `ez-autocomp
 `-input`, `-tag`, `-clear-indicator`, `-popup-indicator`, `-paper`, `-listbox`, `-no-options`, `-option`.
 TextField's `startContent`, `endContent` and `inputRootRef` are there for it.
 
+**Shell, NavRail, NavRailItem, Sheet** (`@ezinputs/ui/Shell`, `@ezinputs/ui/NavRail`, `@ezinputs/ui/Sheet`) —
+an app's frame in eztheme's Studio layout, as Photo Studio draws it: a top bar, a navigation rail and the
+page on a rounded sheet. Sizes come from the layout tokens (`applyLayout('studio')` in eztheme:
+`--ez-bar-height`, `--ez-rail-column`, `--ez-rail-indicator-*`, `--ez-rail-label-size`, the corners,
+`--ez-page-pad-y` / `-x`), with the Studio values as fallbacks.
+`Shell`: `bar` (the bar's row), `nav` (a NavRail), children (a Sheet), `fixed` (default true: fill the
+window and let only the Sheet scroll). It sets `--ez-sheet-bg` (the surface) for the Sheet and the rail's
+open tab together; override it on the Shell to change both. `NavRail`: `aria-label`, `align` center
+(default, centred on the window) / start. `NavRailItem`: `icon`, `label` (about 11 characters fit),
+`selected` (`aria-current="page"`, drawn as a tab that joins the Sheet), `href` (a link) or `onClick` (a
+button), `disabled`. `Sheet`: `as` main (default) / div / section, `padded` (default true); in a fixed
+Shell it is what scrolls, so a router scrolls its ref to the top. Gap to the window `--ez-sheet-inset`
+(18px). Below 900px the rail becomes a row under the bar. Classes `ez-shell`, `ez-shell-bar`,
+`ez-shell-nav`, `ez-nav-rail`, `ez-nav-rail-item` (+ `ez-selected`, `ez-disabled`), `ez-nav-rail-icon`,
+`ez-nav-rail-label`, `ez-sheet`.
+
+```tsx
+<Shell bar={<Brand />} nav={
+    <NavRail aria-label="Sections">
+        <NavRailItem icon={<HomeRounded />} label="Home" href="#/" selected />
+        <NavRailItem icon={<PaletteRounded />} label="Styles" href="#/styles" />
+    </NavRail>
+}>
+    <Sheet>…</Sheet>
+</Shell>
+```
+
 **form-react's own controls**, not kit components: `M3Switch` (native elements; classes `ez-switch`,
 `ez-switch-base`, `ez-switch-thumb`, `ez-switch-track`), and dialogKit's `DialogHead`, `CloseButton`,
 `SectionLabel`, `DialogField`, `RefusedAction`.

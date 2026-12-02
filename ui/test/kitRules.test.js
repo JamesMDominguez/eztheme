@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
-const KIT = ['Text', 'Button', 'IconButton', 'Chip', 'Dialog', 'Menu', 'Tooltip', 'Select', 'TextField', 'ButtonBase'];
+const KIT = ['Text', 'Button', 'IconButton', 'Chip', 'Dialog', 'Menu', 'Tooltip', 'Select', 'TextField', 'ButtonBase', 'Shell', 'NavRail', 'Sheet'];
 const fileSource = (name) => fs.readFileSync(path.join(root, 'src', `${name}.tsx`), 'utf8');
 const kitFile = (name) => name;
 const css = (name) => fs.readFileSync(path.join(root, `src/${name}.module.css`), 'utf8');
@@ -34,6 +34,7 @@ describe('kit rules', () => {
         ['Text', 'ez-text'], ['Button', 'ez-button'], ['IconButton', 'ez-icon-button'], ['Chip', 'ez-chip'],
         ['Dialog', 'ez-dialog-paper'], ['Menu', 'ez-menu-item'], ['Tooltip', 'ez-tooltip'], ['Select', 'ez-select'],
         ['TextField', 'ez-text-field'], ['ButtonBase', 'ez-button-base'], ['Radio', 'ez-radio'], ['Drawer', 'ez-drawer-paper'],
+        ['Shell', 'ez-shell'], ['NavRail', 'ez-nav-rail-item'], ['Sheet', 'ez-sheet'],
     ])('%s renders its stable %s class', (name, cls) => {
         expect(fileSource(kitFile(name))).toContain(`'${cls}'`);
     });

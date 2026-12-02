@@ -1,0 +1,16 @@
+/* Sheet: Photo Studio's .sheet (editor.css) on the layout tokens. */
+.sheet {
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    margin: 0 var(--ez-sheet-inset, 18px) var(--ez-sheet-inset, 18px) 0;
+    background-color: var(--ez-sheet-bg, var(--ez-surface, rgb(255, 255, 255)));
+    color: var(--ez-text, rgba(0, 0, 0, 0.87));
+    border-radius: var(--ez-corner-extra-large, 28px);
+}
+.padded { padding: var(--ez-page-pad-y, 34px) var(--ez-page-pad-x, 40px) 40px; }
+
+@media (max-width: 899.98px) {
+    .sheet { margin: 0 8px 8px; }
+    .padded { padding: 20px 16px 40px; }
+}

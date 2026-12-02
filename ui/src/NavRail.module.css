@@ -1,0 +1,85 @@
+/* NavRail: Photo Studio's rail (editor.css), on the layout tokens. The rail
+   starts a medium corner in from the left so the open tab can reach the
+   Sheet's edge; the tab's inside curves are radial gradients in the Sheet's
+   colour (--ez-sheet-bg, set by Shell). */
+.rail {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    min-height: 0;
+    /* Centre on the window, not on the column under the bar. */
+    padding: 0 0 var(--ez-bar-height, 72px) var(--ez-corner-medium, 12px);
+}
+.start {
+    justify-content: flex-start;
+    padding: 24px 0 0 var(--ez-corner-medium, 12px);
+}
+
+.item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 12px 2px;
+    border: 0;
+    border-radius: var(--ez-corner-large, 16px) 0 0 var(--ez-corner-large, 16px);
+    background: transparent;
+    color: var(--ez-text, rgba(0, 0, 0, 0.87));
+    font: inherit;
+    font-size: var(--ez-rail-label-size, 13px);
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.item:focus-visible { outline: none; }
+
+.icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--ez-rail-indicator-width, 56px);
+    height: var(--ez-rail-indicator-height, 32px);
+    border-radius: var(--ez-corner-full, 999px);
+    font-size: 24px;
+    transition: background-color 150ms linear;
+}
+/* One line: a label breaks at spaces only, never inside a word. */
+.label { max-width: 100%; overflow-wrap: normal; }
+
+/* The state layer sits on the icon's pill, not the whole item. */
+.item:not(.selected):hover .icon { background-color: color-mix(in srgb, currentColor var(--ez-action-hover-opacity, 8%), transparent); }
+.item:not(.selected):focus-visible .icon {
+    background-color: color-mix(in srgb, currentColor var(--ez-action-focus-opacity, 12%), transparent);
+    outline: 2px solid var(--ez-accent, rgb(37, 99, 235));
+    outline-offset: 0;
+}
+.item:not(.selected):active .icon { background-color: color-mix(in srgb, currentColor 12%, transparent); transition: none; }
+
+/* The open tab joins the Sheet. */
+.selected { background-color: var(--ez-sheet-bg, var(--ez-surface, rgb(255, 255, 255))); font-weight: 600; cursor: default; }
+.selected::before,
+.selected::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+}
+.selected::before { top: -18px; background: radial-gradient(circle at 0 0, transparent 17.5px, var(--ez-sheet-bg, var(--ez-surface, rgb(255, 255, 255))) 18px); }
+.selected::after { bottom: -18px; background: radial-gradient(circle at 0 100%, transparent 17.5px, var(--ez-sheet-bg, var(--ez-surface, rgb(255, 255, 255))) 18px); }
+.selected:focus-visible .label { text-decoration: underline; text-underline-offset: 3px; }
+
+.disabled { color: var(--ez-text-disabled, rgba(0, 0, 0, 0.38)); cursor: default; }
+
+@media (max-width: 899.98px) {
+    .rail, .start { flex: none; flex-direction: row; justify-content: center; padding: 0 12px 8px; }
+    .item { flex: 1; border-radius: var(--ez-corner-large, 16px); }
+    .selected::before, .selected::after { display: none; }
+}
