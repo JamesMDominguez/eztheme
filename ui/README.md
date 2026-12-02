@@ -109,7 +109,8 @@ caption/overline); `as` overrides it. `type` lays a form-core TYPE role over the
 accent, danger, warning, success. `align`, `noWrap`, `gutterBottom`. `role` is ARIA's (that is why the
 type prop is not called role).
 
-**Button** — `variant` text / outlined / contained, `color` primary / secondary / error / warning /
+**Button** — `variant` text / outlined / contained / tonal (a soft fill of the colour, dark ink; ezInputs'
+secondary action), `color` primary / secondary / error / warning /
 info / success / inherit (inherit: text and outlined), `size` small / medium, `startIcon`, `endIcon`,
 `disableElevation`, `fullWidth`, `disabled`, `type`, `href` (an `<a>`), `target`, `rel`, `as` (`span`,
 `div`). A native `<button type="button">` with a ripple and focus ripple. `className="ez-bare-button"`
@@ -126,7 +127,9 @@ Delete), `deleteIcon`, `disabled`.
 **Dialog** — `open`, `onClose(event, 'backdropClick' | 'escapeKeyDown')`, `maxWidth` xs / sm (default)
 / md / lg / xl / false, `fullWidth`, `fullScreen`, `paperClassName`, `paperStyle`, `paperProps`,
 `aria-labelledby` (default: the DialogTitle), `disableScrollLock`. Pieces `DialogTitle` (h2 in the h6
-type), `DialogContent` (`dividers`), `DialogContentText`, `DialogActions`. A `<dialog>` element shown
+type) or `DialogHead` (`icon` in a 44px tile or your own `tile`, `title`, `subtitle`, `tone` primary /
+danger / neutral, `action`, `onClose` for a round close, `closeLabel`; the head ezInputs' dialogs open
+with, and it labels the dialog too), `DialogContent` (`dividers`), `DialogContentText`, `DialogActions`. A `<dialog>` element shown
 non-modally with the modality supplied by `overlay.ts` (focus held inside, Tab wraps, Escape, scroll
 lock, focus returned), and stacks by z-index: the browser's modal top layer would cover anything outside
 it, such as a snackbar.
@@ -356,6 +359,15 @@ Some of the style objects these came from still sit in TypeScript (`m3Buttons.ts
 listkit components take `className` / `style`. The class recipes are exported from `expressive.tsx`:
 `rowStateClass`, `expressiveRowClass` (it carries the row state), `expressiveSectionClass`; and
 FilterFacets exports `filterPopoverPaperClass`. The object-shaped twins beside them are `@deprecated`.
+
+### The M3 look
+
+The components draw MUI's look by default. Put `data-ez-look="m3"` on `<html>` (or `<body>`) and Button,
+Dialog and the Menu / Select dropdown take ezInputs' Material 3 look instead: 40px pill buttons with
+sentence-case labels and state layers, 28px dialog corners with one soft shadow and 28px insets, and a
+12px dropdown with a hairline and rounded rows. Dialogs and menus are portalled to `<body>`, so the
+attribute has to sit there or above. Every rule is under `:where([data-ez-look="m3"])`, so an app that
+doesn't set it sees no change.
 
 ## Icons
 

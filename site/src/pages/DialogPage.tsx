@@ -1,5 +1,8 @@
 import * as React from 'react';
-import { Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions } from '@ezinputs/ui/Dialog';
+import { Dialog, DialogTitle, DialogHead, DialogContent, DialogContentText, DialogActions } from '@ezinputs/ui/Dialog';
+import DeleteOutlineRounded from '@ezinputs/ui/icons/DeleteOutlineRounded';
+import DriveFileRenameOutlineRounded from '@ezinputs/ui/icons/DriveFileRenameOutlineRounded';
+import Send from '@ezinputs/ui/icons/Send';
 import { Button } from '@ezinputs/ui/Button';
 import { TextField } from '@ezinputs/ui/TextField';
 import { Text } from '@ezinputs/ui/Text';
@@ -19,7 +22,7 @@ function Confirm() {
             </Button>
             <span className="d-muted">{result ? `Last answer: ${result}` : ''}</span>
             <Dialog open={open} onClose={close('dismissed')}>
-                <DialogTitle>Delete “Counselor inload, spring”?</DialogTitle>
+                <DialogHead tone="danger" icon={<DeleteOutlineRounded />} title="Delete “Counselor inload, spring”?" />
                 <DialogContent>
                     <DialogContentText>Its 42 submissions move to the archive. You can restore the form from there for 30 days.</DialogContentText>
                 </DialogContent>
@@ -43,7 +46,7 @@ function Form() {
                 Rename
             </Button>
             <Dialog open={open} onClose={() => setOpen(false)} maxWidth="xs" fullWidth>
-                <DialogTitle>Rename form</DialogTitle>
+                <DialogHead icon={<DriveFileRenameOutlineRounded />} title="Rename form" subtitle="Members see the new name on their next visit." onClose={() => setOpen(false)} />
                 <DialogContent>
                     <TextField label="Name" value={name} onChange={(e) => setName(e.target.value)} fullWidth autoFocus />
                 </DialogContent>
@@ -65,20 +68,36 @@ function StaticDialog() {
             className="ez-paper"
             style={{
                 background: 'var(--ez-surface)',
-                backgroundImage: 'var(--ez-paper-overlay-24)',
-                boxShadow: 'var(--ez-shadow-24)',
-                borderRadius: 'var(--ez-shape-radius)',
+                boxShadow: '0 12px 32px rgba(15, 23, 42, 0.18)',
+                borderRadius: 24,
                 width: '100%',
                 margin: 4,
             }}
         >
-            <Text variant="h6" as="div" style={{ padding: '14px 16px 4px' }}>
-                Delete this form?
-            </Text>
-            <DialogContent style={{ padding: '0 16px 4px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '16px 18px 8px' }}>
+                <span
+                    aria-hidden
+                    style={{
+                        display: 'grid',
+                        placeItems: 'center',
+                        width: 32,
+                        height: 32,
+                        borderRadius: 10,
+                        fontSize: 18,
+                        color: 'var(--ez-danger)',
+                        background: 'color-mix(in srgb, var(--ez-danger) 12%, transparent)',
+                    }}
+                >
+                    <DeleteOutlineRounded fontSize="inherit" />
+                </span>
+                <Text as="div" style={{ fontSize: 16, fontWeight: 800, letterSpacing: '-0.015em' }}>
+                    Delete this form?
+                </Text>
+            </div>
+            <DialogContent style={{ padding: '0 18px 4px' }}>
                 <DialogContentText style={{ fontSize: 13 }}>Its submissions move to the archive.</DialogContentText>
             </DialogContent>
-            <DialogActions style={{ padding: 8 }}>
+            <DialogActions style={{ padding: '8px 14px 14px' }}>
                 <Button size="small">Keep</Button>
                 <Button size="small" variant="contained" color="error">
                     Delete
@@ -93,7 +112,7 @@ export default function DialogPage() {
         <Page
             title="Dialog"
             lede="A dialog stops the page to ask for a decision or a short piece of information. Everything behind it waits until it closes. Use one when the answer matters before anything else can happen."
-            importLine="import { Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions } from '@ezinputs/ui/Dialog';"
+            importLine="import { Dialog, DialogHead, DialogContent, DialogContentText, DialogActions } from '@ezinputs/ui/Dialog';"
         >
             <Section title="Try it">
                 <Playground
@@ -101,6 +120,7 @@ export default function DialogPage() {
                         { name: 'maxWidth', kind: 'enum', options: ['xs', 'sm', 'md', 'lg'], initial: 'sm' },
                         { name: 'fullWidth', kind: 'bool', initial: false },
                         { name: 'fullScreen', kind: 'bool', initial: false },
+                        { name: 'head', label: 'DialogHead', kind: 'bool', initial: true },
                         { name: 'dividers', label: 'content dividers', kind: 'bool', initial: false },
                     ]}
                     render={(v) => <Playable v={v} />}
@@ -113,7 +133,7 @@ export default function DialogPage() {
 
 <Button variant="contained" onClick={() => setOpen(true)}>Open dialog</Button>
 <Dialog open={open} onClose={() => setOpen(false)}${p.length ? ' ' + p.join(' ') : ''}>
-    <DialogTitle>Send for review?</DialogTitle>
+    ${v.head ? '<DialogHead icon={<Send />} title="Send for review?" onClose={() => setOpen(false)} />' : '<DialogTitle>Send for review?</DialogTitle>'}
     <DialogContent${v.dividers ? ' dividers' : ''}>
         <DialogContentText>
             Your reviewer gets an email with a link to the form.
@@ -128,14 +148,29 @@ export default function DialogPage() {
                 />
             </Section>
 
+            <Section title="The head">
+                <p>
+                    <code>DialogHead</code> is how ezInputs' dialogs open: a 44px tile with an icon in a wash of the accent, the title, a line under it if the dialog needs
+                    one, and a round close at the right. <code>tone</code> sets the tile: <code>primary</code> (the default), <code>danger</code> for a destructive
+                    question, <code>neutral</code> for a plain one. Pass <code>tile</code> to put something else there, such as an Avatar, and <code>action</code> for one
+                    more control beside the close. The close button shows when you pass <code>onClose</code>.
+                </p>
+                <p>
+                    With <code>data-ez-look="m3"</code> on <code>&lt;html&gt;</code>, as on these docs, the dialog around it takes the same look: 28px corners, one soft
+                    shadow, 28px insets. The attribute has to sit on <code>&lt;html&gt;</code> or <code>&lt;body&gt;</code>, because the dialog is drawn there, outside
+                    your app's root.
+                </p>
+            </Section>
+
             <Section title="Confirm a destructive action">
                 <p>
-                    Say what will happen in the title, as a question. Say what can be undone in the body. Name the buttons after what they do, and make the destructive one the
-                    only contained button, last.
+                    Say what will happen in the title, as a question, and give the head <code>tone="danger"</code>. Say what can be undone in the body. Name the buttons after
+                    what they do, and make the destructive one the only contained button, last. Leave the close button off: the dialog asks a question, and Keep it is the
+                    way out.
                 </p>
                 <Example
                     code={`<Dialog open={open} onClose={() => setOpen(false)}>
-    <DialogTitle>Delete “Counselor inload, spring”?</DialogTitle>
+    <DialogHead tone="danger" icon={<DeleteOutlineRounded />} title="Delete “Counselor inload, spring”?" />
     <DialogContent>
         <DialogContentText>
             Its 42 submissions move to the archive. You can restore the form from there for 30 days.
@@ -158,7 +193,12 @@ export default function DialogPage() {
                 </p>
                 <Example
                     code={`<Dialog open={open} onClose={() => setOpen(false)} maxWidth="xs" fullWidth>
-    <DialogTitle>Rename form</DialogTitle>
+    <DialogHead
+        icon={<DriveFileRenameOutlineRounded />}
+        title="Rename form"
+        subtitle="Members see the new name on their next visit."
+        onClose={() => setOpen(false)}
+    />
     <DialogContent>
         <TextField label="Name" value={name} onChange={(e) => setName(e.target.value)} fullWidth autoFocus />
     </DialogContent>
@@ -181,7 +221,7 @@ export default function DialogPage() {
                     </li>
                     <li>The page behind stops scrolling. Focus goes back to whatever opened the dialog when it closes.</li>
                     <li>
-                        <code>DialogTitle</code> names the dialog for screen readers. Without a title, pass <code>aria-label</code>.
+                        <code>DialogHead</code> and <code>DialogTitle</code> name the dialog for screen readers. Without a title, pass <code>aria-label</code>.
                     </li>
                 </ul>
             </Section>
@@ -208,7 +248,7 @@ export default function DialogPage() {
                             kind: 'dont',
                             text: 'Use a dialog for news that needs no answer. A snackbar or a banner interrupts less.',
                             node: (
-                                <div className="ez-paper" style={{ background: 'var(--ez-surface)', boxShadow: 'var(--ez-shadow-24)', borderRadius: 'var(--ez-shape-radius)', padding: 16, width: 260 }}>
+                                <div className="ez-paper" style={{ background: 'var(--ez-surface)', boxShadow: '0 12px 32px rgba(15, 23, 42, 0.18)', borderRadius: 24, padding: 18, width: 260 }}>
                                     <DialogContentText style={{ fontSize: 14 }}>Your changes were saved.</DialogContentText>
                                     <DialogActions style={{ padding: '8px 0 0' }}>
                                         <Button size="small">OK</Button>
@@ -230,7 +270,7 @@ export default function DialogPage() {
                         { name: 'fullScreen', type: 'boolean', default: 'false', description: 'Fill the window: for a phone, or a long task.' },
                         { name: 'paperClassName, paperStyle', type: 'string, CSSProperties', description: 'Your class or style on the paper.' },
                         { name: 'paperProps', type: 'HTMLAttributes', description: 'Handlers and attributes on the paper.' },
-                        { name: 'aria-labelledby', type: 'string', default: 'the DialogTitle', description: 'What names the dialog.' },
+                        { name: 'aria-labelledby', type: 'string', default: 'the DialogHead or DialogTitle', description: 'What names the dialog.' },
                         { name: 'aria-label', type: 'string', description: 'A name, where there is no title.' },
                         { name: 'disableScrollLock', type: 'boolean', default: 'false', description: 'Let the page behind keep scrolling.' },
                     ]}
@@ -238,7 +278,8 @@ export default function DialogPage() {
                 <h3>The pieces</h3>
                 <PropsTable
                     rows={[
-                        { name: 'DialogTitle', type: 'h2', description: 'The question or task, in the h6 style. Names the dialog.' },
+                        { name: 'DialogHead', type: 'div', description: 'The icon tile, the title (an h2, which names the dialog), a subtitle and a round close.' },
+                        { name: 'DialogTitle', type: 'h2', description: 'A plain title, without the tile. Names the dialog.' },
                         { name: 'DialogContent', type: 'div', description: 'The scrolling body. dividers draws a rule above and below.' },
                         { name: 'DialogContentText', type: 'p', description: 'Body text in the muted ink.' },
                         { name: 'DialogActions', type: 'div', description: 'The buttons, on the right.' },
@@ -251,6 +292,7 @@ export default function DialogPage() {
                     rows={[
                         ['ez-dialog', 'The layer.'],
                         ['ez-dialog-paper, ez-paper', 'The surface; ez-dialog-paper-fullscreen when fullScreen.'],
+                        ['ez-dialog-head, ez-dialog-head-tile, ez-dialog-head-close', 'DialogHead, its tile and its close button.'],
                         ['ez-dialog-title, ez-dialog-content, ez-dialog-actions', 'The pieces.'],
                     ]}
                 />
@@ -267,7 +309,7 @@ function Playable({ v }: { v: Record<string, string | boolean> }) {
                 Open dialog
             </Button>
             <Dialog open={open} onClose={() => setOpen(false)} maxWidth={v.maxWidth as 'sm'} fullWidth={v.fullWidth as boolean} fullScreen={v.fullScreen as boolean}>
-                <DialogTitle>Send for review?</DialogTitle>
+                {v.head ? <DialogHead icon={<Send />} title="Send for review?" onClose={() => setOpen(false)} /> : <DialogTitle>Send for review?</DialogTitle>}
                 <DialogContent dividers={v.dividers as boolean}>
                     <DialogContentText>Your reviewer gets an email with a link to the form.</DialogContentText>
                 </DialogContent>

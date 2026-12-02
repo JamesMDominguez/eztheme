@@ -163,3 +163,92 @@
     border-top: 1px solid var(--ez-border);
     background-color: var(--ez-surface-low);
 }
+
+/* DialogHead: ezInputs' dialog head (its dialogKit). A row 28px in and 24px
+   down: the 44px tile, the title (20px, 800) with a line under it, any
+   action, and a 36px round close on the container tone. */
+.head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 24px 28px 18px;
+    flex: 0 0 auto;
+}
+.tile {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 22px;
+    color: var(--ez-text, rgba(0, 0, 0, 0.87));
+}
+.tile-primary { background-color: color-mix(in srgb, var(--ez-accent, rgb(25, 118, 210)) 16%, transparent); }
+.tile-neutral { background-color: var(--ez-surface-high, rgba(0, 0, 0, 0.06)); }
+.tile-danger {
+    background-color: color-mix(in srgb, var(--ez-danger, rgb(211, 47, 47)) 12%, transparent);
+    color: var(--ez-danger, rgb(211, 47, 47));
+}
+.headText {
+    flex: 1;
+    min-width: 0;
+}
+.headTitle {
+    margin: 0;
+    font-family: var(--ez-type-h6-family, inherit);
+    font-size: 20px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--ez-text, rgba(0, 0, 0, 0.87));
+}
+.headSubtitle {
+    margin-top: 3px;
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 500;
+    color: var(--ez-text-muted, rgba(0, 0, 0, 0.6));
+}
+.close {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 100px;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--ez-text-muted, rgba(0, 0, 0, 0.6));
+    background-color: var(--ez-surface-container, rgba(0, 0, 0, 0.04));
+}
+.close:hover { background-color: var(--ez-surface-high, rgba(0, 0, 0, 0.08)); }
+.close:focus-visible { outline: 2px solid var(--ez-accent, rgb(25, 118, 210)); outline-offset: 2px; }
+/* 8px, not 0: room for an outlined field's floating label, which the scrolling body would clip. */
+.head + .content:not(.dividers) { padding-top: 8px; }
+
+/* ── The M3 look ── inside [data-ez-look="m3"]: the extra-large shape (28px),
+   no outline, one soft shadow (ezInputs' dialogPaper); the title and body 28px
+   in, the actions 24px in and 24px up from the bottom. Doubled classes, to
+   outrank Paper's own radius and shadow. */
+:where([data-ez-look="m3"]) .paper.paper:not(.fullScreen) {
+    border-radius: 28px;
+    box-shadow: 0 28px 80px rgba(15, 23, 42, 0.22);
+    background-image: none;
+}
+:where([data-ez-look="m3"]) .title {
+    padding: 24px 28px 16px;
+    font-size: 20px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+}
+:where([data-ez-look="m3"]) .content { padding: 20px 28px 24px; }
+:where([data-ez-look="m3"]) .dividers { padding: 16px 28px; }
+:where([data-ez-look="m3"]) .contentText { font-size: 14px; line-height: 1.5; }
+:where([data-ez-look="m3"]) .actions { padding: 4px 24px 24px; gap: 8px; }
+:where([data-ez-look="m3"]) .actions > :not(style) ~ :not(style) { margin-left: 0; }

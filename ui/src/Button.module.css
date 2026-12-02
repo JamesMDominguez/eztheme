@@ -186,4 +186,111 @@
 :where(.small) .endIcon > :nth-of-type(1) { font-size: 18px; }
 :where(.medium) .startIcon > :nth-of-type(1),
 :where(.medium) .endIcon > :nth-of-type(1) { font-size: 20px; }
+
+/* tonal: a soft tint of the colour (18%) with the text ink on it, the one
+   secondary action beside a contained button (Material 3's filled tonal
+   button; ezInputs' tonalButtonSx). Its state layers are the ink laid over
+   the fill: 8% on hover, 12% pressed. */
+.tonal {
+    --_b-tonal: color-mix(in srgb, var(--_b-main) 18%, transparent);
+    color: var(--ez-text, rgba(0, 0, 0, 0.87));
+    background-color: var(--_b-tonal);
+}
+.primary.tonal { --_b-tonal: var(--ez-tonal-primary, color-mix(in srgb, var(--_b-main) 18%, transparent)); }
+.tonal:hover,
+.tonal:focus-visible {
+    background-color: var(--_b-tonal);
+    background-image: linear-gradient(color-mix(in srgb, currentColor 8%, transparent), color-mix(in srgb, currentColor 8%, transparent));
+}
+.tonal:active {
+    background-image: linear-gradient(color-mix(in srgb, currentColor 12%, transparent), color-mix(in srgb, currentColor 12%, transparent));
+}
+.small:where(.tonal) { padding: 4px 10px; font-size: 0.8125rem; }
+.tonal:disabled,
+.tonal[aria-disabled="true"] {
+    color: var(--ez-action-disabled, rgba(0, 0, 0, 0.26));
+    background-color: var(--ez-action-disabled-bg, rgba(0, 0, 0, 0.12));
+    background-image: none;
+}
+
+/* ── The M3 look ────────────────────────────────────────────────────────────
+   Inside [data-ez-look="m3"] (on <html>, or any container), buttons take
+   ezInputs' Material 3 shape: 40px tall, stadium corners, sentence case,
+   600 weight; no resting shadow; state layers of the label colour over the
+   fill (8% hover, 12% pressed and focused) and a 2px focus ring; a 1-level
+   lift on hover for the filled ones. Labels of primary text, outlined and
+   tonal buttons are the text ink, not the accent: the accent is the one
+   contained button. Last in the file, so it wins over the defaults above at
+   the same strength. */
+:where([data-ez-look="m3"]) .root {
+    --_b-border: 0 none;
+    --_b-shadow: none;
+    --_b-shadow-active: none;
+    --_m3-layer: color-mix(in srgb, currentColor 8%, transparent);
+    height: 40px;
+    min-height: 0;
+    padding: 0 24px;
+    border-radius: 100px;
+    text-transform: none;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.1px;
+    white-space: nowrap;
+}
+:where([data-ez-look="m3"]) .text { padding: 0 14px; }
+:where([data-ez-look="m3"]) .tonal { padding: 0 20px; }
+:where([data-ez-look="m3"]) .outlined {
+    padding: 0 23px;
+    --_b-border: 1px solid var(--ez-outline, color-mix(in srgb, var(--ez-text, rgba(0, 0, 0, 0.87)) 32%, transparent));
+}
+:where([data-ez-look="m3"]) .small { height: 32px; padding: 0 16px; font-size: 13px; }
+:where([data-ez-look="m3"]) .small.text { padding: 0 10px; }
+:where([data-ez-look="m3"]) .primary { --_b-text: var(--ez-text, rgba(0, 0, 0, 0.87)); --_b-otext: var(--ez-text, rgba(0, 0, 0, 0.87)); }
+
+:where([data-ez-look="m3"]) .root:hover,
+:where([data-ez-look="m3"]) .text:where(:not(.inherit)):hover,
+:where([data-ez-look="m3"]) .outlined:where(:not(.inherit)):hover {
+    background-color: transparent;
+    background-image: linear-gradient(var(--_m3-layer), var(--_m3-layer));
+}
+:where([data-ez-look="m3"]) .outlined:where(:not(.inherit)):hover { border: 1px solid var(--ez-outline, color-mix(in srgb, var(--ez-text, rgba(0, 0, 0, 0.87)) 32%, transparent)); }
+:where([data-ez-look="m3"]) .contained:where(:not(.inherit)):hover { background-color: var(--_b-main); }
+:where([data-ez-look="m3"]) .tonal:hover { background-color: var(--_b-tonal); }
+:where([data-ez-look="m3"]) .contained:hover,
+:where([data-ez-look="m3"]) .tonal:hover {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+}
+:where([data-ez-look="m3"]) .root:active,
+:where([data-ez-look="m3"]) .root:focus-visible {
+    --_m3-layer: color-mix(in srgb, currentColor 12%, transparent);
+    background-image: linear-gradient(var(--_m3-layer), var(--_m3-layer));
+    box-shadow: none;
+}
+:where([data-ez-look="m3"]) .root:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--ez-accent, rgb(25, 118, 210)) 55%, transparent);
+    outline-offset: 2px;
+}
+:where([data-ez-look="m3"]) .flat:hover { box-shadow: none; }
+
+:where([data-ez-look="m3"]) .root:disabled,
+:where([data-ez-look="m3"]) .root[aria-disabled="true"] {
+    color: color-mix(in srgb, var(--ez-text, rgba(0, 0, 0, 0.87)) 38%, transparent);
+    background-image: none;
+    box-shadow: none;
+}
+:where([data-ez-look="m3"]) :is(.contained, .tonal):is(:disabled, [aria-disabled="true"]) {
+    background-color: color-mix(in srgb, var(--ez-text, rgba(0, 0, 0, 0.87)) 12%, transparent);
+}
+:where([data-ez-look="m3"]) .outlined:is(:disabled, [aria-disabled="true"]) {
+    border: 1px solid color-mix(in srgb, var(--ez-text, rgba(0, 0, 0, 0.87)) 12%, transparent);
+}
+
+:where([data-ez-look="m3"]) :where(.contained, .tonal, .outlined) .startIcon { margin-left: -8px; }
+:where([data-ez-look="m3"]) .startIcon > :nth-of-type(1),
+:where([data-ez-look="m3"]) .endIcon > :nth-of-type(1) { font-size: 18px; }
+
+@media (hover: none) {
+    :where([data-ez-look="m3"]) .root:hover { background-image: none; box-shadow: none; }
+}
 }

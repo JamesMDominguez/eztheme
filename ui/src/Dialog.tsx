@@ -10,11 +10,17 @@
  * it on close. It stacks by z-index beside the compatibility layer's overlays
  * (see overlay.ts for why it is not the browser's modal top layer).
  *
- * Pieces: DialogTitle (labels the dialog), DialogContent (scrolls),
- * DialogContentText, DialogActions.
+ * Pieces: DialogTitle (labels the dialog), or DialogHead (an icon tile, the
+ * title, a line under it and a round close, as ezInputs' dialogs open);
+ * DialogContent (scrolls), DialogContentText, DialogActions.
+ *
+ * Inside [data-ez-look="m3"] the dialog takes ezInputs' Material 3 shape:
+ * 28px corners and one soft shadow, 28px insets, the actions 24px in. The
+ * dialog is portalled to <body>, so the attribute belongs on <html> or <body>.
  *
  * Classes: `ez-dialog`, `ez-dialog-paper` (+ `ez-dialog-paper-fullscreen`),
- * `ez-paper`, `ez-dialog-title`, `ez-dialog-content`, `ez-dialog-actions`.
+ * `ez-paper`, `ez-dialog-title`, `ez-dialog-content`, `ez-dialog-actions`,
+ * `ez-dialog-head` (+ `ez-dialog-head-tile`, `ez-dialog-head-close`).
  * MUI → kit: `PaperProps={{ sx }}` → `paperClassName`; `PaperProps.style` →
  * `paperStyle`; other props the same. `sx` on the pieces → className.
  */
@@ -26,6 +32,7 @@ import { useScopeStyle } from './TokenScope';
 import paperStyles from './Paper.module.css';
 import styles from './Dialog.module.css';
 import stack from './layout.module.css';
+import CloseRounded from './icons/CloseRounded';
 
 export type DialogCloseReason = 'backdropClick' | 'escapeKeyDown';
 
@@ -155,6 +162,57 @@ export interface DialogTitleProps extends React.HTMLAttributes<HTMLHeadingElemen
 export const DialogTitle = React.forwardRef<HTMLHeadingElement, DialogTitleProps>(function DialogTitle({ className, id, ...other }, ref) {
     const { titleId } = React.useContext(DialogContext);
     return <h2 ref={ref} id={id ?? titleId} className={cx('ez-dialog-title', styles.title, className)} {...other} />;
+});
+
+export interface DialogHeadProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
+    /** The icon in the 44px tile. */
+    icon?: React.ReactNode;
+    /** Replaces the tile with something of your own: an Avatar, a back button. */
+    tile?: React.ReactNode;
+    /** The dialog's name; rendered as its h2, which labels the dialog. */
+    title: React.ReactNode;
+    /** One line under the title. */
+    subtitle?: React.ReactNode;
+    /** The tile's tint: the accent (default), the danger colour for a destructive confirmation, or a plain neutral. */
+    tone?: 'primary' | 'danger' | 'neutral';
+    /** One more control between the title and the close button. */
+    action?: React.ReactNode;
+    /** Shows the round close button. */
+    onClose?: () => void;
+    /** The close button's accessible name. */
+    closeLabel?: string;
+    [data: `data-${string}`]: any;
+}
+
+/**
+ * The head ezInputs' dialogs open with: a 44px tile with the icon, the title
+ * with a line under it, and a round close at the right. Use it in place of
+ * DialogTitle; it labels the dialog the same way.
+ */
+export const DialogHead = React.forwardRef<HTMLDivElement, DialogHeadProps>(function DialogHead(props, ref) {
+    const { icon, tile, title, subtitle, tone = 'primary', action, onClose, closeLabel = 'Close', className, ...other } = props;
+    const { titleId } = React.useContext(DialogContext);
+    return (
+        <div ref={ref} className={cx('ez-dialog-head', styles.head, className)} {...other}>
+            {tile ?? (
+                <div className={cx('ez-dialog-head-tile', styles.tile, styles[`tile-${tone}`])} aria-hidden="true">
+                    {icon}
+                </div>
+            )}
+            <div className={styles.headText}>
+                <h2 id={titleId} className={styles.headTitle}>
+                    {title}
+                </h2>
+                {subtitle != null && <div className={styles.headSubtitle}>{subtitle}</div>}
+            </div>
+            {action}
+            {onClose && (
+                <button type="button" className={cx('ez-dialog-head-close', styles.close)} aria-label={closeLabel} onClick={onClose}>
+                    <CloseRounded fontSize="inherit" />
+                </button>
+            )}
+        </div>
+    );
 });
 
 export interface DialogContentProps extends React.HTMLAttributes<HTMLDivElement> {

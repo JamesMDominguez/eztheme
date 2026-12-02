@@ -197,3 +197,16 @@
     z-index: 1;
     background-color: var(--ez-surface, rgb(255, 255, 255));
 }
+
+/* ── The M3 look ── inside [data-ez-look="m3"]: the dropdown surface ezInputs
+   gives its menus and selects (SELECT_MENU_PROPS): 12px corners, a hairline,
+   one soft shadow, the list inset 6px with rounded rows. Doubled classes, to
+   outrank Paper's own radius and shadow. */
+:where([data-ez-look="m3"]) .paper.paper {
+    border-radius: 12px;
+    border: 1px solid var(--ez-border, rgba(0, 0, 0, 0.12));
+    box-shadow: 0 12px 40px rgba(15, 23, 42, 0.16);
+    background-image: none;
+}
+:where([data-ez-look="m3"]) .list { padding: 6px; }
+:where([data-ez-look="m3"]) .item { border-radius: 8px; }

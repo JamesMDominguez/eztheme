@@ -16,7 +16,8 @@ import styles from './Button.module.css';
 export type ButtonColor = 'primary' | 'secondary' | 'error' | 'warning' | 'info' | 'success' | 'inherit';
 
 export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'color'> {
-    variant?: 'text' | 'outlined' | 'contained';
+    /** `tonal`: a soft tint of the colour with the text ink, for the one secondary action beside a contained button. */
+    variant?: 'text' | 'outlined' | 'contained' | 'tonal';
     /** `inherit` takes the surrounding text colour (text and outlined buttons). */
     color?: ButtonColor;
     size?: 'small' | 'medium';
