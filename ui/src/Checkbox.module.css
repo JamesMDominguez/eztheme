@@ -1,0 +1,34 @@
+/* Checkbox: MUI's Checkbox on SwitchBase (MUI Material 5.18, MIT): a round
+   ButtonBase span holding a transparent native checkbox over the box icon. */
+.root {
+    padding: 9px;
+    border-radius: 50%;
+    color: var(--ez-text-muted, rgba(0, 0, 0, 0.6));
+}
+.root:hover {
+    background-color: color-mix(in srgb, var(--ez-action-active, rgba(0, 0, 0, 0.54)) var(--ez-action-hover-opacity, 4%), transparent);
+}
+@media (hover: none) {
+    .root:hover {
+        background-color: transparent;
+    }
+}
+.primary.checked {
+    color: var(--ez-accent);
+}
+.primary.disabled {
+    color: var(--ez-action-disabled, rgba(0, 0, 0, 0.26));
+}
+
+.input {
+    cursor: inherit;
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    margin: 0;
+    padding: 0;
+    z-index: 1;
+}

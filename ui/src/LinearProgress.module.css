@@ -1,0 +1,47 @@
+/* LinearProgress: MUI's (MUI Material 5.18, MIT), colour primary. */
+.root {
+    position: relative;
+    overflow: hidden;
+    display: block;
+    height: 4px;
+    z-index: 0;
+    background-color: var(--ez-progress-track, rgb(162, 196, 236));
+}
+@media print {
+    .root {
+        color-adjust: exact;
+    }
+}
+
+.bar {
+    width: 100%;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    top: 0;
+    transition: transform 0.2s linear;
+    transform-origin: left;
+    background-color: var(--ez-accent, rgb(25, 118, 210));
+}
+.bar1Determinate {
+    transition: transform .4s linear;
+}
+.bar1Indeterminate {
+    width: auto;
+    animation: indeterminate1 2.1s cubic-bezier(0.65, 0.815, 0.735, 0.395) infinite;
+}
+.bar2Indeterminate {
+    width: auto;
+    animation: indeterminate2 2.1s cubic-bezier(0.165, 0.84, 0.44, 1) 1.15s infinite;
+}
+
+@keyframes indeterminate1 {
+    0% { left: -35%; right: 100%; }
+    60% { left: 100%; right: -90%; }
+    100% { left: 100%; right: -90%; }
+}
+@keyframes indeterminate2 {
+    0% { left: -200%; right: 100%; }
+    60% { left: 107%; right: -8%; }
+    100% { left: 107%; right: -8%; }
+}

@@ -1,0 +1,103 @@
+/* List and its parts: MUI's (MUI Material 5.18, MIT). */
+.list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+}
+.listPadding {
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.item {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    position: relative;
+    text-decoration: none;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: left;
+}
+.itemPadding {
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+.itemGutters {
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+/* ListItemButton, on ButtonBase. A state is two classes, as MUI's were. */
+.button {
+    display: flex;
+    flex-grow: 1;
+    justify-content: flex-start;
+    align-items: center;
+    position: relative;
+    text-decoration: none;
+    min-width: 0;
+    box-sizing: border-box;
+    text-align: left;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+}
+.button:hover {
+    text-decoration: none;
+    background-color: var(--ez-action-hover, rgba(0, 0, 0, 0.04));
+}
+@media (hover: none) {
+    .button:hover {
+        background-color: transparent;
+    }
+}
+.button.selected {
+    background-color: color-mix(in srgb, var(--ez-accent) var(--ez-action-selected-opacity, 8%), transparent);
+}
+.button.selected:focus-visible {
+    background-color: color-mix(in srgb, var(--ez-accent) calc(var(--ez-action-selected-opacity, 8%) + var(--ez-action-focus-opacity, 12%)), transparent);
+}
+.button.selected:hover {
+    background-color: color-mix(in srgb, var(--ez-accent) calc(var(--ez-action-selected-opacity, 8%) + var(--ez-action-hover-opacity, 4%)), transparent);
+}
+@media (hover: none) {
+    .button.selected:hover {
+        background-color: color-mix(in srgb, var(--ez-accent) var(--ez-action-selected-opacity, 8%), transparent);
+    }
+}
+.button:focus-visible {
+    background-color: var(--ez-action-focus, rgba(0, 0, 0, 0.12));
+}
+.button.buttonDisabled {
+    opacity: var(--ez-action-disabled-opacity, 0.38);
+}
+.buttonGutters {
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.icon {
+    min-width: 56px;
+    color: var(--ez-action-active, rgba(0, 0, 0, 0.54));
+    flex-shrink: 0;
+    display: inline-flex;
+}
+
+.text {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-top: 4px;
+    margin-bottom: 4px;
+}
+.multiline {
+    margin-top: 6px;
+    margin-bottom: 6px;
+}
+.primary {
+    display: block;
+}
+.secondary {
+    display: block;
+}

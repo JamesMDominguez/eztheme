@@ -1,0 +1,73 @@
+/* Table and its parts: MUI's (MUI Material 5.18, MIT). */
+.table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+.table caption {
+    font-family: var(--ez-type-body2-family, "Roboto", "Helvetica", "Arial", sans-serif);
+    font-weight: var(--ez-type-body2-weight, 400);
+    font-size: var(--ez-type-body2-size, 0.875rem);
+    line-height: var(--ez-type-body2-line, 1.43);
+    letter-spacing: var(--ez-type-body2-tracking, inherit);
+    padding: 16px;
+    color: var(--ez-text-muted, rgba(0, 0, 0, 0.6));
+    text-align: left;
+    caption-side: bottom;
+}
+
+.head {
+    display: table-header-group;
+}
+.body {
+    display: table-row-group;
+}
+
+.row {
+    color: inherit;
+    display: table-row;
+    vertical-align: middle;
+    outline: 0;
+}
+
+.cell {
+    font-family: var(--ez-type-body2-family, "Roboto", "Helvetica", "Arial", sans-serif);
+    font-weight: var(--ez-type-body2-weight, 400);
+    font-size: var(--ez-type-body2-size, 0.875rem);
+    line-height: var(--ez-type-body2-line, 1.43);
+    letter-spacing: var(--ez-type-body2-tracking, inherit);
+    display: table-cell;
+    vertical-align: inherit;
+    border-bottom: 1px solid var(--ez-table-rule-override, var(--ez-table-rule, rgb(224, 224, 224)));
+    text-align: left;
+    padding: 16px;
+}
+.cellHead {
+    color: var(--ez-text, rgba(0, 0, 0, 0.87));
+    line-height: 1.5rem;
+    font-weight: var(--ez-font-weight-medium, 500);
+}
+.cellBody {
+    color: var(--ez-text, rgba(0, 0, 0, 0.87));
+}
+.cellSmall {
+    padding: 6px 16px;
+}
+.align-left { text-align: left; }
+.align-center { text-align: center; }
+.align-right { text-align: right; flex-direction: row-reverse; }
+.align-justify { text-align: justify; }
+
+.container {
+    width: 100%;
+    overflow-x: auto;
+}
+/* Paper's variant="outlined": the divider for an edge, no elevation. */
+.outlined {
+    border-top: var(--ez-paper-border-top, 1px solid var(--ez-border, rgba(0, 0, 0, 0.12)));
+    border-right: var(--ez-paper-border-right, 1px solid var(--ez-border, rgba(0, 0, 0, 0.12)));
+    border-bottom: var(--ez-paper-border-bottom, 1px solid var(--ez-border, rgba(0, 0, 0, 0.12)));
+    border-left: var(--ez-paper-border-left, 1px solid var(--ez-border, rgba(0, 0, 0, 0.12)));
+    background-image: var(--ez-paper-image, none);
+}

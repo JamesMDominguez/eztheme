@@ -1,0 +1,26 @@
+/* CircularProgress, indeterminate (MUI Material 5.18, MIT). */
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+@keyframes dash {
+    0% { stroke-dasharray: 1px, 200px; stroke-dashoffset: 0; }
+    50% { stroke-dasharray: 100px, 200px; stroke-dashoffset: -15px; }
+    100% { stroke-dasharray: 100px, 200px; stroke-dashoffset: -125px; }
+}
+.root {
+    display: inline-block;
+    animation: rotate 1.4s linear infinite;
+}
+.primary {
+    color: var(--ez-accent);
+}
+.svg {
+    display: block;
+}
+.circle {
+    stroke: currentColor;
+    stroke-dasharray: 80px, 200px;
+    stroke-dashoffset: 0;
+    animation: dash 1.4s ease-in-out infinite;
+}

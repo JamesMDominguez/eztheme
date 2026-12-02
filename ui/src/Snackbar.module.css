@@ -1,0 +1,65 @@
+/* The toast stack and one toast's place in it: a fixed layer that lets clicks through, 20px from the edges (16px on
+   a phone, where a toast takes the width), 12px between toasts. */
+@layer ez-reset, ez-kit;
+
+@layer ez-kit {
+.stack {
+    position: fixed;
+    z-index: 1400;
+    box-sizing: border-box;
+    display: flex;
+    max-height: 100%;
+    max-width: calc(100% - 40px);
+    pointer-events: none;
+}
+/* A new toast joins at the edge the stack is anchored to. */
+.top { top: 14px; flex-direction: column; }
+.bottom { bottom: 14px; flex-direction: column-reverse; }
+.left { left: 20px; }
+.right { right: 20px; }
+.center { left: 50%; transform: translateX(-50%); }
+
+@media (min-width: 600px) {
+    .left { align-items: flex-start; }
+    .right { align-items: flex-end; }
+    .center { align-items: center; }
+}
+@media (max-width: 599.95px) {
+    .stack { width: 100%; max-width: calc(100% - 32px); }
+    .left { left: 16px; }
+    .right { right: 16px; }
+}
+
+.slot { pointer-events: all; }
+.slot > :global(.ez-collapse-wrapper) { padding: 6px 0; }
+
+.item {
+    position: relative;
+    width: 100%;
+    min-width: 288px;
+    transform: translateX(0);
+}
+
+/* The content of a provider that was given none of its own: the inverse of
+   the surface it sits on. */
+.content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 6px 16px;
+    border-radius: 4px;
+    color: var(--ez-surface, white);
+    background-color: var(--ez-text, rgba(0, 0, 0, 0.87));
+    font-family: var(--ez-type-body2-family, "Roboto", "Helvetica", "Arial", sans-serif);
+    font-size: 0.875rem;
+    line-height: 1.43;
+}
+.message { flex: 1; padding: 8px 0; }
+.action { flex-shrink: 0; }
+
+/* The slide and the collapse write their transitions inline. */
+@media (prefers-reduced-motion: reduce) {
+    .slot,
+    .item > * { transition: none !important; }
+}
+}

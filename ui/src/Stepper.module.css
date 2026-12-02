@@ -1,0 +1,92 @@
+/* Stepper (vertical): MUI's (MUI Material 5.18, MIT). The rule's grey is
+   --ez-step-line (grey 400 / 600 by mode, from ThemeTokens). */
+.stepper {
+    display: flex;
+    flex-direction: column;
+}
+
+.connector {
+    flex: 1 1 auto;
+    margin-left: 12px;
+}
+.line {
+    display: block;
+    border-color: var(--ez-step-line, rgb(189, 189, 189));
+    border-left-style: solid;
+    border-left-width: 1px;
+    min-height: 24px;
+}
+
+.label {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    padding: 8px 0;
+}
+.labelDisabled {
+    cursor: default;
+}
+.iconContainer {
+    flex-shrink: 0;
+    display: flex;
+    padding-right: 8px;
+}
+/* StepIcon on SvgIcon: 24px, the disabled ink until active or completed. */
+.icon {
+    user-select: none;
+    width: 1em;
+    height: 1em;
+    display: block;
+    fill: currentColor;
+    flex-shrink: 0;
+    font-size: 1.5rem;
+    transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+    color: var(--ez-text-disabled, rgba(0, 0, 0, 0.38));
+}
+.icon.iconOn {
+    color: var(--ez-accent);
+}
+.iconText {
+    fill: var(--ez-on-accent, rgb(255, 255, 255));
+    font-size: var(--ez-type-caption-size, 0.75rem);
+    font-family: var(--ez-font-family, "Roboto", "Helvetica", "Arial", sans-serif);
+}
+.labelContainer {
+    width: 100%;
+    color: var(--ez-text-muted, rgba(0, 0, 0, 0.6));
+}
+.labelText {
+    font-family: var(--ez-type-body2-family, "Roboto", "Helvetica", "Arial", sans-serif);
+    font-weight: var(--ez-type-body2-weight, 400);
+    font-size: var(--ez-type-body2-size, 0.875rem);
+    line-height: var(--ez-type-body2-line, 1.43);
+    letter-spacing: var(--ez-type-body2-tracking, inherit);
+    display: block;
+    transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+}
+.labelText.labelTextOn {
+    color: var(--ez-text, rgba(0, 0, 0, 0.87));
+    font-weight: 500;
+}
+
+.content {
+    margin-left: 12px;
+    padding-left: 20px;
+    padding-right: 8px;
+    border-left: 1px solid var(--ez-step-line, rgb(189, 189, 189));
+}
+.contentLast {
+    border-left: none;
+}
+/* MUI's Collapse at rest, open. */
+.collapse {
+    height: auto;
+    overflow: visible;
+}
+.collapseWrapper {
+    display: flex;
+    width: 100%;
+}
+.collapseInner {
+    width: 100%;
+}

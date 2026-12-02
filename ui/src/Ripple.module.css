@@ -1,0 +1,74 @@
+/* The press ripple every pressable draws, as MUI's TouchRipple drew it
+   (MUI Material 5.18 ButtonBase/TouchRipple, MIT): the same element at rest
+   (a span over the control), the same circle, timings and easing. */
+.root {
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-radius: inherit;
+}
+
+.ripple {
+    opacity: 0;
+    position: absolute;
+}
+
+.visible {
+    opacity: 0.3;
+    transform: scale(1);
+    animation-name: ez-ripple-enter;
+    animation-duration: 550ms;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pulsate {
+    animation-duration: 200ms;
+}
+
+.child {
+    opacity: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.childLeaving {
+    opacity: 0;
+    animation-name: ez-ripple-exit;
+    animation-duration: 550ms;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.childPulsate {
+    position: absolute;
+    left: 0px;
+    top: 0;
+    animation-name: ez-ripple-pulsate;
+    animation-duration: 2500ms;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    animation-iteration-count: infinite;
+    animation-delay: 200ms;
+}
+
+@keyframes ez-ripple-enter {
+    0% { transform: scale(0); opacity: 0.1; }
+    100% { transform: scale(1); opacity: 0.3; }
+}
+
+@keyframes ez-ripple-exit {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes ez-ripple-pulsate {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.92); }
+    100% { transform: scale(1); }
+}

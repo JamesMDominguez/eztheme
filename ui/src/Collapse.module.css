@@ -1,0 +1,23 @@
+/* MUI 5.18 Collapse (vertical), MIT: theme.transitions.create('height') is
+   height 300ms in the standard easing. */
+.root {
+    height: 0;
+    overflow: hidden;
+    transition: height 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+}
+.entered {
+    height: auto;
+    overflow: visible;
+}
+.hidden {
+    visibility: hidden;
+}
+
+.wrapper {
+    display: flex;
+    width: 100%;
+}
+
+.wrapperInner {
+    width: 100%;
+}

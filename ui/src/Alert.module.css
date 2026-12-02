@@ -1,0 +1,51 @@
+/* Alert: MUI's (MUI Material 5.18, MIT), on a flat Paper. One class per
+   variant and per severity, as MUI's variants were. */
+.root {
+    font-family: var(--ez-type-body2-family, "Roboto", "Helvetica", "Arial", sans-serif);
+    font-weight: var(--ez-type-body2-weight, 400);
+    font-size: var(--ez-type-body2-size, 0.875rem);
+    line-height: var(--ez-type-body2-line, 1.43);
+    letter-spacing: var(--ez-type-body2-tracking, inherit);
+    background-color: transparent;
+    display: flex;
+    padding: 6px 16px;
+}
+
+.error { --_alert-main: var(--ez-danger); --_alert-ink: var(--ez-alert-danger-ink); --_alert-bg: var(--ez-alert-danger-bg); --_alert-edge: var(--ez-alert-danger-edge); }
+.warning { --_alert-main: var(--ez-warning); --_alert-ink: var(--ez-alert-warning-ink); --_alert-bg: var(--ez-alert-warning-bg); --_alert-edge: var(--ez-alert-warning-edge); }
+.info { --_alert-main: var(--ez-info); --_alert-ink: var(--ez-alert-info-ink); --_alert-bg: var(--ez-alert-info-bg); --_alert-edge: var(--ez-alert-info-edge); }
+.success { --_alert-main: var(--ez-success); --_alert-ink: var(--ez-alert-success-ink); --_alert-bg: var(--ez-alert-success-bg); --_alert-edge: var(--ez-alert-success-edge); }
+
+.standard {
+    color: var(--_alert-ink);
+    background-color: var(--_alert-bg);
+}
+.outlined {
+    color: var(--_alert-ink);
+    border: 1px solid var(--_alert-edge);
+}
+.root .icon {
+    color: var(--_alert-main);
+}
+
+.icon {
+    margin-right: 12px;
+    padding: 7px 0;
+    display: flex;
+    font-size: 22px;
+    opacity: 0.9;
+}
+
+.message {
+    padding: 8px 0;
+    min-width: 0;
+    overflow: auto;
+}
+
+.action {
+    display: flex;
+    align-items: flex-start;
+    padding: 4px 0 0 16px;
+    margin-left: auto;
+    margin-right: -8px;
+}

@@ -1,0 +1,109 @@
+/* Switch: MUI's default Switch (MUI Material 5.18, MIT), colour primary.
+   The constants MUI picks by mode come from ThemeTokens: --ez-switch-thumb
+   (white / grey 300), --ez-switch-thumb-disabled (grey 100 / 600),
+   --ez-switch-track (black / white) and its opacities;
+   --ez-switch-checked-disabled is the on colour lightened 62% (darkened 55%).
+   --ez-switch-on, set by a caller, replaces the primary colour. */
+.root {
+    --_on: var(--ez-switch-on, var(--ez-accent));
+    display: inline-flex;
+    width: 58px;
+    height: 38px;
+    overflow: hidden;
+    padding: 12px;
+    box-sizing: border-box;
+    position: relative;
+    flex-shrink: 0;
+    z-index: 0;
+    vertical-align: middle;
+}
+@media print {
+    .root { color-adjust: exact; }
+}
+.small {
+    width: 40px;
+    height: 24px;
+    padding: 7px;
+}
+
+/* The switch base: SwitchBase's round 9px ButtonBase, moved by the state. */
+.base {
+    padding: 9px;
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    color: var(--ez-switch-thumb, rgb(255, 255, 255));
+    transition: left 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+}
+.base:hover {
+    background-color: var(--ez-action-active-hover, rgba(0, 0, 0, 0.04));
+}
+@media (hover: none) {
+    .base:hover { background-color: transparent; }
+}
+.base.checked {
+    transform: translateX(20px);
+    color: var(--_on);
+}
+.base.checked:hover {
+    background-color: color-mix(in srgb, var(--_on) var(--ez-action-hover-opacity, 4%), transparent);
+}
+@media (hover: none) {
+    .base.checked:hover { background-color: transparent; }
+}
+.base.disabled {
+    color: var(--ez-switch-thumb-disabled, rgb(245, 245, 245));
+}
+.base.checked.disabled {
+    color: var(--ez-switch-checked-disabled);
+}
+.small .base {
+    padding: 4px;
+}
+.small .base.checked {
+    transform: translateX(16px);
+}
+
+.input {
+    cursor: inherit;
+    position: absolute;
+    opacity: 0;
+    width: 300%;
+    height: 100%;
+    top: 0;
+    left: -100%;
+    margin: 0;
+    padding: 0;
+    z-index: 1;
+}
+
+.thumb {
+    box-shadow: var(--ez-shadow-1);
+    background-color: currentColor;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+}
+.small .thumb {
+    width: 16px;
+    height: 16px;
+}
+
+.track {
+    height: 100%;
+    width: 100%;
+    border-radius: 7px;
+    z-index: -1;
+    transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+    background-color: var(--ez-switch-track, rgb(0, 0, 0));
+    opacity: var(--ez-switch-track-opacity, 0.38);
+}
+.checked + .track {
+    opacity: 0.5;
+    background-color: var(--_on);
+}
+.disabled + .track {
+    opacity: var(--ez-switch-track-disabled-opacity, 0.12);
+}

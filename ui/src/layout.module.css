@@ -1,0 +1,46 @@
+/* Stack, as a class (there is no Stack component in the kit; see README,
+   "Layout"). MUI's Stack spaced its children with margins, not `gap`:
+   the first child's margin is reset and every later one gets the space on
+   its leading side, at the same specificity MUI's rule had (one class and two
+   type-level :not()s), so a child's own margin class loses to it as before.
+   The space is --ez-stack-space, set by the caller's own class on the stack.
+   It does not inherit, so a stack nested in a spaced one starts at 0; the
+   stack hands it to its children as --_stack-gap. */
+@property --ez-stack-space {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+}
+.row {
+    display: flex;
+    flex-direction: row;
+}
+
+.spacedColumn {
+    --_stack-gap: var(--ez-stack-space);
+    display: flex;
+    flex-direction: column;
+}
+.spacedColumn > :not(style):not(style) {
+    margin: 0;
+}
+.spacedColumn > :not(style) ~ :not(style) {
+    margin-top: var(--_stack-gap);
+}
+
+.spacedRow {
+    --_stack-gap: var(--ez-stack-space);
+    display: flex;
+    flex-direction: row;
+}
+.spacedRow > :not(style):not(style) {
+    margin: 0;
+}
+.spacedRow > :not(style) ~ :not(style) {
+    margin-left: var(--_stack-gap);
+}

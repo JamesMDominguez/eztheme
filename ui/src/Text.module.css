@@ -1,0 +1,59 @@
+/* Text: MUI's Typography (MUI Material 5.18, MIT). Each variant reads the
+   theme's own type for it (--ez-type-<variant>-*, from ThemeTokens); the
+   fallbacks are MUI's default theme. */
+.root {
+    margin: 0;
+}
+
+.body1 { font-family: var(--ez-type-body1-family, "Roboto", "Helvetica", "Arial", sans-serif); font-weight: var(--ez-type-body1-weight, 400); font-size: var(--ez-type-body1-size, 1rem); line-height: var(--ez-type-body1-line, 1.5); letter-spacing: var(--ez-type-body1-tracking, inherit); }
+.body2 { font-family: var(--ez-type-body2-family, "Roboto", "Helvetica", "Arial", sans-serif); font-weight: var(--ez-type-body2-weight, 400); font-size: var(--ez-type-body2-size, 0.875rem); line-height: var(--ez-type-body2-line, 1.43); letter-spacing: var(--ez-type-body2-tracking, inherit); }
+.caption { font-family: var(--ez-type-caption-family, "Roboto", "Helvetica", "Arial", sans-serif); font-weight: var(--ez-type-caption-weight, 400); font-size: var(--ez-type-caption-size, 0.75rem); line-height: var(--ez-type-caption-line, 1.66); letter-spacing: var(--ez-type-caption-tracking, inherit); }
+.subtitle1 { font-family: var(--ez-type-subtitle1-family, "Roboto", "Helvetica", "Arial", sans-serif); font-weight: var(--ez-type-subtitle1-weight, 400); font-size: var(--ez-type-subtitle1-size, 1rem); line-height: var(--ez-type-subtitle1-line, 1.75); letter-spacing: var(--ez-type-subtitle1-tracking, inherit); }
+.subtitle2 { font-family: var(--ez-type-subtitle2-family, "Roboto", "Helvetica", "Arial", sans-serif); font-weight: var(--ez-type-subtitle2-weight, 500); font-size: var(--ez-type-subtitle2-size, 0.875rem); line-height: var(--ez-type-subtitle2-line, 1.57); letter-spacing: var(--ez-type-subtitle2-tracking, inherit); }
+.overline { font-family: var(--ez-type-overline-family, "Roboto", "Helvetica", "Arial", sans-serif); font-weight: var(--ez-type-overline-weight, 400); font-size: var(--ez-type-overline-size, 0.75rem); line-height: var(--ez-type-overline-line, 2.66); letter-spacing: var(--ez-type-overline-tracking, inherit); text-transform: var(--ez-type-overline-case, uppercase); }
+.h1 { font-family: var(--ez-type-h1-family, "Roboto", "Helvetica", "Arial", sans-serif); font-weight: var(--ez-type-h1-weight, 300); font-size: var(--ez-type-h1-size, 6rem); line-height: var(--ez-type-h1-line, 1.167); letter-spacing: var(--ez-type-h1-tracking, inherit); }
+.h2 { font-family: var(--ez-type-h2-family, "Roboto", "Helvetica", "Arial", sans-serif); font-weight: var(--ez-type-h2-weight, 300); font-size: var(--ez-type-h2-size, 3.75rem); line-height: var(--ez-type-h2-line, 1.2); letter-spacing: var(--ez-type-h2-tracking, inherit); }
+.h3 { font-family: var(--ez-type-h3-family, "Roboto", "Helvetica", "Arial", sans-serif); font-weight: var(--ez-type-h3-weight, 400); font-size: var(--ez-type-h3-size, 3rem); line-height: var(--ez-type-h3-line, 1.167); letter-spacing: var(--ez-type-h3-tracking, inherit); }
+.h4 { font-family: var(--ez-type-h4-family, "Roboto", "Helvetica", "Arial", sans-serif); font-weight: var(--ez-type-h4-weight, 400); font-size: var(--ez-type-h4-size, 2.125rem); line-height: var(--ez-type-h4-line, 1.235); letter-spacing: var(--ez-type-h4-tracking, inherit); }
+.h5 { font-family: var(--ez-type-h5-family, "Roboto", "Helvetica", "Arial", sans-serif); font-weight: var(--ez-type-h5-weight, 400); font-size: var(--ez-type-h5-size, 1.5rem); line-height: var(--ez-type-h5-line, 1.334); letter-spacing: var(--ez-type-h5-tracking, inherit); }
+.h6 { font-family: var(--ez-type-h6-family, "Roboto", "Helvetica", "Arial", sans-serif); font-weight: var(--ez-type-h6-weight, 500); font-size: var(--ez-type-h6-size, 1.25rem); line-height: var(--ez-type-h6-line, 1.6); letter-spacing: var(--ez-type-h6-tracking, inherit); }
+.inherit { font: inherit; }
+
+/* `type`: one of the app's M3 roles (form-core's TYPE) laid over the variant,
+   as `sx={{ ...TYPE.x }}` was. Only what the role sets; the variant keeps the rest. */
+.t-displayMedium { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+.t-displaySmall { font-size: 24px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
+.t-headlineSmall { font-size: 20px; line-height: 1.2; font-weight: 800; letter-spacing: -0.015em; }
+.t-titleLarge { font-size: 16px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
+.t-titleMedium { font-size: 15px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
+.t-titleSmall { font-size: 14px; line-height: 1.3; font-weight: 700; }
+.t-bodyMedium { font-size: 13px; line-height: 1.5; font-weight: 500; }
+.t-bodySmall { font-size: 12px; line-height: 1.5; font-weight: 500; }
+.t-labelLarge { font-size: 13px; line-height: 1.4; font-weight: 600; }
+.t-labelMedium { font-size: 12px; line-height: 1.35; font-weight: 600; }
+.t-labelSmall { font-size: 11px; line-height: 1.35; font-weight: 600; }
+.t-overline { font-size: 11px; line-height: 1.3; font-weight: 600; letter-spacing: 0.08em; }
+
+/* `tone`: the palette colour, as Typography's `color` prop set it. */
+.tone-default { color: var(--ez-text, rgba(0, 0, 0, 0.87)); }
+.tone-muted { color: var(--ez-text-muted, rgba(0, 0, 0, 0.6)); }
+.tone-disabled { color: var(--ez-text-disabled, rgba(0, 0, 0, 0.38)); }
+.tone-accent { color: var(--ez-accent); }
+.tone-danger { color: var(--ez-danger); }
+.tone-warning { color: var(--ez-warning); }
+.tone-success { color: var(--ez-success); }
+
+.left { text-align: left; }
+.center { text-align: center; }
+.right { text-align: right; }
+.justify { text-align: justify; }
+
+.noWrap {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gutterBottom {
+    margin-bottom: 0.35em;
+}

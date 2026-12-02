@@ -1,0 +1,158 @@
+/* Autocomplete: MUI's Autocomplete (MUI Material 5.18, MIT): the root that
+   wraps the TextField, the tags, the clear and open buttons, and the list in
+   a paper. The field's own classes (`ez-input-outlined`, `ez-input-element`)
+   are the kit TextField's, reached by their stable names; the sizes are the
+   outlined field's (9px padding, 6px small) that MUI's rules gave it. */
+.root {
+    --_ac-tag-margin: 3px;
+}
+.fullWidth { width: 100%; }
+.small { --_ac-tag-margin: 2px; }
+
+.root.focused .clearIndicator { visibility: visible; }
+/* Avoid the double tap issue on iOS. */
+@media (pointer: fine) {
+    .root:hover .clearIndicator { visibility: visible; }
+}
+
+.root .tag {
+    margin: var(--_ac-tag-margin);
+    max-width: calc(100% - 2 * var(--_ac-tag-margin));
+}
+
+.multiple .inputRoot { flex-wrap: wrap; }
+
+/* The outlined field: its padding leaves room for the buttons, which sit absolutely at its right. */
+.root :global(.ez-input-outlined) {
+    padding: 9px;
+}
+.root.hasPopupIcon :global(.ez-input-outlined),
+.root.hasClearIcon :global(.ez-input-outlined) {
+    padding-right: 39px;
+}
+.root.hasPopupIcon.hasClearIcon :global(.ez-input-outlined) {
+    padding-right: 65px;
+}
+.root.small :global(.ez-input-outlined) {
+    padding-top: 6px;
+    padding-bottom: 6px;
+    padding-left: 6px;
+}
+.root :global(.ez-input-outlined) .endAdornment {
+    right: 9px;
+}
+
+/* The <input>: it takes what the tags leave (at least 30px), and is hidden (not removed) while a tag has focus. */
+.root .input {
+    flex-grow: 1;
+    text-overflow: ellipsis;
+    opacity: 0;
+}
+.root.inputFocused .input {
+    opacity: 1;
+}
+.root .inputRoot .input {
+    width: 0;
+    min-width: 30px;
+}
+.root :global(.ez-input-outlined) .input {
+    padding: 7.5px 4px 7.5px 5px;
+}
+.root.small :global(.ez-input-outlined) .input {
+    padding: 2.5px 4px 2.5px 8px;
+}
+
+.endAdornment {
+    /* Absolute, so wrapping tags don't move it. */
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translate(0, -50%);
+}
+.endAdornment .clearIndicator {
+    margin-right: -2px;
+    padding: 4px;
+    visibility: hidden;
+}
+.endAdornment .popupIndicator {
+    padding: 2px;
+    margin-right: -2px;
+}
+.endAdornment .popupIndicatorOpen {
+    transform: rotate(180deg);
+}
+
+/* The list: Popper's layer, Paper, and the options. */
+.popper {
+    z-index: 1300;
+}
+.paper {
+    font-family: var(--ez-type-body1-family, "Roboto", "Helvetica", "Arial", sans-serif);
+    font-weight: var(--ez-type-body1-weight, 400);
+    font-size: var(--ez-type-body1-size, 1rem);
+    line-height: var(--ez-type-body1-line, 1.5);
+    letter-spacing: var(--ez-type-body1-tracking, inherit);
+    overflow: auto;
+}
+.noOptions {
+    color: var(--ez-text-muted, rgba(0, 0, 0, 0.6));
+    padding: 14px 16px;
+}
+.listbox {
+    list-style: none;
+    margin: 0;
+    padding: 8px 0;
+    max-height: 40vh;
+    overflow: auto;
+    position: relative;
+}
+.listbox .option {
+    min-height: 48px;
+    display: flex;
+    overflow: hidden;
+    justify-content: flex-start;
+    align-items: center;
+    cursor: pointer;
+    padding-top: 6px;
+    box-sizing: border-box;
+    outline: 0;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: 6px;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+@media (min-width: 600px) {
+    .listbox .option {
+        min-height: auto;
+    }
+}
+.listbox .option[data-focused] {
+    background-color: var(--ez-action-hover, rgba(0, 0, 0, 0.04));
+}
+/* Reset on touch devices. */
+@media (hover: none) {
+    .listbox .option[data-focused] {
+        background-color: transparent;
+    }
+}
+.listbox .option[aria-disabled="true"] {
+    opacity: var(--ez-action-disabled-opacity, 0.38);
+    pointer-events: none;
+}
+.listbox .option[data-focus-visible] {
+    background-color: var(--ez-action-focus, rgba(0, 0, 0, 0.12));
+}
+.listbox .option[aria-selected="true"] {
+    background-color: color-mix(in srgb, var(--ez-accent) var(--ez-action-selected-opacity, 8%), transparent);
+}
+.listbox .option[aria-selected="true"][data-focused] {
+    background-color: color-mix(in srgb, var(--ez-accent) var(--ez-action-selected-hover-opacity, 12%), transparent);
+}
+@media (hover: none) {
+    .listbox .option[aria-selected="true"][data-focused] {
+        background-color: var(--ez-action-selected, rgba(0, 0, 0, 0.08));
+    }
+}
+.listbox .option[aria-selected="true"][data-focus-visible] {
+    background-color: color-mix(in srgb, var(--ez-accent) var(--ez-action-selected-focus-opacity, 20%), transparent);
+}
