@@ -15,18 +15,25 @@ export interface SiteTheme {
     theme: string;
     /** Studio's light or dark; app themes carry their own. */
     scheme?: 'light' | 'dark';
+    /**
+     * The ground the Shell paints around the Sheet: ezInputs' shell ground for
+     * the same theme (SHELL_THEME_TOKENS.rootBg in form-core's themeRegistry),
+     * a clear step darker than the sheet. eztheme's --ez-surface-muted is the
+     * page background, too close to the sheet to hold it apart.
+     */
+    ground?: string;
 }
 
 export const SITE_THEMES: SiteTheme[] = [
-    { id: 'light', name: 'Light', theme: 'light' },
-    { id: 'dark', name: 'Dark', theme: 'dark' },
+    { id: 'light', name: 'Light', theme: 'light', ground: '#f0f2f5' },
+    { id: 'dark', name: 'Dark', theme: 'dark', ground: '#060a13' },
     { id: 'studio', name: 'Studio', theme: 'studio', scheme: 'light' },
     { id: 'studio-dark', name: 'Studio dark', theme: 'studio', scheme: 'dark' },
-    { id: 'corkboard', name: 'Corkboard', theme: 'corkboard' },
-    { id: 'blueprint', name: 'Blueprint', theme: 'blueprint' },
-    { id: 'synthwave-noir', name: 'Synthwave Noir', theme: 'synthwave-noir' },
-    { id: 'neo-brutalism', name: 'Neo-brutalism', theme: 'neo-brutalism' },
-    { id: 'green-earthy', name: 'Green Earthy', theme: 'green-earthy' },
+    { id: 'corkboard', name: 'Corkboard', theme: 'corkboard', ground: '#c49a6c' },
+    { id: 'blueprint', name: 'Blueprint', theme: 'blueprint', ground: '#173f70' },
+    { id: 'synthwave-noir', name: 'Synthwave Noir', theme: 'synthwave-noir', ground: '#090614' },
+    { id: 'neo-brutalism', name: 'Neo-brutalism', theme: 'neo-brutalism', ground: '#ffe66d' },
+    { id: 'green-earthy', name: 'Green Earthy', theme: 'green-earthy', ground: '#9fb04f' },
 ];
 
 export const DEFAULT_SITE_THEME = 'light';
@@ -54,6 +61,8 @@ export function applySiteTheme(id: string, el: HTMLElement = document.documentEl
     const tokens = buildKitTokens(input);
     for (const [k, v] of Object.entries(tokens)) el.style.setProperty(k, v);
     kitWritten.set(el, Object.keys(tokens));
+    if (s.ground) el.style.setProperty('--d-ground', s.ground);
+    else el.style.removeProperty('--d-ground');
     el.dataset.docsTheme = s.id;
     el.dataset.docsMode = mode;
     return tokens;

@@ -21,11 +21,14 @@ code, pre, kbd { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospac
    bar's contents and the page inside the sheet are the site's own. */
 html, body { height: 100%; }
 body { font-size: var(--ez-type-body-large, 15px); }
+/* The ground around the sheet: ezInputs' shell ground for the theme (siteThemes.ts). Text on it is
+   --ez-text, not muted: muted ink drops to 2.9:1 on Corkboard's brown. */
+.ez-shell { background-color: var(--d-ground, var(--ez-surface-muted)); }
 .d-brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; color: var(--ez-text); white-space: nowrap; }
 .d-brand b { font-family: var(--ez-font-heading, inherit); font-size: var(--ez-type-headline-small, 24px); font-weight: 600; letter-spacing: -.01em; }
-.d-brand span { color: var(--ez-text-muted); font-size: var(--ez-type-body-medium, 14px); }
+.d-brand span { color: var(--ez-text); font-size: var(--ez-type-body-medium, 14px); }
 .d-top-spacer { flex: 1; }
-.d-top-label { color: var(--ez-text-muted); font-size: var(--ez-type-body-medium, 14px); }
+.d-top-label { color: var(--ez-text); font-size: var(--ez-type-body-medium, 14px); }
 
 .d-sheet-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 8px; padding: var(--ez-page-pad-y, 34px) var(--ez-page-pad-x, 40px) 80px; }
 .d-sheet-grid.single { grid-template-columns: minmax(0, 1fr); }
