@@ -43,7 +43,13 @@
   },
   "peerDependencies": {
     "react": ">=18",
-    "react-dom": ">=18"
+    "react-dom": ">=18",
+    "shapemorph": "^0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "shapemorph": {
+      "optional": true
+    }
   },
   "license": "MIT",
   "author": "James Dominguez",
@@ -53,15 +59,16 @@
     "directory": "ui"
   },
   "devDependencies": {
+    "@material-design-icons/svg": "0.14.15",
     "@testing-library/react": "^16.2.0",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
     "jsdom": "^26.0.0",
     "react": "19.2.0",
     "react-dom": "19.2.0",
+    "shapemorph": "https://github.com/JamesMDominguez/shapemorph/releases/download/v0.1.0/shapemorph-0.1.0.tgz",
     "typescript": "^5",
-    "vitest": "^3.2.0",
-    "@material-design-icons/svg": "0.14.15"
+    "vitest": "^3.2.0"
   },
   "module": "dist/esm/index.js"
 }

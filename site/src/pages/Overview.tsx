@@ -4,6 +4,7 @@ import { Select } from '@ezinputs/ui/Select';
 import { MenuItem } from '@ezinputs/ui/Menu';
 import { Alert } from '@ezinputs/ui/Alert';
 import { Avatar } from '@ezinputs/ui/Avatar';
+import { ShapeBadge } from '@ezinputs/ui/ShapeBadge';
 import { Badge } from '@ezinputs/ui/Badge';
 import { Chip } from '@ezinputs/ui/Chip';
 import InboxRounded from '@ezinputs/ui/icons/InboxRounded';
@@ -71,6 +72,14 @@ function Art({ path }: { path: string }) {
                 <>
                     <Avatar>AR</Avatar>
                     <Avatar>JD</Avatar>
+                </>
+            );
+        case '/components/shape-badge':
+            return (
+                <>
+                    <ShapeBadge shape="cookie" size={40} fill="color-mix(in srgb, var(--ez-accent) 18%, transparent)" />
+                    <ShapeBadge shape="clover" size={40} fill="color-mix(in srgb, var(--ez-accent) 18%, transparent)" />
+                    <ShapeBadge shape="gem" size={40} fill="color-mix(in srgb, var(--ez-accent) 18%, transparent)" />
                 </>
             );
         case '/components/badge':

@@ -12,6 +12,7 @@ import MenuPage from './pages/MenuPage';
 import SwitchPage from './pages/SwitchPage';
 import AlertPage from './pages/AlertPage';
 import AvatarPage from './pages/AvatarPage';
+import ShapeBadgePage from './pages/ShapeBadgePage';
 import BadgePage from './pages/BadgePage';
 import CardPage from './pages/CardPage';
 import ChipPage from './pages/ChipPage';
@@ -70,6 +71,7 @@ export const ROUTES: Route[] = [
     { path: '/components/card', title: 'Card', group: 'Display', summary: 'One subject and its actions, on a surface.', Page: CardPage },
     { path: '/components/chip', title: 'Chip', group: 'Display', summary: 'A compact label, filter or tag.', Page: ChipPage },
     { path: '/components/list', title: 'List', group: 'Display', summary: 'Rows of text and icons, plain or pressable.', Page: ListPage },
+    { path: '/components/shape-badge', title: 'ShapeBadge', group: 'Display', summary: 'A glyph on one of the M3 Expressive shapes.', Page: ShapeBadgePage },
     { path: '/components/table', title: 'Table', group: 'Display', summary: 'Records in rows, fields in columns.', Page: TablePage },
     { path: '/layout/shell', title: 'Shell', group: 'Layout', summary: 'The Studio frame: bar, rail and sheet.', Page: ShellPage },
     { path: '/layout/nav-rail', title: 'NavRail', group: 'Layout', summary: 'The column of destinations down the left.', Page: NavRailPage },

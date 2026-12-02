@@ -362,6 +362,13 @@ listkit components take `className` / `style`. The class recipes are exported fr
 `rowStateClass`, `expressiveRowClass` (it carries the row state), `expressiveSectionClass`; and
 FilterFacets exports `filterPopoverPaperClass`. The object-shaped twins beside them are `@deprecated`.
 
+**ShapeBadge, HeroBurst** (`@ezinputs/ui/ShapeBadge`) — a glyph on one of Material 3 Expressive's
+shapes: `fill`, `size` (32), `shape` (cookie), `children`. `shapeForKey(key)` / `shapeForKeyAt(key, i)`
+pick a shape per record. Inside a link or button it morphs to its partner on hover and settles on the
+soft square when selected, in CSS (`d`); `data-ez-shape-still` on `<html>` holds it still. The outlines
+are tokens in `ShapeBadge.module.css`, written by `npx tsx scripts/generate-shape-tokens.mjs`. Needs
+`shapemorph`, the kit's one optional peer dependency (installed from its GitHub release).
+
 ### The M3 look
 
 The components draw MUI's look by default. Put `data-ez-look="m3"` on `<html>` (or `<body>`) and Button,
