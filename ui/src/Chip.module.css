@@ -152,3 +152,41 @@
 :where(.outlined) .label { padding-left: 11px; padding-right: 11px; }
 :where(.small) .label { padding-left: 8px; padding-right: 8px; }
 :where(.small.outlined) .label { padding-left: 7px; padding-right: 7px; }
+
+/* selected: a filter chip that's on. A tonal fill of its colour (the accent
+   for a plain chip) with the text ink on it, no outline, and the leading
+   check in that ink. Hover and keyboard focus lay the ink over the fill
+   (8%, 12%), so the tint stays. After the rules above, so it outranks them. */
+.root.selected {
+    --_c-sel: color-mix(in srgb, var(--_c-main, var(--ez-accent)) 18%, transparent);
+    background-color: var(--_c-sel);
+    color: var(--ez-text, rgba(0, 0, 0, 0.87));
+    border-color: transparent;
+}
+.clickable.selected:hover {
+    background-color: var(--_c-sel);
+    background-image: linear-gradient(color-mix(in srgb, currentColor 8%, transparent), color-mix(in srgb, currentColor 8%, transparent));
+}
+.clickable.selected:focus-visible {
+    background-color: var(--_c-sel);
+    background-image: linear-gradient(color-mix(in srgb, currentColor 12%, transparent), color-mix(in srgb, currentColor 12%, transparent));
+}
+.selected .iconInk { color: inherit; }
+
+/* ── The M3 look ── inside [data-ez-look="m3"] (on <html>, or any
+   container) chips take Material 3's shape: 8px corners, a 14px medium
+   label, an 18px icon, a 1px outline in the theme's outline colour when
+   outlined, and no shadow on press. */
+:where([data-ez-look="m3"]) .root {
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+:where([data-ez-look="m3"]) .small { font-size: 13px; }
+:where([data-ez-look="m3"]) .icon { font-size: 18px; margin-left: 8px; margin-right: -4px; }
+:where([data-ez-look="m3"]) .small .icon { font-size: 16px; margin-left: 6px; margin-right: -2px; }
+:where([data-ez-look="m3"]) .outlined:not(.colored) {
+    border: 1px solid var(--ez-outline, color-mix(in srgb, var(--ez-text, rgba(0, 0, 0, 0.87)) 32%, transparent));
+}
+:where([data-ez-look="m3"]) .outlined.selected { border-color: transparent; }
+:where([data-ez-look="m3"]) .clickable:active { box-shadow: none; }

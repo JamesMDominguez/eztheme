@@ -2,8 +2,12 @@
 /**
  * Switch: MUI's own default Switch (MUI Material 5.18, MIT) — the 58×38
  * track and thumb (40×24 at `size="small"`) on a round switch base holding a
- * transparent native checkbox, in the primary colour when on. Not the app's
- * M3 switch (form-react's M3Switch); this is the one MUI drew by default.
+ * transparent native checkbox, in the primary colour when on.
+ *
+ * Inside [data-ez-look="m3"] it is Material 3's switch instead, ezInputs'
+ * M3Switch: a 52×32 pill with an outline, the thumb a 16px dot that grows
+ * to 24px with a check mark when on, a state layer around it on hover.
+ * `size="small"` scales that whole drawing (0.78) rather than redrawing it.
  *
  * Classes: `ez-switch`,
  * `ez-switch-base` (with `ez-button-base`),
@@ -14,6 +18,7 @@
  */
 import * as React from 'react';
 import { ButtonBase } from './ButtonBase';
+import CheckRounded from './icons/CheckRounded';
 import { cx } from './cx';
 import styles from './Switch.module.css';
 
@@ -73,7 +78,9 @@ export const Switch = React.forwardRef<HTMLSpanElement, SwitchProps>(function Sw
                     onChange={handleChange}
                     {...inputProps}
                 />
-                <span className={cx('ez-switch-thumb', styles.thumb)} />
+                <span className={cx('ez-switch-thumb', styles.thumb)}>
+                    {checked && <CheckRounded className={styles.check} aria-hidden="true" />}
+                </span>
             </ButtonBase>
             <span className={cx('ez-switch-track', styles.track)} />
         </span>

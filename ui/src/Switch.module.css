@@ -107,3 +107,103 @@
 .disabled + .track {
     opacity: var(--ez-switch-track-disabled-opacity, 0.12);
 }
+
+/* The check mark is only drawn by the M3 look. */
+.check { display: none; }
+
+/* ── The M3 look ── ezInputs' M3Switch. Inside [data-ez-look="m3"]
+   (on <html>, or any container) the switch is Material 3's: a 52×32 pill
+   with a 2px outline, the thumb a 16px dot in the outline colour that grows
+   to 24px and turns white with a check mark when on, over the on colour.
+   A 40px state layer rings the thumb on hover and keyboard focus; no
+   ripple. `size="small"` scales the same drawing. The ink is the theme's
+   text colour (a slate without one). Written `.root .base` so
+   they outrank the defaults above. */
+:where([data-ez-look="m3"]) .root {
+    --_ink: var(--ez-text, rgb(15, 23, 42));
+    width: 52px;
+    height: 32px;
+    padding: 0;
+    overflow: visible;
+}
+:where([data-ez-look="m3"]) .root.small {
+    width: 52px;
+    height: 32px;
+    padding: 0;
+    transform: scale(0.78);
+    transform-origin: center;
+}
+:where([data-ez-look="m3"]) .root .base {
+    top: 8px;
+    left: 8px;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: color-mix(in srgb, var(--_ink) 50%, transparent);
+    transition: transform 160ms cubic-bezier(0.4, 0, 0.2, 1), width 160ms ease, height 160ms ease;
+}
+:where([data-ez-look="m3"]) .root .base:hover { background-color: transparent; }
+:where([data-ez-look="m3"]) .root .base > :not(.input, .thumb) { display: none; }
+:where([data-ez-look="m3"]) .root .base::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    background-color: transparent;
+    transition: background-color 120ms ease;
+}
+:where([data-ez-look="m3"]) .root .base:hover::before { background-color: color-mix(in srgb, var(--_ink) 8%, transparent); }
+:where([data-ez-look="m3"]) .root .base:has(> .input:focus-visible)::before,
+:where([data-ez-look="m3"]) .root .base.checked:hover::before { background-color: color-mix(in srgb, var(--_on) 12%, transparent); }
+:where([data-ez-look="m3"]) .root .base.checked {
+    transform: translate(16px, -4px);
+    width: 24px;
+    height: 24px;
+    color: rgb(255, 255, 255);
+}
+:where([data-ez-look="m3"]) .root .base.disabled { color: color-mix(in srgb, var(--_ink) 38%, transparent); }
+:where([data-ez-look="m3"]) .root .base.checked.disabled { color: var(--ez-surface, rgb(255, 255, 255)); }
+:where([data-ez-look="m3"]) .root .thumb {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: none;
+    transition: background-color 160ms ease;
+}
+:where([data-ez-look="m3"]) .root .check {
+    display: block;
+    font-size: 16px;
+    color: var(--_on);
+}
+:where([data-ez-look="m3"]) .root .disabled .check { color: color-mix(in srgb, var(--_ink) 38%, transparent); }
+:where([data-ez-look="m3"]) .root .track {
+    border-radius: 16px;
+    box-sizing: border-box;
+    border: 2px solid color-mix(in srgb, var(--_ink) 50%, transparent);
+    background-color: color-mix(in srgb, var(--_ink) 8%, transparent);
+    opacity: 1;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+:where([data-ez-look="m3"]) .root .checked + .track {
+    background-color: var(--_on);
+    border-color: var(--_on);
+    opacity: 1;
+}
+:where([data-ez-look="m3"]) .root .disabled + .track {
+    background-color: color-mix(in srgb, var(--_ink) 12%, transparent);
+    border-color: transparent;
+    opacity: 1;
+}
+:where([data-ez-look="m3"]) .root .checked.disabled + .track {
+    background-color: color-mix(in srgb, var(--_ink) 12%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+    :where([data-ez-look="m3"]) .root .base,
+    :where([data-ez-look="m3"]) .root .thumb,
+    :where([data-ez-look="m3"]) .root .track { transition: none; }
+}

@@ -85,7 +85,7 @@ a state is two (`.contained:hover`). Adding a kit stylesheet means adding it to 
 | Text | `.ez-text`, `.ez-text-<variant>` |
 | Anything on ButtonBase (Button, IconButton, a clickable Chip, MenuItem) | `.ez-button-base` |
 | Button, IconButton | `.ez-button`, `.ez-button-<variant>`, `.ez-button-start-icon`, `.ez-button-end-icon`, `.ez-icon-button` |
-| Chip | `.ez-chip`, `.ez-chip-label`, `.ez-chip-icon`, `.ez-chip-delete-icon` |
+| Chip | `.ez-chip`, `.ez-chip-selected`, `.ez-chip-label`, `.ez-chip-icon`, `.ez-chip-delete-icon` |
 | A dialog's or menu's paper | `.ez-paper` |
 | Dialog | `.ez-dialog`, `.ez-dialog-paper`, `.ez-dialog-paper-fullscreen`, `.ez-dialog-title`, `.ez-dialog-content`, `.ez-dialog-actions` |
 | Menu | `.ez-menu`, `.ez-menu-paper`, `.ez-menu-list`, `.ez-menu-item`, `.ez-menu-divider` |
@@ -122,7 +122,8 @@ start / end, `disabled`, `href`. Centred ripple. Wrap an icon from `@ezinputs/ui
 **Chip** — `label`, `size`, `variant` filled / outlined, `color` default / primary / secondary / error /
 warning / info / success, `icon` (gets the chip's icon class and grey unless it has a colour),
 `onClick` (clickable: a role=button div with the ripple), `onDelete` (the cancel icon, Backspace /
-Delete), `deleteIcon`, `disabled`.
+Delete), `deleteIcon`, `disabled`, `selected` (a filter chip: with `onClick` it sets `aria-pressed`,
+and when true shows a leading check and a tonal fill).
 
 **Dialog** — `open`, `onClose(event, 'backdropClick' | 'escapeKeyDown')`, `maxWidth` xs / sm (default)
 / md / lg / xl / false, `fullWidth`, `fullScreen`, `paperClassName`, `paperStyle`, `paperProps`,
@@ -232,7 +233,7 @@ actions.
 **Checkbox** also takes `icon` / `checkedIcon`, drawn in place of the box; the call site's icon class
 sizes it.
 
-**Switch** (`@ezinputs/ui/Switch`) — the plain switch, not form-react's M3Switch: `checked` /
+**Switch** (`@ezinputs/ui/Switch`) — MUI's switch, or form-react's M3Switch in the M3 look: `checked` /
 `defaultChecked`, `onChange(event, checked)`, `disabled`, `size` small / medium, `name`, `value`,
 `inputProps`, `inputRef`, `className` / `style` on the root. Classes `ez-switch`, `ez-switch-base`,
 `ez-checked`, `ez-disabled`, `ez-switch-thumb`, `ez-switch-track`. To recolour the checked state, set
@@ -372,10 +373,10 @@ are tokens in `ShapeBadge.module.css`, written by `npx tsx scripts/generate-shap
 ### The M3 look
 
 The components draw MUI's look by default. Put `data-ez-look="m3"` on `<html>` (or `<body>`) and Button,
-Dialog, TextField / Select fields and the Menu / Select dropdown take ezInputs' Material 3 look instead: 40px pill buttons with
+Dialog, TextField / Select fields, the Menu / Select dropdown, Switch and Chip take ezInputs' Material 3 look instead: 40px pill buttons with
 sentence-case labels and state layers, 28px dialog corners with one soft shadow and 28px insets, 44px fields with 12px corners and a soft
-focus ring, and a
-12px dropdown with a hairline and rounded rows. Dialogs and menus are portalled to `<body>`, so the
+focus ring, a
+12px dropdown with a hairline and rounded rows, a 52×32 switch whose thumb grows and takes a check when on, and 8px-cornered chips. Dialogs and menus are portalled to `<body>`, so the
 attribute has to sit there or above. Every rule is under `:where([data-ez-look="m3"])`, so an app that
 doesn't set it sees no change.
 

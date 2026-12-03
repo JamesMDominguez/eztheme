@@ -53,7 +53,7 @@ const [on, setOn] = React.useState(${v.checked ? 'true' : 'false'});
             </Section>
 
             <Section title="States">
-                <p>Off, on, and each disabled. Hover a live switch for its state layer; Tab to it for the focus ripple; Space toggles it.</p>
+                <p>Off, on, and each disabled. Hover a live switch for its state layer; Tab to it and the layer stays; Space toggles it.</p>
                 <States
                     items={[
                         { label: 'off', node: <Switch inputProps={{ 'aria-label': 'Off' }} /> },
@@ -64,6 +64,14 @@ const [on, setOn] = React.useState(${v.checked ? 'true' : 'false'});
                         { label: 'small, on', node: <Switch size="small" defaultChecked inputProps={{ 'aria-label': 'Small, on' }} /> },
                     ]}
                 />
+            </Section>
+
+            <Section title="The M3 look">
+                <p>
+                    These docs set <code>data-ez-look="m3"</code> on <code>&lt;html&gt;</code>, so the switches here are ezInputs' Material 3 switch: a 52×32 track with an
+                    outline, and a thumb that grows from a 16px dot to 24px with a check when it's on. <code>size="small"</code> scales that same drawing down rather than
+                    drawing a different switch. Without the attribute the kit draws MUI's switch: a thin 34×14 track under a 20px thumb.
+                </p>
             </Section>
 
             <Section title="With a label">
@@ -146,7 +154,7 @@ const [on, setOn] = React.useState(${v.checked ? 'true' : 'false'});
                         { name: 'defaultChecked', type: 'boolean', description: 'The starting state, when the switch holds it.' },
                         { name: 'onChange', type: '(event, checked: boolean) => void', description: 'Called on each flip.' },
                         { name: 'disabled', type: 'boolean', default: 'false', description: 'Greys it out and stops changes.' },
-                        { name: 'size', type: "'small' | 'medium'", default: "'medium'", description: 'Small is for dense rows.' },
+                        { name: 'size', type: "'small' | 'medium'", default: "'medium'", description: 'Small is for dense rows. In the M3 look it scales the same switch down (0.78).' },
                         { name: 'name, value', type: 'string', description: 'For a native form post.' },
                         { name: 'inputProps', type: 'InputHTMLAttributes', description: 'Attributes on the checkbox input: aria-label, id, data-*.' },
                         { name: 'inputRef', type: 'Ref<HTMLInputElement>', description: 'A ref to the input.' },
@@ -160,7 +168,7 @@ const [on, setOn] = React.useState(${v.checked ? 'true' : 'false'});
                     rows={[
                         ['ez-switch', 'The root.'],
                         ['ez-switch-base', 'The part that moves; gets ez-checked and ez-disabled.'],
-                        ['ez-switch-thumb, ez-switch-track', 'The knob and the track.'],
+                        ['ez-switch-thumb, ez-switch-track', 'The knob (with the check, when on) and the track.'],
                     ]}
                 />
             </Section>

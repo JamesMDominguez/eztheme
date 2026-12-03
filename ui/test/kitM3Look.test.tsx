@@ -11,6 +11,8 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { Button } from '@ezinputs/ui/Button';
 import { Dialog, DialogHead, DialogContent } from '@ezinputs/ui/Dialog';
 import { NavRail, NavRailItem } from '@ezinputs/ui/NavRail';
+import { Switch } from '@ezinputs/ui/Switch';
+import { Chip } from '@ezinputs/ui/Chip';
 
 // Split a selector list on its top-level commas, not those inside :is() or :where().
 const parts = (sel: string) => {
@@ -62,8 +64,41 @@ describe('DialogHead', () => {
     });
 });
 
+describe('Switch', () => {
+    it('draws the check in the thumb only when on (the M3 look shows it)', () => {
+        const { container, rerender } = render(<Switch checked={false} onChange={() => undefined} inputProps={{ 'aria-label': 'Alerts' }} />);
+        expect(container.querySelector('.ez-switch-thumb svg')).toBeNull();
+        rerender(<Switch checked onChange={() => undefined} inputProps={{ 'aria-label': 'Alerts' }} />);
+        expect(container.querySelector('.ez-switch-thumb svg')).toBeTruthy();
+        expect((screen.getByRole('checkbox', { name: 'Alerts' }) as HTMLInputElement).checked).toBe(true);
+    });
+});
+
+describe('Chip selected (a filter chip)', () => {
+    it('is a toggle: aria-pressed follows selected, and a check leads when on', () => {
+        const onClick = vi.fn();
+        const { rerender } = render(<Chip label="In progress" selected={false} onClick={onClick} icon={<span data-testid="own" />} />);
+        const chip = screen.getByRole('button', { name: 'In progress' });
+        expect(chip.getAttribute('aria-pressed')).toBe('false');
+        expect(screen.getByTestId('own')).toBeTruthy();
+        expect(chip.className).not.toMatch(/ez-chip-selected/);
+        fireEvent.click(chip);
+        expect(onClick).toHaveBeenCalledTimes(1);
+        rerender(<Chip label="In progress" selected onClick={onClick} icon={<span data-testid="own" />} />);
+        expect(chip.getAttribute('aria-pressed')).toBe('true');
+        expect(chip.className).toMatch(/ez-chip-selected/);
+        expect(screen.queryByTestId('own')).toBeNull();
+        expect(chip.querySelector('svg.ez-chip-icon')).toBeTruthy();
+    });
+
+    it('stays a plain chip without selected', () => {
+        render(<Chip label="Draft" onClick={() => undefined} />);
+        expect(screen.getByRole('button', { name: 'Draft' }).hasAttribute('aria-pressed')).toBe(false);
+    });
+});
+
 describe('the M3 rules are opt-in', () => {
-    it.each(['Button.module.css', 'Dialog.module.css', 'Menu.module.css', 'Input.module.css'])('%s scopes its M3 rules to [data-ez-look="m3"]', (file) => {
+    it.each(['Button.module.css', 'Dialog.module.css', 'Menu.module.css', 'Input.module.css', 'Switch.module.css', 'Chip.module.css', 'ControlLabel.module.css'])('%s scopes its M3 rules to [data-ez-look="m3"]', (file) => {
         const src = css(file);
         expect(src).toContain(':where([data-ez-look="m3"])');
         // Every rule after the M3 marker is scoped, so the default look is untouched.

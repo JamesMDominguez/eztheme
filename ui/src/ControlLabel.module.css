@@ -35,3 +35,12 @@
     border: 0;
     vertical-align: top;
 }
+
+/* ── The M3 look ── inside [data-ez-look="m3"] the Switch has no padding
+   round its track (MUI's has 12px, which the -11px margin above cancels),
+   so a label with a switch sits flush with its column and keeps 12px
+   between the switch and its text. */
+:where([data-ez-look="m3"]) .root:has(> :global(.ez-switch)) {
+    margin-left: 0;
+    gap: 12px;
+}

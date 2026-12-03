@@ -4,12 +4,19 @@
  * `onClick` (a ButtonBase with the ripple, as a div with role="button"),
  * deletable when given `onDelete` (the cancel icon, Backspace / Delete).
  *
- * Classes: `ez-chip`, `ez-chip-label`, `ez-chip-icon`, `ez-chip-delete-icon`.
+ * A filter chip: give a clickable chip `selected` (true or false). It reads
+ * as a toggle (`aria-pressed`), and when selected takes a tonal fill and a
+ * leading check mark in place of its icon. Inside [data-ez-look="m3"] chips
+ * take Material 3's shape: 32px, 8px corners, a 1px outline when outlined.
+ *
+ * Classes: `ez-chip`, `ez-chip-selected`, `ez-chip-label`, `ez-chip-icon`,
+ * `ez-chip-delete-icon`.
  * MUI → kit: same props, minus `sx` (use className).
  */
 import * as React from 'react';
 import { ButtonBase } from './ButtonBase';
 import CancelIcon from './icons/Cancel';
+import CheckRounded from './icons/CheckRounded';
 import { cx } from './cx';
 import styles from './Chip.module.css';
 
@@ -26,6 +33,8 @@ export interface ChipProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'c
     onDelete?: (event: React.SyntheticEvent) => void;
     deleteIcon?: React.ReactElement<any>;
     disabled?: boolean;
+    /** A filter chip's state: true shows the check and the tonal fill. Leave it out for a plain chip. */
+    selected?: boolean;
     [dataOrAria: `data-${string}` | `aria-${string}`]: any;
 }
 
@@ -42,6 +51,7 @@ export const Chip = React.forwardRef<HTMLDivElement, ChipProps>(function Chip(pr
         onDelete,
         deleteIcon,
         disabled = false,
+        selected,
         className,
         onKeyDown,
         onKeyUp,
@@ -74,12 +84,14 @@ export const Chip = React.forwardRef<HTMLDivElement, ChipProps>(function Chip(pr
         clickable && styles.clickable,
         onDelete && styles.deletable,
         disabled && styles.disabled,
+        selected && cx('ez-chip-selected', styles.selected),
         className,
     );
 
-    const iconEl = icon && React.isValidElement(icon)
-        ? React.cloneElement(icon as React.ReactElement<any>, {
-            className: cx('ez-chip-icon', styles.icon, ((icon.props as any).color || color) === color && styles.iconInk, (icon.props as any).className),
+    const leading = selected ? <CheckRounded /> : icon;
+    const iconEl = leading && React.isValidElement(leading)
+        ? React.cloneElement(leading as React.ReactElement<any>, {
+            className: cx('ez-chip-icon', styles.icon, ((leading.props as any).color || color) === color && styles.iconInk, (leading.props as any).className),
         })
         : null;
     const handleDeleteClick = (event: React.MouseEvent) => {
@@ -112,6 +124,7 @@ export const Chip = React.forwardRef<HTMLDivElement, ChipProps>(function Chip(pr
                 onKeyDown={handleKeyDown}
                 onKeyUp={handleKeyUp}
                 tabIndex={tabIndex}
+                {...(clickable && selected !== undefined ? { 'aria-pressed': selected } : {})}
                 {...(other as Record<string, unknown>)}
             >
                 {content}

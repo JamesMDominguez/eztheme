@@ -17,9 +17,8 @@ function Filters() {
                     <Chip
                         key={s}
                         label={s}
-                        color={active ? 'primary' : 'default'}
-                        variant={active ? 'filled' : 'outlined'}
-                        aria-pressed={active}
+                        variant="outlined"
+                        selected={active}
                         onClick={() => setOn((list) => (active ? list.filter((x) => x !== s) : [...list, s]))}
                     />
                 );
@@ -95,10 +94,11 @@ export default function ChipPage() {
                 />
             </Section>
 
-            <Section title="Pressable">
+            <Section title="Filter chips">
                 <p>
-                    With <code>onClick</code> the chip is a button: it takes focus, ripples, and Enter or Space presses it. For a filter, say whether it is on with{' '}
-                    <code>aria-pressed</code>, and show it with the colour.
+                    With <code>onClick</code> the chip is a button: it takes focus, ripples, and Enter or Space presses it. For a filter, give it{' '}
+                    <code>selected</code> as well. The chip then reads as a toggle (<code>aria-pressed</code>), and when it's on it takes a tonal fill with a check
+                    before the label.
                 </p>
                 <Example
                     code={`const [on, setOn] = React.useState(['Pending']);
@@ -109,9 +109,8 @@ export default function ChipPage() {
         <Chip
             key={s}
             label={s}
-            color={active ? 'primary' : 'default'}
-            variant={active ? 'filled' : 'outlined'}
-            aria-pressed={active}
+            variant="outlined"
+            selected={active}
             onClick={() => toggle(s)}
         />
     );
@@ -119,6 +118,13 @@ export default function ChipPage() {
                 >
                     <Filters />
                 </Example>
+            </Section>
+
+            <Section title="The M3 look">
+                <p>
+                    These docs set <code>data-ez-look="m3"</code> on <code>&lt;html&gt;</code>, so the chips here have Material 3's shape: 8px corners, a 14px label and a
+                    1px outline. Without the attribute the kit draws MUI's chips: fully round, 13px. A selected chip has the tonal fill and the check in both looks.
+                </p>
             </Section>
 
             <Section title="Removable">
@@ -191,6 +197,7 @@ export default function ChipPage() {
                         { name: 'onDelete', type: '(event) => void', description: 'Shows the cross; also called on Backspace and Delete.' },
                         { name: 'deleteIcon', type: 'ReactElement', description: 'Replaces the cross.' },
                         { name: 'disabled', type: 'boolean', default: 'false', description: 'Greys it out and stops presses.' },
+                        { name: 'selected', type: 'boolean', description: "A filter chip's state, with onClick: sets aria-pressed; true shows the check and the tonal fill. Leave it out for a plain chip." },
                         { name: 'className, style', type: 'string, CSSProperties', description: 'On the root.' },
                     ]}
                 />
@@ -200,8 +207,9 @@ export default function ChipPage() {
                 <ClassTable
                     rows={[
                         ['ez-chip', 'The root.'],
+                        ['ez-chip-selected', 'A selected filter chip.'],
                         ['ez-chip-label', 'The text.'],
-                        ['ez-chip-icon', 'The leading icon.'],
+                        ['ez-chip-icon', 'The leading icon, or the check when selected.'],
                         ['ez-chip-delete-icon', 'The cross.'],
                     ]}
                 />
