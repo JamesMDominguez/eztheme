@@ -1,0 +1,84 @@
+/* The top bar for apps whose shell is plain HTML (Chess Coach, Photo Studio),
+   as ezinputs.com's admin bar measures (Dec 2026): 64px tall, the name at
+   22px, a 48px search pill on the surface-container tone, and bare 40px round
+   icon buttons holding 20px icons, 4px apart. Plain classes, not a CSS Module,
+   so an app's own markup can wear them:
+
+     <header class="ez-app-bar">
+       <div class="ez-app-bar-brand"><img class="ez-app-bar-logo" src="logo.svg" alt="">Name</div>
+       <label class="ez-app-bar-search">…<input class="ez-app-bar-input" type="search"></label>
+       <div class="ez-app-bar-actions"><button class="ez-app-bar-action">…</button></div>
+     </header>
+
+   Import it once: `import '@ezinputs/ui/appBar.css'`. The height is
+   --ez-bar-height (the theme sets 64px), which the NavRail also reads. In the
+   ez-kit layer like the components, so an app rule can still adjust it. */
+@layer ez-reset, ez-kit;
+@layer ez-kit {
+    .ez-app-bar {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        height: var(--ez-bar-height, 64px);
+        min-width: 0;
+        padding: 0 20px 0 28px;
+    }
+    .ez-app-bar-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 22px;
+        font-weight: 400;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        color: var(--ez-text, rgba(0, 0, 0, 0.87));
+    }
+    .ez-app-bar-logo { display: block; width: 34px; height: 34px; }
+
+    .ez-app-bar-search {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        height: 48px;
+        padding: 0 16px;
+        border-radius: var(--ez-corner-full, 999px);
+        background: var(--md-sys-color-surface-container, var(--ez-surface-container, rgba(0, 0, 0, 0.04)));
+        color: var(--ez-text, rgba(0, 0, 0, 0.87));
+    }
+    .ez-app-bar-search svg { width: 20px; height: 20px; flex: none; }
+    .ez-app-bar-search input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: none;
+        background: transparent;
+        color: var(--ez-text, rgba(0, 0, 0, 0.87));
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.4;
+    }
+
+    .ez-app-bar-actions { display: flex; align-items: center; gap: 4px; }
+    .ez-app-bar-action {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: 0;
+        border-radius: var(--ez-corner-full, 999px);
+        background: transparent;
+        color: color-mix(in srgb, var(--ez-text, rgb(15, 23, 42)) 70%, transparent);
+        cursor: pointer;
+        transition: background-color 150ms linear;
+    }
+    .ez-app-bar-action svg { width: 20px; height: 20px; }
+    .ez-app-bar-action:hover { background-color: color-mix(in srgb, currentColor 8%, transparent); }
+    .ez-app-bar-action:active { background-color: color-mix(in srgb, currentColor 12%, transparent); transition: none; }
+    .ez-app-bar-action:focus-visible { outline: 2px solid var(--ez-accent, rgb(37, 99, 235)); outline-offset: 2px; }
+    .ez-app-bar-action:disabled { opacity: 0.38; cursor: default; background: transparent; }
+}

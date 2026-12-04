@@ -49,3 +49,18 @@ describe('NavRail sizes', () => {
         expect(css).toMatch(/\.selected \.icon \{ color: var\(--ez-accent-ink/);
     });
 });
+
+describe('appBar.css', () => {
+    const css = fs.readFileSync(path.join(root, 'src/appBar.css'), 'utf8');
+    it('is ezInputs\' bar: 64px, a 48px search, bare 40px actions with 20px icons', () => {
+        expect(css).toMatch(/\.ez-app-bar \{[^}]*height: var\(--ez-bar-height, 64px\);/);
+        expect(css).toMatch(/\.ez-app-bar-search \{[^}]*height: 48px;/);
+        expect(css).toMatch(/\.ez-app-bar-action \{[^}]*width: 40px;[^}]*height: 40px;/);
+        expect(css).toMatch(/\.ez-app-bar-action svg \{ width: 20px; height: 20px; \}/);
+        expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+    });
+    it('sits in the kit layer, and the theme sets the bar height', () => {
+        expect(css).toContain('@layer ez-kit {');
+        expect(fs.readFileSync(path.join(root, 'src/themes/ezinputs.brand.css'), 'utf8')).toContain('--ez-bar-height: 64px;');
+    });
+});

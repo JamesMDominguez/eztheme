@@ -21,6 +21,8 @@ import TablePage from './pages/TablePage';
 import ShellPage from './pages/ShellPage';
 import NavRailPage from './pages/NavRailPage';
 import SheetPage from './pages/SheetPage';
+import AppBarPage from './pages/AppBarPage';
+import OtherAppsPage from './pages/OtherAppsPage';
 import HomeRounded from '@ezinputs/ui/icons/HomeRounded';
 import PaletteRounded from '@ezinputs/ui/icons/PaletteRounded';
 import PlayArrowRounded from '@ezinputs/ui/icons/PlayArrowRounded';
@@ -58,6 +60,7 @@ export const RAIL: Array<{ group: Group; Icon: React.ComponentType }> = [
 
 export const ROUTES: Route[] = [
     { path: '/', title: 'Overview', group: 'Start', summary: 'What the kit is and how to install it.', Page: Overview },
+    { path: '/other-apps', title: 'Other apps', group: 'Start', summary: "ezInputs' look in an app outside ezInputs.", Page: OtherAppsPage },
     { path: '/foundations/colour', title: 'Colour', group: 'Foundations', summary: 'The colour roles, as tokens, in the current theme.', Page: Colour },
     { path: '/foundations/typography', title: 'Typography', group: 'Foundations', summary: 'The type scale and the tokens behind it.', Page: Typography },
     { path: '/components/button', title: 'Button', group: 'Actions', summary: 'Text, outlined and contained actions.', Page: ButtonPage },
@@ -75,6 +78,7 @@ export const ROUTES: Route[] = [
     { path: '/components/table', title: 'Table', group: 'Display', summary: 'Records in rows, fields in columns.', Page: TablePage },
     { path: '/layout/shell', title: 'Shell', group: 'Layout', summary: 'The Studio frame: bar, rail and sheet.', Page: ShellPage },
     { path: '/layout/nav-rail', title: 'NavRail', group: 'Layout', summary: 'The column of destinations down the left.', Page: NavRailPage },
+    { path: '/layout/app-bar', title: 'App bar', group: 'Layout', summary: "ezInputs' top bar, as classes for plain HTML.", Page: AppBarPage },
     { path: '/layout/sheet', title: 'Sheet', group: 'Layout', summary: 'The rounded page surface that scrolls.', Page: SheetPage },
 ];
 

@@ -47,6 +47,7 @@
   --serif: "Newsreader Variable", "Newsreader", Georgia, serif;
   --ez-font-family: var(--sans);
   --ez-sheet-bg: var(--sheet);
+  --ez-bar-height: 64px;   /* ezinputs.com's top bar; appBar.css and the NavRail read it */
 
   /* The kit variables with no value in the theme blocks: built on the
      Material 3 roles, so light and dark both follow. Without them the kit

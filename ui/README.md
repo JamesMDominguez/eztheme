@@ -392,6 +392,15 @@ bundles the fonts), and every kit variable the theme blocks leave unset. Load it
 `data-eztheme="light|dark"` and `data-ez-look="m3"` on `<html>`. `scripts/build-theme.mjs` builds it from
 `dist/themes.css` and `src/themes/ezinputs.brand.css`, so a theme change reaches it on the next release.
 
+### ezInputs' top bar, for plain-HTML shells
+
+`@ezinputs/ui/appBar.css` is ezinputs.com's admin bar as plain classes an app's own markup wears:
+`ez-app-bar` (64px, `--ez-bar-height`, which the theme sets and the NavRail reads), `ez-app-bar-brand` with
+`ez-app-bar-logo` (22px name, 34px logo), `ez-app-bar-search` with `ez-app-bar-input` (a 48px pill on the
+surface-container tone, 13px/500 text), and `ez-app-bar-actions` holding `ez-app-bar-action` buttons (bare
+40px circles, 20px icons at the text colour's 70%, 4px apart). In the ez-kit layer, so an app's unlayered
+element rules (`button { color: inherit }`) beat it: skip `[class*="ez-"]` in them.
+
 ## Icons
 
 `src/icons/` holds the app's Material icons (Google, Apache-2.0), one file each:

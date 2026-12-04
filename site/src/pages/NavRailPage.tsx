@@ -145,7 +145,7 @@ export default function NavRailPage() {
                     rows={[
                         { name: 'NavRail align', type: "'center' | 'start'", default: "'center'", description: 'Centre the items on the window, or stack them from the top.' },
                         { name: 'NavRail aria-label', type: 'string', description: 'Names the navigation for screen readers.' },
-                        { name: 'NavRailItem icon', type: 'ReactNode', description: 'The icon, 24px.' },
+                        { name: 'NavRailItem icon', type: 'ReactNode', description: "The icon, 24px: the kit's filled or Rounded Material icons at their default size, as ezInputs does." },
                         { name: 'NavRailItem label', type: 'ReactNode', description: 'The short name under it.' },
                         { name: 'NavRailItem selected', type: 'boolean', default: 'false', description: 'The open destination; sets aria-current="page".' },
                         { name: 'NavRailItem href, target, rel', type: 'string', description: 'Makes the item a link.' },
@@ -154,8 +154,9 @@ export default function NavRailPage() {
                     ]}
                 />
                 <p className="d-muted" style={{ marginTop: 12 }}>
-                    Tokens: <code>--ez-rail-indicator-width</code> and <code>-height</code> (the 56 × 32 pill), <code>--ez-rail-label-size</code>, and{' '}
-                    <code>--ez-sheet-bg</code> for the open tab.
+                    Sizes are ezInputs' rail as measured: a 24px icon in a 32px slot over an 11px/600 label, 4px above and below (a 58px item), muted
+                    until open; the open item is 700 with its icon in <code>--ez-accent-ink</code>. Tokens: <code>--ez-rail-indicator-width</code> and{' '}
+                    <code>-height</code> (the 56 × 32 pill), <code>--ez-rail-label-size</code> (11px), and <code>--ez-sheet-bg</code> for the open tab.
                 </p>
             </Section>
 
