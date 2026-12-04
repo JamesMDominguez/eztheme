@@ -1,0 +1,90 @@
+/* What ezinputs.com draws on top of eztheme's Light and Dark app themes,
+   measured from its admin Home (Dec 2026): the brand's gold accent, the
+   Studio layout's surfaces (a grey shell, a white sheet, grey panels holding
+   white rows), Inter for text and Newsreader for headings. Then the kit
+   variables the theme files don't set, so an app needs nothing of its own.
+
+   scripts/build-theme.mjs puts this after the two theme blocks it copies from
+   ../dist/themes.css; the result is dist/themes/ezinputs.css, imported as
+   `@ezinputs/ui/themes/ezinputs.css`. Pick light or dark with
+   <html data-eztheme="light|dark">. The fonts are named, not shipped: an app
+   bundles them (@fontsource-variable/inter and /newsreader). */
+:root[data-eztheme="light"] {
+  --ez-accent: #c18b2f;
+  --ez-accent-soft: #c18b2f1f;
+  --ez-accent-ink: #825e1f;
+  --ez-on-accent: #0f172a;
+  --md-sys-color-primary: #c18b2f;
+  --md-sys-color-on-primary: #0f172a;
+  --md-sys-color-primary-container: #c18b2f2e;
+  --md-sys-color-on-primary-container: #7a5516;
+  --md-sys-color-secondary-container: #c18b2f1f;
+  --md-sys-color-on-secondary-container: #7a5516;
+  /* Studio's short names (eztheme studio.css), set directly. */
+  --bg: #f0f2f5;
+  --sheet: #ffffff;
+  --card: #f0f2f5;
+  --row: #ffffff;
+}
+:root[data-eztheme="dark"] {
+  --ez-accent: #d6a54f;
+  --ez-accent-soft: #d6a54f1f;
+  --ez-accent-ink: #e5bf78;
+  --ez-on-accent: rgba(0, 0, 0, 0.87);
+  --md-sys-color-primary: #d6a54f;
+  --md-sys-color-on-primary: rgba(0, 0, 0, 0.87);
+  --md-sys-color-primary-container: #d6a54f2e;
+  --md-sys-color-on-primary-container: #e5bf78;
+  --md-sys-color-secondary-container: #d6a54f1f;
+  --md-sys-color-on-secondary-container: #e5bf78;
+  --bg: #0b1220;
+  --sheet: #0f172a;
+  --card: #1a2235;
+  --row: #242d41;
+}
+:root[data-eztheme] {
+  --sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --serif: "Newsreader Variable", "Newsreader", Georgia, serif;
+  --ez-font-family: var(--sans);
+  --ez-sheet-bg: var(--sheet);
+
+  /* The kit variables with no value in the theme blocks: built on the
+     Material 3 roles, so light and dark both follow. Without them the kit
+     falls back to black, which vanishes in dark. */
+  --ez-accent-strong: color-mix(in srgb, var(--md-sys-color-primary) 88%, #000);
+  --ez-secondary: var(--md-sys-color-secondary, var(--md-sys-color-primary));
+  --ez-secondary-strong: color-mix(in srgb, var(--ez-secondary) 88%, #000);
+  --ez-on-secondary: var(--md-sys-color-on-secondary, var(--md-sys-color-on-primary));
+  --ez-danger-strong: color-mix(in srgb, var(--md-sys-color-error) 88%, #000);
+  --ez-on-danger: var(--md-sys-color-on-error);
+  --ez-success-strong: color-mix(in srgb, var(--ez-success) 88%, #000);
+  --ez-on-success: #fff;
+  --ez-warning-strong: color-mix(in srgb, var(--ez-warning) 88%, #000);
+  --ez-on-warning: #000;
+  --ez-info: var(--md-sys-color-info);
+  --ez-info-strong: color-mix(in srgb, var(--md-sys-color-info) 88%, #000);
+  --ez-on-info: #fff;
+  --ez-action-active: color-mix(in srgb, var(--md-sys-color-on-surface) 54%, transparent);
+  --ez-action-hover: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+  --ez-action-selected: color-mix(in srgb, var(--md-sys-color-primary) 14%, transparent);
+  --ez-action-focus: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+  --ez-action-disabled: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+  --ez-action-disabled-bg: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+  --ez-text-disabled: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+  --ez-switch-checked-disabled: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+  --ez-input-outline: var(--md-sys-color-outline-variant);
+  --ez-input-outline-hover: var(--md-sys-color-on-surface-variant);
+  --ez-progress-track: var(--md-sys-color-secondary-container);
+  --ez-tooltip-bg: var(--md-sys-color-inverse-surface);
+  --ez-tooltip-ink: var(--md-sys-color-inverse-on-surface);
+  /* Material 3 elevation, at the steps the kit's Paper and Button use. */
+  --ez-shadow-1: 0 1px 2px rgb(0 0 0 / .3), 0 1px 3px 1px rgb(0 0 0 / .15);
+  --ez-shadow-2: 0 1px 2px rgb(0 0 0 / .3), 0 2px 6px 2px rgb(0 0 0 / .15);
+  --ez-shadow-3: 0 1px 3px rgb(0 0 0 / .3), 0 4px 8px 3px rgb(0 0 0 / .15);
+  --ez-shadow-4: var(--ez-shadow-3);
+  --ez-shadow-6: 0 2px 3px rgb(0 0 0 / .3), 0 6px 10px 4px rgb(0 0 0 / .15);
+  --ez-shadow-8: 0 4px 4px rgb(0 0 0 / .3), 0 8px 12px 6px rgb(0 0 0 / .15);
+  --ez-shadow-12: var(--ez-shadow-8);
+  --ez-shadow-16: var(--ez-shadow-8);
+  --ez-shadow-24: var(--ez-shadow-8);
+}

@@ -280,7 +280,9 @@ window and let only the Sheet scroll). It sets `--ez-sheet-bg` (the surface) for
 open tab together; override it on the Shell to change both. `NavRail`: `aria-label`, `align` center
 (default, centred on the window) / start. Switching items slides one tab (`ez-nav-rail-tab`) to the new
 one, leading edge first (260ms, the far edge 520ms); without layout, on a phone or with reduced motion
-the open item paints its own tab. `NavRailItem`: `icon`, `label` (about 11 characters fit),
+the open item paints its own tab. Items are ezInputs' rail: a 24px icon in a 32px slot over an 11px/600 label,
+4px above and below, muted until open; the open one is 700 with its icon in `--ez-accent-ink`. Give them the
+kit's filled or Rounded Material icons at their default size, as ezInputs does. `NavRailItem`: `icon`, `label` (about 11 characters fit),
 `selected` (`aria-current="page"`, drawn as a tab that joins the Sheet), `href` (a link) or `onClick` (a
 button), `disabled`. `Sheet`: `as` main (default) / div / section, `padded` (default true); in a fixed
 Shell it is what scrolls, so a router scrolls its ref to the top. Gap to the window `--ez-sheet-inset`
@@ -380,6 +382,16 @@ focus ring, a
 attribute has to sit there or above. Every rule is under `:where([data-ez-look="m3"])`, so an app that
 doesn't set it sees no change.
 
+### ezInputs' theme, for other apps
+
+`@ezinputs/ui/themes/ezinputs.css` is ezInputs' look as ezinputs.com shows it, for an app outside ezinputs
+(Chess Coach, Photo Studio) that wants to look the same: eztheme's Light and Dark app themes, the brand's
+gold accent (`--ez-accent-ink` is the accent as text), the Studio surfaces under eztheme studio.css's short
+names (`--bg`, `--sheet`, `--card`, `--row`), Inter and Newsreader by name (`--sans`, `--serif`; the app
+bundles the fonts), and every kit variable the theme blocks leave unset. Load it after studio.css, set
+`data-eztheme="light|dark"` and `data-ez-look="m3"` on `<html>`. `scripts/build-theme.mjs` builds it from
+`dist/themes.css` and `src/themes/ezinputs.brand.css`, so a theme change reaches it on the next release.
+
 ## Icons
 
 `src/icons/` holds the app's Material icons (Google, Apache-2.0), one file each:
@@ -391,6 +403,14 @@ import CloseIcon from '@ezinputs/ui/icons/Close';
 They take `fontSize` (`small` | `medium` | `large` | `inherit`), `color` (`primary` | `error` | `warning`
 | `success`, which become the `--ez-*` tokens), `htmlColor`, `titleAccess`, `className`, `style` and any
 SVG attribute.
+
+Pages that are plain JavaScript writing HTML use `iconMarkup` for the same SVG as a string:
+
+```js
+import { iconMarkup } from '@ezinputs/ui/iconMarkup';
+import RefreshRounded from '@ezinputs/ui/icons/RefreshRounded';
+button.innerHTML = iconMarkup(RefreshRounded);
+```
 
 ### Adding an icon
 

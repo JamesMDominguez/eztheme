@@ -40,13 +40,16 @@
     align-items: center;
     gap: 4px;
     margin: 0;
-    padding: 12px 2px;
+    /* ezInputs' rail: a 24px icon in a 32px slot over an 11px label, 4px
+       above and below (a 58px item), muted until open. */
+    padding: 4px 2px;
     border: 0;
     border-radius: var(--ez-corner-large, 16px) 0 0 var(--ez-corner-large, 16px);
     background: transparent;
-    color: var(--ez-text, rgba(0, 0, 0, 0.87));
+    color: var(--ez-text-muted, rgba(0, 0, 0, 0.6));
     font: inherit;
-    font-size: var(--ez-rail-label-size, 13px);
+    font-size: var(--ez-rail-label-size, 11px);
+    font-weight: 600;
     line-height: 1.25;
     text-align: center;
     text-decoration: none;
@@ -78,7 +81,9 @@
 .item:not(.selected):active .icon { background-color: color-mix(in srgb, currentColor 12%, transparent); transition: none; }
 
 /* The open tab joins the Sheet. */
-.selected { background-color: var(--ez-sheet-bg, var(--ez-surface, rgb(255, 255, 255))); font-weight: 600; cursor: default; }
+.selected { background-color: var(--ez-sheet-bg, var(--ez-surface, rgb(255, 255, 255))); color: var(--ez-text, rgba(0, 0, 0, 0.87)); font-weight: 700; cursor: default; }
+/* The open item's icon takes the accent as ink (text-strength), as in ezInputs. */
+.selected .icon { color: var(--ez-accent-ink, var(--ez-accent, rgb(37, 99, 235))); }
 .selected::before,
 .selected::after {
     content: "";
