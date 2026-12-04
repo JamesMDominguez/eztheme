@@ -1,6 +1,6 @@
 {
   "name": "@ezinputs/ui",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "description": "ezinputs' own React components: plain React with CSS Modules on eztheme's --ez-* tokens, native elements first. Icons are the Material set, vendored.",
   "main": "dist/index.js",
@@ -34,7 +34,7 @@
     "./dist/esm/styles.js"
   ],
   "scripts": {
-    "build": "rm -rf dist && tsc -p tsconfig.build.json && tsc -p tsconfig.esm.json && node scripts/copy-css.mjs",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && tsc -p tsconfig.esm.json && node scripts/copy-css.mjs && node scripts/build-theme.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "pack": "npm run build && npm pack --pack-destination ../releases",
