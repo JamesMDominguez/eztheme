@@ -29,7 +29,7 @@
 :root[data-eztheme="dark"] {
   --ez-accent: #d6a54f;
   --ez-accent-soft: #d6a54f1f;
-  --ez-accent-ink: #e5bf78;
+  --ez-accent-ink: #d6a54f;   /* the accent itself: #e5bf78 read as white on navy (about 8:1 on the sheet) */
   --ez-on-accent: rgba(0, 0, 0, 0.87);
   --md-sys-color-primary: #d6a54f;
   --md-sys-color-on-primary: rgba(0, 0, 0, 0.87);
