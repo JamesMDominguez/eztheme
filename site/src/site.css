@@ -36,6 +36,7 @@ body { font-size: var(--ez-type-body-large, 15px); }
 .ez-shell .ez-nav-rail-item.ez-selected::before { top: -16px; background: radial-gradient(circle at 0 0, transparent 15.5px, var(--ez-sheet-bg) 16px); }
 .ez-shell .ez-nav-rail-item.ez-selected::after { bottom: -16px; background: radial-gradient(circle at 0 100%, transparent 15.5px, var(--ez-sheet-bg) 16px); }
 .d-brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; color: var(--ez-text); white-space: nowrap; }
+.d-brand-logo { width: 30px; height: auto; align-self: center; }
 .d-brand b { font-family: var(--ez-font-heading, inherit); font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
 .d-brand span { color: var(--ez-text); font-size: var(--ez-type-body-medium, 14px); }
 .d-top-spacer { flex: 1; }

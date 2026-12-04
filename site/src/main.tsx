@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import '@ezinputs/ui/styles';
+import ezinputsLogo from './assets/ezinputs-logo.svg';
 import './site.css';
 import { Select } from '@ezinputs/ui/Select';
 import { MenuItem } from '@ezinputs/ui/Menu';
@@ -39,6 +40,7 @@ function App() {
     const bar = (
         <>
             <a className="d-brand" href={href('/')}>
+                <img className="d-brand-logo" src={ezinputsLogo} alt="" />
                 <b>@ezinputs/ui</b>
                 <span>React components on eztheme</span>
             </a>
